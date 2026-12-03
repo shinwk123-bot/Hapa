@@ -36,8 +36,8 @@ NAVER_QUERIES = [
     ("economy", "대출금리"),
 ]
 
-NEWS_DISPLAY = 15
-NEWS_LIMIT = 30
+NEWS_DISPLAY = 30
+NEWS_LIMIT = 40
 
 # 부동산·주택 키워드: 제목에 하나라도 있으면 관련 기사로 본다.
 RE_KEYWORDS = [
@@ -47,6 +47,18 @@ RE_KEYWORDS = [
 # 금리·대출 키워드: 경제 카테고리 기사의 제목 판별에 쓴다.
 ECON_KEYWORDS = ["기준금리", "대출금리", "금리", "대출"]
 RELEVANT_KEYWORDS = RE_KEYWORDS + ECON_KEYWORDS
+
+# 시장·정책과 무관한 사건사고·연예·운세 기사를 걷러내는 제외어.
+EXCLUDE_WORDS = [
+    "사고", "사망", "숨진", "숨져", "부상", "경찰", "검찰", "구속", "기소",
+    "재판", "선고", "운세", "폭행", "음주", "음주운전", "마약", "살인", "화재",
+    "결혼", "이혼", "열애", "은퇴", "성폭력",
+]
+# '경매'만 걸린 기사는 부동산 경매일 때만 남긴다(딸기 경매·미술품 경매 등 제외).
+AUCTION_CONTEXT = [
+    "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물",
+    "감정가", "낙찰", "입찰", "법원", "재개발", "재건축", "주거",
+]
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -69,10 +81,18 @@ def title_key(title: str) -> str:
 
 
 def is_relevant(article: dict) -> bool:
-    """제목에 부동산·금리 키워드가 있어야 관련 기사로 본다.
-    (본문에만 스치는 키워드로 끌려온 연예·증시·게임 기사를 걷러내기 위함)"""
+    """제목에 부동산·금리 키워드가 있어야 관련 기사로 보고,
+    사건사고·연예·비부동산 경매 기사는 걷러낸다.
+    (본문에만 스치는 키워드로 끌려온 무관 기사를 막기 위함)"""
     title = article.get("title", "") or ""
-    return any(k in title for k in RELEVANT_KEYWORDS)
+    if any(w in title for w in EXCLUDE_WORDS):
+        return False
+    hits = [k for k in RELEVANT_KEYWORDS if k in title]
+    if not hits:
+        return False
+    if all(k == "경매" for k in hits):
+        return any(c in title for c in AUCTION_CONTEXT)
+    return True
 
 def _naver_request(url: str, headers: dict):
     req = urllib.request.Request(url, headers=headers)
