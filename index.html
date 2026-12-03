@@ -1090,8 +1090,18 @@
       // 검색어를 URL에 넣으면 결과 페이지가 바로 열리는 곳 (2026-12-03 브라우저 확인)
       navermap: { url: (q) => `https://map.naver.com/p/search/${encodeURIComponent(q)}` },
       hogangnono: { url: (q) => `https://hogangnono.com/search?q=${encodeURIComponent(q)}` },
-      naverland: { url: (q) => `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}` },
+      // 네이버 부동산: PC는 new.land 검색 URL(sk)이 결과 목록을 바로 띄웁니다.
+      // 모바일은 new.land가 모바일 화면으로 넘어가며 sk를 버려 검색어가 풀리므로,
+      // 모바일웹인 Npay 부동산(fin.land)의 검색 URL(q)로 보냅니다. (2026-12-04 확인: 검색창에 검색어가 남고 단지·지역 결과 목록이 펼쳐짐)
+      naverland: {
+        url: (q) => (isMobileUA()
+          ? `https://fin.land.naver.com/search?q=${encodeURIComponent(q)}`
+          : `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}`),
+      },
     };
+    function isMobileUA() {
+      return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+    }
 
     function searchInputValue() {
       const input = document.getElementById('search-input');
