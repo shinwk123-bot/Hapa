@@ -73,19 +73,23 @@
           <p class="hidden text-[11px] text-slate-500 md:block">부동산·경제 뉴스 · 경매·시세 검색 · 세후 수익률 계산기를 한곳에</p>
           <!-- 오늘 날짜 · 실시간 시간 · 서울 날씨 -->
           <div id="hdr-widget" class="mt-1 flex flex-wrap items-center gap-1 text-[11px] font-bold leading-none">
-            <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-1 text-slate-700">
-              <i data-lucide="calendar-days" class="h-3 w-3 text-slate-500"></i>
+            <button type="button" id="hdr-date-btn" title="캘린더 · 날짜별 메모 열기" aria-label="캘린더와 날짜별 메모 열기" aria-haspopup="dialog" aria-expanded="false"
+              class="group inline-flex cursor-pointer items-center gap-1 rounded-md bg-slate-100 px-1.5 py-1 text-[11px] leading-none text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-slate-200 hover:text-slate-900 hover:shadow-sm active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1">
+              <i data-lucide="calendar-days" class="h-3 w-3 text-slate-500 transition group-hover:text-slate-700"></i>
               <span id="hdr-date" class="tabular-nums">--.-- (--)</span>
-            </span>
+              <span id="hdr-date-dot" class="hidden h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 outline outline-1 outline-offset-1 outline-amber-200" aria-hidden="true"></span>
+            </button>
             <span class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-1.5 py-1 text-white">
               <i data-lucide="clock" class="h-3 w-3 text-amber-300"></i>
               <span id="hdr-time" class="tabular-nums">--:--</span>
             </span>
-            <span id="hdr-weather" title="서울 현재 날씨 (Open-Meteo)" class="inline-flex items-center gap-1 rounded-md bg-sky-50 px-1.5 py-1 text-sky-900 ring-1 ring-inset ring-sky-100">
-              <span id="hdr-wx-icon" class="text-[10px] leading-none">🌤️</span>
+            <a id="hdr-weather" href="https://weather.naver.com/" target="_blank" rel="noopener noreferrer" title="네이버 날씨 열기 (새 창)" aria-label="네이버 날씨 새 창에서 열기"
+              class="group inline-flex cursor-pointer items-center gap-1 rounded-md bg-sky-50 px-1.5 py-1 text-sky-900 ring-1 ring-inset ring-sky-100 transition hover:bg-sky-100 hover:text-sky-950 hover:shadow-sm hover:ring-sky-300 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-1">
+              <span id="hdr-wx-icon" class="text-[10px] leading-none transition group-hover:scale-110">🌤️</span>
               <span id="hdr-wx-temp" class="tabular-nums">--°C</span>
-              <span id="hdr-wx-desc" class="text-sky-700">날씨 확인 중</span>
-            </span>
+              <span id="hdr-wx-desc" class="text-sky-700 group-hover:text-sky-900">날씨 확인 중</span>
+              <i data-lucide="external-link" class="h-2.5 w-2.5 opacity-40 transition group-hover:opacity-100"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -101,6 +105,80 @@
       </div>
     </div>
   </header>
+
+  <!-- 캘린더 · 날짜별 메모 모달 (메모는 이 기기 localStorage에만 저장) -->
+  <div id="cal-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title" aria-hidden="true">
+    <div id="cal-panel" tabindex="-1" class="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10 focus:outline-none">
+      <!-- 모달 헤더 -->
+      <div class="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-3.5 py-2.5">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-amber-400">
+            <i data-lucide="calendar-days" class="h-4 w-4"></i>
+          </span>
+          <div class="min-w-0">
+            <h2 id="cal-modal-title" class="truncate text-sm font-extrabold leading-tight text-slate-900">캘린더 · 날짜별 메모</h2>
+            <p class="text-[10px] font-semibold leading-tight text-slate-500">이 기기 브라우저에만 저장됩니다</p>
+          </div>
+        </div>
+        <button type="button" id="cal-close" aria-label="캘린더 닫기"
+          class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <!-- 월 이동 -->
+      <div class="flex shrink-0 items-center justify-between gap-2 px-3.5 py-2">
+        <div class="flex items-center gap-1">
+          <button type="button" id="cal-prev" aria-label="이전 달"
+            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+            <i data-lucide="chevron-left" class="h-4 w-4"></i>
+          </button>
+          <button type="button" id="cal-next" aria-label="다음 달"
+            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <p id="cal-month-label" class="text-sm font-extrabold tabular-nums text-slate-900">----.--</p>
+        <button type="button" id="cal-today"
+          class="cursor-pointer rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-100 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">오늘</button>
+      </div>
+
+      <!-- 요일 -->
+      <div class="grid shrink-0 grid-cols-7 gap-1 px-3 pb-1 text-center text-[10px] font-extrabold">
+        <div class="py-0.5 text-rose-500">일</div>
+        <div class="py-0.5 text-slate-500">월</div>
+        <div class="py-0.5 text-slate-500">화</div>
+        <div class="py-0.5 text-slate-500">수</div>
+        <div class="py-0.5 text-slate-500">목</div>
+        <div class="py-0.5 text-slate-500">금</div>
+        <div class="py-0.5 text-blue-500">토</div>
+      </div>
+
+      <!-- 날짜 그리드 -->
+      <div id="cal-grid" class="grid shrink-0 grid-cols-7 gap-1 px-3 pb-3" role="grid" aria-label="날짜 선택"></div>
+
+      <!-- 선택한 날짜의 메모 -->
+      <div class="flex min-h-0 flex-1 flex-col border-t border-slate-200 bg-slate-50">
+        <div class="flex items-center justify-between gap-2 px-3.5 pb-1.5 pt-2.5">
+          <p id="cal-sel-label" class="truncate text-xs font-extrabold text-slate-800">날짜를 선택하세요</p>
+          <span id="cal-sel-count" class="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-extrabold text-slate-600">0</span>
+        </div>
+        <ul id="cal-memo-list" class="min-h-[44px] flex-1 space-y-1.5 overflow-y-auto overscroll-contain px-3.5 pb-2">
+          <!-- 메모 항목 -->
+        </ul>
+        <p id="cal-empty" class="px-3.5 pb-2 text-[11px] font-semibold text-slate-400">이 날짜에 저장된 메모가 없습니다.</p>
+        <form id="cal-memo-form" class="flex items-end gap-1.5 border-t border-slate-200 bg-white px-3 py-2.5">
+          <textarea id="cal-memo-input" rows="1" maxlength="500" placeholder="메모를 입력하고 추가(Enter)" aria-label="메모 입력"
+            class="max-h-24 min-h-[34px] flex-1 resize-none rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200"></textarea>
+          <button type="submit" id="cal-add"
+            class="flex h-[34px] shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-slate-900 px-3 text-xs font-extrabold text-white transition hover:bg-slate-800 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            <span>추가</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-4 pb-24 sm:px-6 lg:pb-8 space-y-4 sm:space-y-5">
@@ -2248,9 +2326,353 @@
       }
     }
 
+    /* ── 캘린더 · 날짜별 메모 (방문자 기기 localStorage 전용, 서버로 전송하지 않음) ── */
+    const CAL_MEMO_KEY = 'hapa_calendar_memos_v1';
+    const CAL_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+    const CAL_MAX_LEN = 500;
+
+    const calState = { year: 0, month: 0, selected: '', open: false, lastFocus: null };
+
+    const calPad = (n) => String(n).padStart(2, '0');
+    const calKey = (y, m, d) => `${y}-${calPad(m + 1)}-${calPad(d)}`;
+    const calTodayKey = () => { const n = new Date(); return calKey(n.getFullYear(), n.getMonth(), n.getDate()); };
+
+    function calEsc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function calLoadMemos() {
+      try {
+        const raw = localStorage.getItem(CAL_MEMO_KEY);
+        if (!raw) return {};
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
+        const out = {};
+        Object.keys(obj).forEach((k) => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !Array.isArray(obj[k])) return;
+          const list = obj[k].map((it) => ({
+            id: String((it && it.id) || ''),
+            text: String((it && it.text) || '').slice(0, CAL_MAX_LEN),
+            done: !!(it && it.done),
+            at: Number(it && it.at) || 0,
+          })).filter((it) => it.text.trim());
+          list.forEach((it) => { if (!it.id) it.id = calNewId(); });
+          if (list.length) out[k] = list;
+        });
+        return out;
+      } catch (_) { return {}; }
+    }
+
+    function calSaveMemos(all) {
+      try {
+        const clean = {};
+        Object.keys(all).forEach((k) => { if (Array.isArray(all[k]) && all[k].length) clean[k] = all[k]; });
+        localStorage.setItem(CAL_MEMO_KEY, JSON.stringify(clean));
+        return true;
+      } catch (_) { return false; }
+    }
+
+    function calNewId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function calMemosOf(key) {
+      if (!key) return [];
+      const all = calLoadMemos();
+      return all[key] || [];
+    }
+
+    /* 상단 날짜 칩 옆 점: 오늘 메모가 있으면 표시 */
+    function calSyncHeaderBadge() {
+      const dot = document.getElementById('hdr-date-dot');
+      const btn = document.getElementById('hdr-date-btn');
+      if (!dot) return;
+      const n = calMemosOf(calTodayKey()).length;
+      dot.classList.toggle('hidden', n === 0);
+      if (btn) {
+        btn.title = n ? `캘린더 · 오늘 메모 ${n}개` : '캘린더 · 날짜별 메모 열기';
+        btn.setAttribute('aria-label', n ? `캘린더와 날짜별 메모 열기 (오늘 메모 ${n}개)` : '캘린더와 날짜별 메모 열기');
+      }
+    }
+
+    function calRenderGrid() {
+      const grid = document.getElementById('cal-grid');
+      const label = document.getElementById('cal-month-label');
+      if (!grid) return;
+      const all = calLoadMemos();
+      const y = calState.year;
+      const m = calState.month;
+      const firstDow = new Date(y, m, 1).getDay();
+      const lastDay = new Date(y, m + 1, 0).getDate();
+      const todayK = calTodayKey();
+
+      let html = '';
+      for (let i = 0; i < firstDow; i++) html += '<div aria-hidden="true"></div>';
+
+      for (let d = 1; d <= lastDay; d++) {
+        const k = calKey(y, m, d);
+        const dow = new Date(y, m, d).getDay();
+        const count = (all[k] || []).length;
+        const isToday = k === todayK;
+        const isSel = k === calState.selected;
+
+        let tone;
+        if (isToday) tone = 'bg-slate-900 text-white hover:bg-slate-800';
+        else if (dow === 0) tone = 'text-rose-500 hover:bg-rose-50';
+        else if (dow === 6) tone = 'text-blue-500 hover:bg-blue-50';
+        else tone = 'text-slate-700 hover:bg-slate-100';
+        const ring = isSel ? (isToday ? ' ring-2 ring-amber-400 ring-offset-1' : ' ring-2 ring-amber-500') : '';
+
+        let dots = '';
+        if (count > 0) {
+          const dotCls = isToday ? 'bg-amber-300' : 'bg-amber-500';
+          dots = '<span class="pointer-events-none absolute bottom-0.5 left-1/2 flex -translate-x-1/2 items-center gap-[2px]">'
+            + Array.from({ length: Math.min(count, 3) }).map(() => `<span class="h-1 w-1 rounded-full ${dotCls}"></span>`).join('')
+            + '</span>';
+        }
+
+        html += `<button type="button" role="gridcell" data-date="${k}" aria-selected="${isSel}" `
+          + `aria-label="${y}년 ${m + 1}월 ${d}일 ${CAL_DOW[dow]}요일${count ? `, 메모 ${count}개` : ''}" `
+          + `class="relative flex h-9 w-full cursor-pointer items-center justify-center rounded-lg pb-1 text-xs font-extrabold tabular-nums transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${tone}${ring}">`
+          + `<span>${d}</span>${dots}</button>`;
+      }
+
+      const tail = (7 - ((firstDow + lastDay) % 7)) % 7;
+      for (let i = 0; i < tail; i++) html += '<div aria-hidden="true"></div>';
+
+      grid.innerHTML = html;
+      if (label) label.textContent = `${y}년 ${m + 1}월`;
+    }
+
+    function calRenderMemos() {
+      const listEl = document.getElementById('cal-memo-list');
+      const emptyEl = document.getElementById('cal-empty');
+      const labelEl = document.getElementById('cal-sel-label');
+      const countEl = document.getElementById('cal-sel-count');
+      if (!listEl) return;
+
+      const k = calState.selected;
+      if (!k) {
+        listEl.innerHTML = '';
+        if (emptyEl) emptyEl.textContent = '날짜를 선택하세요.';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (countEl) countEl.textContent = '0';
+        return;
+      }
+
+      const [yy, mm, dd] = k.split('-').map(Number);
+      const dow = new Date(yy, mm - 1, dd).getDay();
+      const isToday = k === calTodayKey();
+      if (labelEl) {
+        labelEl.textContent = `${mm}월 ${dd}일 (${CAL_DOW[dow]})${isToday ? ' · 오늘' : ''}`;
+      }
+
+      const memos = calMemosOf(k);
+      if (countEl) countEl.textContent = String(memos.length);
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', memos.length > 0);
+        emptyEl.textContent = '이 날짜에 저장된 메모가 없습니다.';
+      }
+
+      listEl.innerHTML = memos.map((it) => {
+        const id = calEsc(it.id);
+        return `<li class="flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 shadow-sm">`
+          + `<input type="checkbox" data-act="toggle" data-id="${id}" ${it.done ? 'checked' : ''} aria-label="메모 완료 표시" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-amber-500">`
+          + `<span class="min-w-0 flex-1 whitespace-pre-wrap break-words text-xs font-semibold leading-snug ${it.done ? 'text-slate-400 line-through' : 'text-slate-700'}">${calEsc(it.text)}</span>`
+          + `<button type="button" data-act="del" data-id="${id}" aria-label="메모 삭제" class="shrink-0 cursor-pointer rounded-md px-1.5 py-0.5 text-[10px] font-extrabold text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">삭제</button>`
+          + `</li>`;
+      }).join('');
+
+      const inp = document.getElementById('cal-memo-input');
+      if (inp) inp.placeholder = `${mm}월 ${dd}일 메모를 입력하고 추가(Enter)`;
+    }
+
+    function calSyncAddBtn() {
+      const inp = document.getElementById('cal-memo-input');
+      const btn = document.getElementById('cal-add');
+      if (!inp || !btn) return;
+      btn.disabled = !inp.value.trim();
+    }
+
+    function calRenderAll() {
+      calRenderGrid();
+      calRenderMemos();
+      calSyncAddBtn();
+      calSyncHeaderBadge();
+    }
+
+    function calMoveMonth(delta) {
+      let y = calState.year;
+      let m = calState.month + delta;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      calState.year = y;
+      calState.month = m;
+      calRenderGrid();
+    }
+
+    function calSelectDate(k) {
+      if (!k) return;
+      calState.selected = k;
+      calRenderGrid();
+      calRenderMemos();
+    }
+
+    function calGoToday() {
+      const n = new Date();
+      calState.year = n.getFullYear();
+      calState.month = n.getMonth();
+      calState.selected = calTodayKey();
+      calRenderAll();
+    }
+
+    function calSetOpen(open) {
+      const modal = document.getElementById('cal-modal');
+      const panel = document.getElementById('cal-panel');
+      const btn = document.getElementById('hdr-date-btn');
+      if (!modal) return;
+
+      if (open) {
+        calState.lastFocus = document.activeElement;
+        const n = new Date();
+        calState.year = n.getFullYear();
+        calState.month = n.getMonth();
+        calState.selected = calTodayKey();
+        calState.open = true;
+        calRenderAll();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        try { if (panel) panel.focus({ preventScroll: true }); } catch (_) {}
+      } else {
+        calState.open = false;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        const back = calState.lastFocus;
+        if (back && typeof back.focus === 'function' && document.contains(back)) {
+          try { back.focus({ preventScroll: true }); } catch (_) {}
+        }
+      }
+    }
+
+    function initCalendarModal() {
+      const modal = document.getElementById('cal-modal');
+      const grid = document.getElementById('cal-grid');
+      const listEl = document.getElementById('cal-memo-list');
+      const form = document.getElementById('cal-memo-form');
+      const input = document.getElementById('cal-memo-input');
+      if (!modal) return;
+
+      const dateBtn = document.getElementById('hdr-date-btn');
+      if (dateBtn) dateBtn.addEventListener('click', () => calSetOpen(true));
+
+      const closeBtn = document.getElementById('cal-close');
+      if (closeBtn) closeBtn.addEventListener('click', () => calSetOpen(false));
+
+      // 배경 클릭으로 닫기
+      modal.addEventListener('click', (e) => { if (e.target === modal) calSetOpen(false); });
+
+      // Esc로 닫기
+      document.addEventListener('keydown', (e) => {
+        if (!calState.open) return;
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          e.preventDefault();
+          calSetOpen(false);
+        }
+      });
+
+      const prev = document.getElementById('cal-prev');
+      const next = document.getElementById('cal-next');
+      const todayBtn = document.getElementById('cal-today');
+      if (prev) prev.addEventListener('click', () => calMoveMonth(-1));
+      if (next) next.addEventListener('click', () => calMoveMonth(1));
+      if (todayBtn) todayBtn.addEventListener('click', calGoToday);
+
+      if (grid) {
+        grid.addEventListener('click', (e) => {
+          const cell = e.target.closest('[data-date]');
+          if (cell) calSelectDate(cell.getAttribute('data-date'));
+        });
+      }
+
+      if (listEl) {
+        listEl.addEventListener('change', (e) => {
+          const cb = e.target.closest('input[data-act="toggle"]');
+          if (!cb) return;
+          const all = calLoadMemos();
+          const arr = all[calState.selected] || [];
+          const item = arr.find((it) => it.id === cb.getAttribute('data-id'));
+          if (!item) return;
+          item.done = !!cb.checked;
+          calSaveMemos(all);
+          calRenderMemos();
+          calSyncHeaderBadge();
+        });
+
+        listEl.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-act="del"]');
+          if (!del) return;
+          const all = calLoadMemos();
+          const key = calState.selected;
+          const arr = (all[key] || []).filter((it) => it.id !== del.getAttribute('data-id'));
+          if (arr.length) all[key] = arr; else delete all[key];
+          calSaveMemos(all);
+          calRenderAll();
+        });
+      }
+
+      if (input) {
+        input.addEventListener('input', () => {
+          calSyncAddBtn();
+          input.style.height = 'auto';
+          input.style.height = `${Math.min(input.scrollHeight, 96)}px`;
+        });
+
+        // Enter로 추가 (Shift+Enter = 줄바꿈 / 한글 조합 중 Enter는 무시)
+        input.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' || e.shiftKey) return;
+          if (e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          if (form) form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+        });
+
+        // 한글 조합이 끝난 뒤 Enter가 남는 경우 방지
+        input.addEventListener('compositionend', () => { calSyncAddBtn(); });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const el = document.getElementById('cal-memo-input');
+          const text = (el && el.value ? el.value : '').trim().slice(0, CAL_MAX_LEN);
+          const key = calState.selected;
+          if (!text || !key) return;
+          const all = calLoadMemos();
+          const arr = all[key] || [];
+          arr.push({ id: calNewId(), text, done: false, at: Date.now() });
+          all[key] = arr;
+          calSaveMemos(all);
+          if (el) { el.value = ''; el.style.height = 'auto'; }
+          calRenderAll();
+          if (el) { try { el.focus({ preventScroll: true }); } catch (_) {} }
+          if (listEl) listEl.scrollTop = listEl.scrollHeight;
+        });
+      }
+
+      calSyncHeaderBadge();
+      setInterval(calSyncHeaderBadge, 60 * 1000); // 자정이 지나면 오늘 메모 기준도 바뀜
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
       initHeaderWidget();
+      initCalendarModal();
       switchCalcSubtab('news');
       loadStateFromStorage();
       syncInputsFromScenario();
