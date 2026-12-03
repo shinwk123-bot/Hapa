@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-네이버 뉴스 검색 API 기반 부동산 · 경제 뉴스 매일 오전 7시(KST) 자동 수집 스크립트 (made by HAPA)
+네이버 뉴스 검색 API 기반 부동산 · 경제 뉴스 매일 오전 7시(KST) 자동 수집 스크립트
 - 공식 API: https://openapi.naver.com/v1/search/news.json
 - NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 환경변수 설정 시 네이버 뉴스에서 부동산/경제 키워드 필터링 수집
 - 키가 없는 경우 한국경제·매일경제 공개 RSS 피드로 자동 폴백
