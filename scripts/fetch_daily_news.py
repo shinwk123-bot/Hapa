@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-네이버 뉴스 검색 API 기반 부동산 · 경제 뉴스 매일 오전 7시(KST) 자동 수집 스크립트
+네이버 뉴스 검색 API 기반 부동산 · 경제 뉴스 3시간마다 자동 수집 스크립트
 - 기본 API: NAVER API HUB https://naverapihub.apigw.ntruss.com/search/v1/news
   (헤더: X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY, JSON 응답)
 - 기존 개발자 센터 규격(https://openapi.naver.com/v1/search/news.json)은

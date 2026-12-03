@@ -968,7 +968,7 @@
         </div>
       </div>
     </section>
-    <!-- SUBTAB E: 부동산·경제 뉴스 (매일 자동 업데이트) -->
+    <!-- SUBTAB E: 부동산·경제 뉴스 (3시간마다 자동 업데이트) -->
     <section id="subtab-news" class="space-y-4">
       <div class="card-soft rounded-2xl p-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -976,9 +976,9 @@
             <div class="flex items-center gap-2">
               <span class="h-4 w-1.5 rounded-full bg-blue-600"></span>
               <h2 class="text-base font-extrabold text-slate-900">부동산 · 경제 뉴스 브리핑</h2>
-              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">매일 07:00 자동 갱신</span>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">3시간마다 자동 갱신</span>
             </div>
-            <p id="news-updated-at" class="mt-1 text-xs text-slate-500">주요 부동산·금리·정책 헤드라인 (네이버 뉴스 검색 API · 매일 07:00 자동 갱신)</p>
+            <p id="news-updated-at" class="mt-1 text-xs text-slate-500">주요 부동산·금리·정책 헤드라인 (네이버 뉴스 검색 API · 3시간마다 자동 갱신)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-refresh-news" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800 transition">
@@ -2038,7 +2038,7 @@
         }
         if (manual) showToast('수집된 뉴스 JSON이 비어 있어 기본 브리핑을 표시합니다.');
       } catch (_) {
-        if (manual) showToast('GitHub Pages 배포 시 매일 자동 수집된 뉴스가 반영됩니다.');
+        if (manual) showToast('GitHub Pages 배포 시 3시간마다 자동 수집된 뉴스가 반영됩니다.');
       }
     }
 
