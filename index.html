@@ -59,16 +59,34 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 text-amber-400 shadow-md">
-          <i data-lucide="calculator" class="h-5 w-5"></i>
-        </div>
-        <div>
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
+      <div class="flex min-w-0 items-center gap-3">
+        <!-- 왼쪽 위 계산기 아이콘 → 수익률 계산기 탭 이동 -->
+        <button type="button" id="btn-goto-calc" title="수익률 계산기로 이동" aria-label="수익률 계산기로 이동"
+          class="group flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 text-amber-400 shadow-md transition hover:from-slate-800 hover:to-slate-600 hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2">
+          <i data-lucide="calculator" class="h-5 w-5 transition group-hover:scale-110"></i>
+        </button>
+        <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">부동산 · 경매 올인원</h1>
           </div>
-          <p class="text-[11px] text-slate-500">부동산·경제 뉴스 · 경매·시세 검색 · 세후 수익률 계산기를 한곳에</p>
+          <p class="hidden text-[11px] text-slate-500 md:block">부동산·경제 뉴스 · 경매·시세 검색 · 세후 수익률 계산기를 한곳에</p>
+          <!-- 오늘 날짜 · 실시간 시간 · 서울 날씨 -->
+          <div id="hdr-widget" class="mt-1 flex flex-wrap items-center gap-1 text-[11px] font-bold leading-none">
+            <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-1 text-slate-700">
+              <i data-lucide="calendar-days" class="h-3 w-3 text-slate-500"></i>
+              <span id="hdr-date" class="tabular-nums">--.-- (--)</span>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-1.5 py-1 text-white">
+              <i data-lucide="clock" class="h-3 w-3 text-amber-300"></i>
+              <span id="hdr-time" class="tabular-nums">--:--</span>
+            </span>
+            <span id="hdr-weather" title="서울 현재 날씨 (Open-Meteo)" class="inline-flex items-center gap-1 rounded-md bg-sky-50 px-1.5 py-1 text-sky-900 ring-1 ring-inset ring-sky-100">
+              <span id="hdr-wx-icon" class="text-[10px] leading-none">🌤️</span>
+              <span id="hdr-wx-temp" class="tabular-nums">--°C</span>
+              <span id="hdr-wx-desc" class="text-sky-700">날씨 확인 중</span>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -2121,8 +2139,118 @@
 
     document.getElementById('btn-refresh-news').addEventListener('click', () => tryLoadDailyNews(true));
 
+    /* ── 헤더 위젯: 오늘 날짜 · 실시간 시간 · 서울 날씨 ─────────────── */
+    const HDR_WEEKDAY_KR = ['일', '월', '화', '수', '목', '금', '토'];
+    const HDR_WX_KEY = 'hapa-hdr-wx-v1';
+    const HDR_WX_TTL = 15 * 60 * 1000; // 15분 캐시
+
+    // WMO weather_code → [아이콘, 설명]
+    const HDR_WMO = {
+      0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+      45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
+      51: ['🌦️', '약한 이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌧️', '강한 이슬비'],
+      56: ['🌧️', '어는 이슬비'], 57: ['🌧️', '어는 이슬비'],
+      61: ['🌧️', '약한 비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
+      66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
+      71: ['❄️', '약한 눈'], 73: ['❄️', '눈'], 75: ['❄️', '많은 눈'], 77: ['🌨️', '눈 날림'],
+      80: ['🌦️', '약한 소나기'], 81: ['🌦️', '소나기'], 82: ['⛈️', '강한 소나기'],
+      85: ['🌨️', '눈 소나기'], 86: ['🌨️', '강한 눈 소나기'],
+      95: ['⛈️', '천둥번개'], 96: ['⛈️', '우박 동반 뇌우'], 99: ['⛈️', '우박 동반 뇌우'],
+    };
+    function hdrWxInfo(code) {
+      if (HDR_WMO[code]) return HDR_WMO[code];
+      if (code >= 95) return ['⛈️', '뇌우'];
+      if (code >= 80) return ['🌦️', '소나기'];
+      if (code >= 61) return ['🌧️', '비'];
+      if (code >= 51) return ['🌦️', '이슬비'];
+      if (code >= 71) return ['❄️', '눈'];
+      return ['🌡️', '날씨'];
+    }
+
+    function renderHeaderClock() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const dEl = document.getElementById('hdr-date');
+      const tEl = document.getElementById('hdr-time');
+      if (dEl) dEl.textContent = `${pad(now.getMonth() + 1)}.${pad(now.getDate())} (${HDR_WEEKDAY_KR[now.getDay()]})`;
+      if (tEl) tEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    function renderHeaderWeather(temp, code, desc) {
+      const iconEl = document.getElementById('hdr-wx-icon');
+      const tempEl = document.getElementById('hdr-wx-temp');
+      const descEl = document.getElementById('hdr-wx-desc');
+      const info = hdrWxInfo(code);
+      if (iconEl) iconEl.textContent = info[0];
+      if (tempEl) tempEl.textContent = Number.isFinite(temp) ? `${Math.round(temp)}°C` : '--°C';
+      if (descEl) descEl.textContent = desc || info[1];
+    }
+
+    let hdrWxLoading = false;
+    async function loadHeaderWeather(force = false) {
+      if (hdrWxLoading) return;
+      const readCache = () => {
+        try {
+          const raw = sessionStorage.getItem(HDR_WX_KEY);
+          if (!raw) return null;
+          const c = JSON.parse(raw);
+          if (!c || !Number.isFinite(c.temp)) return null;
+          return c;
+        } catch (_) { return null; }
+      };
+
+      if (!force) {
+        const cached = readCache();
+        if (cached && typeof cached.t === 'number' && Date.now() - cached.t < HDR_WX_TTL) {
+          renderHeaderWeather(cached.temp, cached.code);
+          return;
+        }
+      }
+
+      hdrWxLoading = true;
+      try {
+        // 서울 기본 좌표(geolocation 권한 요청 없음)
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,weather_code&timezone=Asia%2FSeoul';
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`open-meteo ${res.status}`);
+        const data = await res.json();
+        const cur = (data && data.current) || {};
+        const temp = Number(cur.temperature_2m);
+        const code = Number(cur.weather_code);
+        if (!Number.isFinite(temp)) throw new Error('no-temperature');
+        renderHeaderWeather(temp, code);
+        try { sessionStorage.setItem(HDR_WX_KEY, JSON.stringify({ t: Date.now(), temp, code })); } catch (_) {}
+      } catch (_) {
+        const cached = readCache();
+        if (cached) renderHeaderWeather(cached.temp, cached.code, '이전 값');
+        else {
+          renderHeaderWeather(NaN, 0, '날씨 정보 없음');
+          document.getElementById('hdr-wx-icon').textContent = '🌐';
+        }
+        setTimeout(() => loadHeaderWeather(true), 3 * 60 * 1000);
+      } finally {
+        hdrWxLoading = false;
+      }
+    }
+
+    function initHeaderWidget() {
+      renderHeaderClock();
+      setInterval(renderHeaderClock, 1000);          // 실시간 시계(분 단위로 갱신됨)
+      loadHeaderWeather();                            // 15분 캐시 사용
+      setInterval(() => loadHeaderWeather(false), 5 * 60 * 1000); // 캐시 만료 시 자동 재조회
+
+      const calcBtn = document.getElementById('btn-goto-calc');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', () => {
+          switchCalcSubtab('short'); // 수익률 계산기 탭
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+        });
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      initHeaderWidget();
       switchCalcSubtab('news');
       loadStateFromStorage();
       syncInputsFromScenario();
