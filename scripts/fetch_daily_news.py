@@ -56,9 +56,12 @@ EXCLUDE_WORDS = [
 ]
 # '경매'만 걸린 기사는 부동산 경매일 때만 남긴다(딸기 경매·미술품 경매 등 제외).
 AUCTION_CONTEXT = [
-    "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물",
+    "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물", "빌딩",
     "감정가", "낙찰", "입찰", "법원", "재개발", "재건축", "주거",
+    "공공임대", "임대주택", "공공주택", "행복주택",
 ]
+# 의미가 넓어 단독으로는 부동산 기사라고 보기 어려운 키워드.
+NARROW_KEYWORDS = {"경매", "임대"}
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -90,9 +93,33 @@ def is_relevant(article: dict) -> bool:
     hits = [k for k in RELEVANT_KEYWORDS if k in title]
     if not hits:
         return False
-    if all(k == "경매" for k in hits):
+    if all(k in NARROW_KEYWORDS for k in hits):
         return any(c in title for c in AUCTION_CONTEXT)
     return True
+
+
+def _tokens(title: str) -> set:
+    text = re.sub(r"[^0-9A-Za-z가-힣]", " ", title or "")
+    return {w for w in text.split() if len(w) > 1}
+
+
+def dedupe_similar(articles: list, threshold: float = 0.5) -> list:
+    """같은 사건을 다룬 다른 신문 기사(제목 단어가 거의 같은 기사)를 하나로 합친다."""
+    kept = []
+    kept_tokens = []
+    for article in articles:
+        tokens = _tokens(article.get("title", ""))
+        duplicate = False
+        for other in kept_tokens:
+            if not tokens or not other:
+                continue
+            if len(tokens & other) / len(tokens | other) >= threshold:
+                duplicate = True
+                break
+        if not duplicate:
+            kept.append(article)
+            kept_tokens.append(tokens)
+    return kept
 
 def _naver_request(url: str, headers: dict):
     req = urllib.request.Request(url, headers=headers)
@@ -232,7 +259,10 @@ def main():
 
     relevant = [a for a in articles if is_relevant(a)]
     print(f"Collected {len(articles)} articles, {len(relevant)} after relevance filter")
-    articles = sort_articles_by_pubdate(relevant or articles)[:NEWS_LIMIT]
+    articles = sort_articles_by_pubdate(relevant or articles)
+    before = len(articles)
+    articles = dedupe_similar(articles)[:NEWS_LIMIT]
+    print(f"Deduped similar stories: {before} -> {len(articles)}")
     for a in articles:
         a.pop("_pub", None)
 
