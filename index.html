@@ -2028,8 +2028,9 @@
         const data = await res.json();
         if (data && Array.isArray(data.articles) && data.articles.length > 0) {
           newsArticles = data.articles;
+          const srcs = [...new Set(data.articles.map((a) => (a && a.source ? String(a.source).trim() : '')).filter(Boolean))];
           if (data.updated_at) {
-            document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} (한국경제 · 매일경제 RSS)`;
+            document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} (${srcs.join(' · ') || '출처 미상'})`;
           }
           renderNews();
           if (manual) showToast('최신 부동산·경제 뉴스를 불러왔습니다.');
