@@ -25,15 +25,23 @@ NAVER_HUB_NEWS_API = "https://naverapihub.apigw.ntruss.com/search/v1/news"
 NAVER_LEGACY_NEWS_API = "https://openapi.naver.com/v1/search/news.json"
 
 NAVER_QUERIES = [
-    ("realestate", "부동산 경매"),
-    ("realestate", "아파트 실거래가"),
-    ("realestate", "전세 매매"),
-    ("economy", "기준금리 대출금리"),
-    ("economy", "부동산 정책"),
+    ("realestate", "부동산"),
+    ("realestate", "아파트"),
+    ("realestate", "경매"),
+    ("realestate", "전세"),
+    ("realestate", "재개발"),
+    ("economy", "기준금리"),
+    ("economy", "대출금리"),
 ]
 
-NEWS_DISPLAY = 10
+NEWS_DISPLAY = 15
 NEWS_LIMIT = 30
+
+# 제목·요약에 이 중 하나도 없는 기사는 부동산·경제 뉴스로 보지 않고 걷러낸다.
+RELEVANT_KEYWORDS = [
+    "부동산", "경매", "아파트", "전세", "월세", "재개발", "재건축",
+    "분양", "금리", "대출", "청약", "집값", "주택",
+]
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -48,6 +56,16 @@ def clean_text(raw: str) -> str:
     text = re.sub(r"<[^>]+>", " ", raw)
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def title_key(title: str) -> str:
+    """공백·문장부호·따옴표 차이만 있는 같은 기사를 같은 기사로 보기 위한 비교 키."""
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", title or "").lower()[:60]
+
+
+def is_relevant(article: dict) -> bool:
+    text = f"{article.get('title', '')} {article.get('summary', '')}"
+    return any(k in text for k in RELEVANT_KEYWORDS)
 
 def _naver_request(url: str, headers: dict):
     req = urllib.request.Request(url, headers=headers)
@@ -101,8 +119,8 @@ def fetch_naver_news(client_id: str, client_secret: str, use_hub: bool = True) -
             desc = clean_text(it.get("description", ""))[:140]
             raw_pub = (it.get("pubDate") or "").strip()
             pub = raw_pub[:16]
-            if title and link and title not in seen:
-                seen.add(title)
+            if title and link and title_key(title) not in seen:
+                seen.add(title_key(title))
                 articles.append({
                     "title": title,
                     "source": "네이버 뉴스",
@@ -128,8 +146,8 @@ def fetch_rss_fallback() -> list:
                 desc = clean_text(it.findtext("description", ""))[:140]
                 raw_pub = clean_text(it.findtext("pubDate", ""))
                 pub = raw_pub[:16]
-                if title and link and title not in seen:
-                    seen.add(title)
+                if title and link and title_key(title) not in seen:
+                    seen.add(title_key(title))
                     articles.append({
                         "title": title,
                         "source": source,
@@ -185,7 +203,9 @@ def main():
         print("Falling back to Korean Economic/Real Estate RSS feeds...")
         articles = fetch_rss_fallback()
 
-    articles = sort_articles_by_pubdate(articles)[:NEWS_LIMIT]
+    relevant = [a for a in articles if is_relevant(a)]
+    print(f"Collected {len(articles)} articles, {len(relevant)} after relevance filter")
+    articles = sort_articles_by_pubdate(relevant or articles)[:NEWS_LIMIT]
     for a in articles:
         a.pop("_pub", None)
 
