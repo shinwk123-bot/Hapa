@@ -34,6 +34,17 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .search-site {
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .search-site:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.25);
+    }
+    .search-site.is-rec[data-rec="case"] { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.65); }
+    .search-site.is-rec[data-rec="place"] { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.65); }
+    .rec-badge { display: none; }
+    .search-site.is-rec .rec-badge { display: inline-flex; }
     @media (max-width: 640px) {
       input, select { font-size: 16px !important; }
     }
@@ -56,13 +67,14 @@
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">부동산 · 경매 올인원</h1>
           </div>
-          <p class="text-[11px] text-slate-500">부동산·경제 뉴스 · 경매·시세 사이트 · 세후 수익률 계산기를 한곳에</p>
+          <p class="text-[11px] text-slate-500">부동산·경제 뉴스 · 경매·시세 검색 · 세후 수익률 계산기를 한곳에</p>
         </div>
       </div>
 
       <!-- Mode Sub-tabs -->
       <div class="no-scrollbar flex w-full sm:w-auto overflow-x-auto items-center rounded-2xl bg-slate-900 p-1 text-white shadow-sm gap-0.5 whitespace-nowrap">
         <button type="button" data-calctab="news" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">부동산·경제 뉴스</button>
+        <button type="button" data-calctab="search" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 검색</button>
         <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
         <button type="button" data-calctab="short" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">수익률 계산기</button>
         <button type="button" data-calctab="vat" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부가세</button>
@@ -575,81 +587,173 @@
         </div>
       </div>
     </section>
-    <!-- SUBTAB D: 경매·시세 사이트 모음 페이지 -->
-    <section id="subtab-sites" class="hidden space-y-5">
-      <!-- 빠른 검색 런처 -->
+    <!-- SUBTAB C: 경매·시세 검색 (전용 탭) -->
+    <section id="subtab-search" class="hidden space-y-4 sm:space-y-5">
+      <!-- 검색 런처 -->
       <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-5 text-white shadow-xl sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
               <i data-lucide="search" class="h-5 w-5 text-amber-400"></i>
-              경매·시세 빠른 검색
+              경매·시세 검색
             </h2>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">사건번호나 지역·단지명을 한 번 입력하고 원하는 사이트 버튼만 누르세요.</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">사건번호나 지역·단지명을 한 번 입력하고, 아래 버튼으로 원하는 사이트를 바로 여세요.</p>
           </div>
-          <span class="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-slate-300">Enter = 사건번호→경매마당 · 지역→네이버 지도</span>
         </div>
 
         <div class="mt-4">
-          <label for="quick-search" class="sr-only">검색어</label>
+          <label for="search-input" class="sr-only">사건번호 또는 지역·단지명</label>
           <div class="flex items-center gap-2 rounded-2xl bg-white/95 p-1.5 shadow-inner">
             <i data-lucide="text-search" class="ml-2 h-4 w-4 shrink-0 text-slate-400"></i>
-            <input id="quick-search" type="search" autocomplete="off" enterkeyhint="search"
-              placeholder="사건번호 또는 지역·단지명을 입력하세요"
+            <input id="search-input" type="search" autocomplete="off" enterkeyhint="search"
+              placeholder="사건번호(예: 2026타경12345) 또는 지역·단지명을 입력하세요"
               class="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400" />
-            <button type="button" id="quick-search-clear" class="hidden shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="검색어 지우기">
+            <button type="button" id="search-clear" class="hidden shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="검색어 지우기">
               <i data-lucide="x" class="h-4 w-4"></i>
             </button>
-            <button type="button" id="quick-search-enter" class="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-slate-700">검색</button>
+            <button type="button" id="search-enter" class="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-slate-700">검색</button>
+          </div>
+
+          <div class="mt-2.5 flex flex-wrap items-center gap-2">
+            <span id="search-mode" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 ring-1 ring-emerald-300/40">
+              <i data-lucide="sparkles" class="h-3 w-3"></i>
+              <span id="search-mode-text">지역·단지명 모드</span>
+            </span>
+            <span id="search-enter-hint" class="text-[11px] font-semibold text-slate-400">Enter → 네이버 지도에서 바로 검색</span>
+          </div>
+
+          <!-- 사건번호 전용 보조 버튼 -->
+          <div id="search-case-tools" class="mt-3 hidden flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold text-slate-500">사건번호</span>
+            <button type="button" id="search-copy-all" class="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-extrabold text-slate-100 transition hover:bg-white/10">
+              <i data-lucide="clipboard-copy" class="h-3 w-3"></i>
+              전체 복사
+            </button>
+            <button type="button" id="search-copy-no" class="inline-flex items-center gap-1 rounded-lg border border-amber-300/40 bg-amber-400/10 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400/20">
+              <i data-lucide="hash" class="h-3 w-3"></i>
+              번호만 복사
+            </button>
+            <span class="text-[10px] font-medium text-slate-500">연도·번호를 나눠 입력하는 사이트용</span>
           </div>
         </div>
 
-        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" data-quick-site="madangs" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-3 py-2.5 text-left transition hover:border-amber-300 hover:bg-amber-400/20">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">경매마당</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-amber-200/80">복사 후 붙여넣기</span>
+        <!-- 내 최근 검색 (이 기기에만) -->
+        <div id="search-recent-wrap" class="mt-4 hidden rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-300">
+              <i data-lucide="history" class="h-3.5 w-3.5 text-slate-400"></i>
+              내 최근 검색
+              <span class="font-semibold text-slate-500">(이 기기에만 저장)</span>
             </span>
-            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-amber-300"></i>
+            <button type="button" id="search-recent-clear" class="text-[10px] font-bold text-slate-400 underline-offset-2 transition hover:text-slate-200 hover:underline">전체 지우기</button>
+          </div>
+          <div id="search-recent-list" class="mt-2 flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- 경매 · 공매 -->
+      <div class="card-soft rounded-2xl p-4 sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center gap-2">
+          <span class="h-4 w-1.5 rounded-full bg-amber-500"></span>
+          <h3 class="text-sm font-extrabold text-slate-900">경매 · 공매</h3>
+          <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">검색어 복사 + 새 탭</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" data-search-site="madangs" data-rec="case" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">경매마당</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-amber-600"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">전국 법원 경매·공매</span>
+            <span class="flex items-center gap-1">
+              <span class="rec-badge items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[9px] font-extrabold text-white">추천</span>
+              <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-amber-800 ring-1 ring-amber-200">복사 + 열기</span>
+            </span>
           </a>
-          <a href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener noreferrer" data-quick-site="court" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">법원경매</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">복사 후 붙여넣기</span>
+          <a href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener noreferrer" data-search-site="court" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">법원경매</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
             </span>
-            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-slate-300"></i>
+            <span class="text-[10px] font-semibold text-slate-500">대법원 경매정보</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-700">복사 + 열기</span>
           </a>
-          <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" data-quick-site="myauction" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">마이옥션</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">복사 후 붙여넣기</span>
+          <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" data-search-site="myauction" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-rose-200 bg-rose-50/50 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">마이옥션</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-rose-500"></i>
             </span>
-            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-slate-300"></i>
+            <span class="text-[10px] font-semibold text-slate-500">무료 경매·기일 확인</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-rose-700 ring-1 ring-rose-200">복사 + 열기</span>
           </a>
-          <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" data-quick-site="navermap" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-400/10 px-3 py-2.5 text-left transition hover:border-emerald-300 hover:bg-emerald-400/20">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">네이버 지도</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-emerald-200/80">바로 검색</span>
+          <a href="https://www.onbid.co.kr/" target="_blank" rel="noopener noreferrer" data-search-site="onbid" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-orange-200 bg-orange-50/50 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">온비드</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-orange-500"></i>
             </span>
-            <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-emerald-300"></i>
-          </a>
-          <a href="https://hogangnono.com/" target="_blank" rel="noopener noreferrer" data-quick-site="hogangnono" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-teal-400/40 bg-teal-400/10 px-3 py-2.5 text-left transition hover:border-teal-300 hover:bg-teal-400/20">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">호갱노노</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-teal-200/80">바로 검색</span>
-            </span>
-            <i data-lucide="trending-up" class="h-4 w-4 shrink-0 text-teal-300"></i>
-          </a>
-          <a href="https://new.land.naver.com/" target="_blank" rel="noopener noreferrer" data-quick-site="naverland" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
-            <span class="min-w-0">
-              <span class="block truncate whitespace-nowrap text-[13px] font-extrabold text-white">네이버 부동산</span>
-              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">단지·지역 검색</span>
-            </span>
-            <i data-lucide="building-2" class="h-4 w-4 shrink-0 text-slate-300"></i>
+            <span class="text-[10px] font-semibold text-slate-500">캠코 공매 물건</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-orange-700 ring-1 ring-orange-200">복사 + 열기</span>
           </a>
         </div>
       </div>
 
+      <!-- 지도 · 시세 · 토지 -->
+      <div class="card-soft rounded-2xl p-4 sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center gap-2">
+          <span class="h-4 w-1.5 rounded-full bg-emerald-500"></span>
+          <h3 class="text-sm font-extrabold text-slate-900">지도 · 시세 · 토지</h3>
+          <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">지도·시세는 URL 바로 검색</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" data-search-site="navermap" data-rec="place" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">네이버 지도</span>
+              <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-emerald-600"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">입지·거리뷰</span>
+            <span class="flex items-center gap-1">
+              <span class="rec-badge items-center rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">추천</span>
+              <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800 ring-1 ring-emerald-200">바로 검색</span>
+            </span>
+          </a>
+          <a href="https://hogangnono.com/" target="_blank" rel="noopener noreferrer" data-search-site="hogangnono" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-teal-200 bg-teal-50/50 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">호갱노노</span>
+              <i data-lucide="trending-up" class="h-3.5 w-3.5 shrink-0 text-teal-600"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">단지 시세·실거래</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-teal-800 ring-1 ring-teal-200">바로 검색</span>
+          </a>
+          <a href="https://new.land.naver.com/" target="_blank" rel="noopener noreferrer" data-search-site="naverland" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-sky-200 bg-sky-50/50 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">네이버 부동산</span>
+              <i data-lucide="building-2" class="h-3.5 w-3.5 shrink-0 text-sky-600"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">매물·호가</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-sky-800 ring-1 ring-sky-200">바로 검색</span>
+          </a>
+          <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" data-search-site="molit" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">국토부 실거래가</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">공식 신고가</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-700">복사 + 열기</span>
+          </a>
+          <a href="https://www.kgeop.go.kr/" target="_blank" rel="noopener noreferrer" data-search-site="kgeop" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3 text-left">
+            <span class="flex items-center justify-between gap-1">
+              <span class="truncate text-[13px] font-extrabold text-slate-900">스마트국토정보</span>
+              <i data-lucide="clipboard-copy" class="h-3.5 w-3.5 shrink-0 text-indigo-500"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-slate-500">토지·건축물대장</span>
+            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-indigo-800 ring-1 ring-indigo-200">복사 + 열기</span>
+          </a>
+        </div>
+        <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">복사 + 열기 버튼은 검색어를 클립보드에 복사한 뒤 사이트를 새 탭으로 열어요. 열린 창의 검색창에 붙여넣기(Ctrl+V)만 하면 됩니다.</p>
+      </div>
+    </section>
+    <!-- SUBTAB D: 경매·시세 사이트 모음 페이지 -->
+    <section id="subtab-sites" class="hidden space-y-5">
       <div class="card-soft rounded-2xl p-5 sm:p-6">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -955,30 +1059,37 @@
       }, duration);
     }
 
-    /* ── 경매·시세 빠른 검색 런처 ───────────────────────────── */
-    const QUICK_SITES = {
-      // URL 파라미터 검색이 막혀(POST·보안 모듈) 검색어를 복사한 뒤 사이트를 여는 곳
+    /* ── 경매·시세 검색 전용 탭 ─────────────────────────────── */
+    const SEARCH_RECENT_KEY = 'hapa_auction_recent_searches_v1';
+    const SEARCH_RECENT_MAX = 8;
+    const SEARCH_CASE_RE = /\d{4}\s*타경/;
+    const SEARCH_SITES = {
+      // 검색 폼이 POST·보안 모듈이라 URL로 검색어를 넘길 수 없는 곳 → 검색어를 복사한 뒤 창을 엽니다.
       madangs: { url: 'https://madangs.com/', copy: true },
       court: { url: 'https://www.courtauction.go.kr/pgj/index.on', copy: true },
-      // 마이옥션: 검색 폼은 GET(auction_list.php?aresult=all&sno=연도&tno=번호)이지만
-      // 로그인하지 않으면 결과 대신 로그인 페이지로 보내서 URL만으로는 결과가 열리지 않습니다(2026-12-03 확인)
-      myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true, note: '마이옥션 로그인 후 검색창에 붙여넣기 하세요' },
-      // URL에 검색어를 넣어 바로 결과 페이지가 열리는 곳 (2026-12-03 브라우저 확인)
+      // 마이옥션: 로그인하지 않으면 결과 대신 로그인 페이지로 보내서 URL 검색이 막힙니다(2026-12-03 확인)
+      myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true, note: '마이옥션은 로그인 후 검색창에 붙여넣어 주세요' },
+      onbid: { url: 'https://www.onbid.co.kr/', copy: true },
+      molit: { url: 'https://rt.molit.go.kr/', copy: true },
+      kgeop: { url: 'https://www.kgeop.go.kr/', copy: true },
+      // 검색어를 URL에 넣으면 결과 페이지가 바로 열리는 곳 (2026-12-03 브라우저 확인)
       navermap: { url: (q) => `https://map.naver.com/p/search/${encodeURIComponent(q)}` },
       hogangnono: { url: (q) => `https://hogangnono.com/search?q=${encodeURIComponent(q)}` },
       naverland: { url: (q) => `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}` },
     };
 
-    function quickQueryValue() {
-      const input = document.getElementById('quick-search');
+    function searchInputValue() {
+      const input = document.getElementById('search-input');
       return input ? input.value.replace(/\s+/g, ' ').trim() : '';
     }
-    function quickWarnEmpty() {
-      showToast('검색어를 먼저 입력해 주세요');
-      const input = document.getElementById('quick-search');
-      if (input) input.focus();
+    function searchModeOf(q) {
+      return SEARCH_CASE_RE.test(q || '') ? 'case' : 'place';
     }
-    function quickCopyLegacy(text) {
+    function searchCaseParts(q) {
+      const m = (q || '').match(/(\d{4})\s*타경\s*(\d+)/);
+      return m ? { year: m[1], no: m[2], full: `${m[1]}타경${m[2]}` } : null;
+    }
+    function legacyCopyText(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
@@ -988,87 +1099,180 @@
       document.body.appendChild(ta);
       ta.select();
       let ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
       ta.remove();
       return ok;
     }
-    function quickOpenTab(url) {
-      window.open(url, '_blank', 'noopener');
-    }
-    function runQuickSearch(el, ev) {
-      const site = QUICK_SITES[el.dataset.quickSite];
-      if (!site) return;
-      const q = quickQueryValue();
-      if (!q) {
-        ev.preventDefault();
-        quickWarnEmpty();
-        return;
-      }
-      if (site.copy) {
-        // 사이트가 POST·보안 모듈로 검색어를 받아 URL로는 못 넘깁니다 → 검색어를 복사한 뒤 창을 엽니다.
-        let ok = quickCopyLegacy(q);
-        if (navigator.clipboard && window.isSecureContext) ok = true;
-        showToast(ok ? `검색어를 복사했어요! ${site.note || '열린 창에 붙여넣기 하세요'}` : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
-        if (!ok) {
-          ev.preventDefault();
-          quickOpenTab(site.url);
-        }
-        return;
-      }
-      // 링크 이동은 브라우저가 그대로 처리합니다 (팝업 차단 없음)
-      el.setAttribute('href', site.url(q));
-      showToast('새 탭에서 검색 결과를 열었어요');
-    }
-    // 엔터·검색 버튼: 클릭 이벤트 안에서 바로 새 탭을 엽니다 (팝업 차단 회피)
-    function quickLaunch(key) {
-      const site = QUICK_SITES[key];
-      if (!site) return;
-      const q = quickQueryValue();
-      if (!q) { quickWarnEmpty(); return; }
-      if (site.copy) {
-        let ok = quickCopyLegacy(q);
-        if (!ok && navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(q).catch(() => {});
-          ok = true;
-        }
-        showToast(ok ? `검색어를 복사했어요! ${site.note || '열린 창에 붙여넣기 하세요'}` : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
-        quickOpenTab(site.url);
+    function copyTextWithToast(text, msg) {
+      const done = (ok) => showToast(ok ? msg : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(legacyCopyText(text)));
       } else {
-        quickOpenTab(site.url(q));
+        done(legacyCopyText(text));
+      }
+    }
+    function loadRecentSearches() {
+      try {
+        const raw = localStorage.getItem(SEARCH_RECENT_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((v) => typeof v === 'string' && v.trim()).slice(0, SEARCH_RECENT_MAX);
+      } catch (_) { return []; }
+    }
+    function renderRecentSearches(list) {
+      const wrap = document.getElementById('search-recent-wrap');
+      const box = document.getElementById('search-recent-list');
+      if (!wrap || !box) return;
+      const items = Array.isArray(list) ? list : loadRecentSearches();
+      box.textContent = '';
+      items.forEach((q) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1 rounded-lg bg-white/10 py-1 pl-2.5 pr-1 ring-1 ring-white/10';
+        const use = document.createElement('button');
+        use.type = 'button';
+        use.dataset.recentUse = q;
+        use.className = 'max-w-[9.5rem] truncate text-[11px] font-bold text-slate-200 transition hover:text-white';
+        use.title = q;
+        use.textContent = q;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.dataset.recentDel = q;
+        del.className = 'rounded p-0.5 text-slate-400 transition hover:bg-white/10 hover:text-white';
+        del.setAttribute('aria-label', `${q} 삭제`);
+        del.textContent = '×';
+        chip.append(use, del);
+        box.appendChild(chip);
+      });
+      wrap.classList.toggle('hidden', items.length === 0);
+    }
+    function storeRecentSearch(q) {
+      if (!q) return;
+      const next = [q, ...loadRecentSearches().filter((v) => v !== q)].slice(0, SEARCH_RECENT_MAX);
+      try { localStorage.setItem(SEARCH_RECENT_KEY, JSON.stringify(next)); } catch (_) {}
+      renderRecentSearches(next);
+    }
+    function removeRecentSearch(q) {
+      const next = loadRecentSearches().filter((v) => v !== q);
+      try { localStorage.setItem(SEARCH_RECENT_KEY, JSON.stringify(next)); } catch (_) {}
+      renderRecentSearches(next);
+    }
+    function updateSearchMode() {
+      const q = searchInputValue();
+      const mode = searchModeOf(q);
+      const badge = document.getElementById('search-mode');
+      const label = document.getElementById('search-mode-text');
+      const hint = document.getElementById('search-enter-hint');
+      const tools = document.getElementById('search-case-tools');
+      if (label) label.textContent = mode === 'case' ? '사건번호 모드' : '지역·단지명 모드';
+      if (badge) {
+        badge.className = mode === 'case'
+          ? 'inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 ring-1 ring-amber-300/40'
+          : 'inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 ring-1 ring-emerald-300/40';
+      }
+      if (hint) hint.textContent = mode === 'case' ? 'Enter → 경매마당에서 사건번호 검색' : 'Enter → 네이버 지도에서 바로 검색';
+      if (tools) tools.classList.toggle('hidden', mode !== 'case');
+      document.querySelectorAll('[data-rec]').forEach((el) => {
+        el.classList.toggle('is-rec', el.dataset.rec === mode);
+      });
+    }
+    function warnSearchEmpty() {
+      showToast('검색어를 먼저 입력해 주세요');
+      const input = document.getElementById('search-input');
+      if (input) input.focus();
+    }
+    function launchSearchSite(key) {
+      const site = SEARCH_SITES[key];
+      if (!site) return;
+      const q = searchInputValue();
+      if (!q) { warnSearchEmpty(); return; }
+      storeRecentSearch(q);
+      if (site.copy) {
+        copyTextWithToast(q, site.note ? `검색어를 복사했어요. ${site.note}` : '검색어를 복사했어요! 열린 창에 붙여넣기 하세요');
+        window.open(site.url, '_blank', 'noopener');
+      } else {
+        window.open(site.url(q), '_blank', 'noopener');
         showToast('새 탭에서 검색 결과를 열었어요');
       }
     }
-    (function initQuickSearch() {
-      const input = document.getElementById('quick-search');
+    (function initSearchTab() {
+      const input = document.getElementById('search-input');
       if (!input) return;
-      const clearBtn = document.getElementById('quick-search-clear');
+      const clearBtn = document.getElementById('search-clear');
       const syncClear = () => { if (clearBtn) clearBtn.classList.toggle('hidden', !input.value); };
-      input.addEventListener('input', syncClear);
-      syncClear();
 
-      document.querySelectorAll('[data-quick-site]').forEach((link) => {
-        link.addEventListener('click', (ev) => runQuickSearch(link, ev));
+      input.addEventListener('input', () => { syncClear(); updateSearchMode(); });
+      input.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        launchSearchSite(searchModeOf(searchInputValue()) === 'case' ? 'madangs' : 'navermap');
       });
-      document.querySelectorAll('.quick-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          input.value = chip.dataset.q || chip.textContent.trim();
-          syncClear();
-          input.focus();
+      if (clearBtn) clearBtn.addEventListener('click', () => {
+        input.value = '';
+        syncClear();
+        updateSearchMode();
+        input.focus();
+      });
+      const enterBtn = document.getElementById('search-enter');
+      if (enterBtn) enterBtn.addEventListener('click', () => {
+        launchSearchSite(searchModeOf(searchInputValue()) === 'case' ? 'madangs' : 'navermap');
+      });
+
+      // 링크(<a target="_blank">) 기본 이동을 그대로 살려 팝업 차단 없이 새 탭을 엽니다.
+      document.querySelectorAll('[data-search-site]').forEach((link) => {
+        link.addEventListener('click', (ev) => {
+          const site = SEARCH_SITES[link.dataset.searchSite];
+          if (!site) return;
+          const q = searchInputValue();
+          if (!q) { ev.preventDefault(); warnSearchEmpty(); return; }
+          storeRecentSearch(q);
+          if (site.copy) {
+            copyTextWithToast(q, site.note ? `검색어를 복사했어요. ${site.note}` : '검색어를 복사했어요! 열린 창에 붙여넣기 하세요');
+          } else {
+            link.setAttribute('href', site.url(q));
+            showToast('새 탭에서 검색 결과를 열었어요');
+          }
         });
       });
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => { input.value = ''; syncClear(); input.focus(); });
-      }
-      const submitQuick = () => {
-        const q = quickQueryValue();
-        if (!q) { quickWarnEmpty(); return; }
-        quickLaunch(/\d{4}\s*타경/.test(q) ? 'madangs' : 'navermap');
-      };
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); submitQuick(); }
+
+      const copyAll = document.getElementById('search-copy-all');
+      if (copyAll) copyAll.addEventListener('click', () => {
+        const q = searchInputValue();
+        if (!q) { warnSearchEmpty(); return; }
+        storeRecentSearch(q);
+        const parts = searchCaseParts(q);
+        copyTextWithToast(parts ? parts.full : q, `사건번호를 복사했어요 (${parts ? parts.full : q})`);
       });
-      const goBtn = document.getElementById('quick-search-enter');
-      if (goBtn) goBtn.addEventListener('click', submitQuick);
+      const copyNo = document.getElementById('search-copy-no');
+      if (copyNo) copyNo.addEventListener('click', () => {
+        const q = searchInputValue();
+        const parts = searchCaseParts(q);
+        if (!parts) { showToast('사건번호에서 타경 뒤 번호를 찾지 못했어요'); input.focus(); return; }
+        storeRecentSearch(q);
+        copyTextWithToast(parts.no, `번호만 복사했어요 (${parts.no})`);
+      });
+
+      const recentClear = document.getElementById('search-recent-clear');
+      if (recentClear) recentClear.addEventListener('click', () => {
+        try { localStorage.removeItem(SEARCH_RECENT_KEY); } catch (_) {}
+        renderRecentSearches([]);
+        showToast('최근 검색을 지웠어요');
+      });
+      const recentBox = document.getElementById('search-recent-list');
+      if (recentBox) recentBox.addEventListener('click', (ev) => {
+        const delBtn = ev.target.closest('[data-recent-del]');
+        if (delBtn) { removeRecentSearch(delBtn.dataset.recentDel); return; }
+        const useBtn = ev.target.closest('[data-recent-use]');
+        if (useBtn) {
+          input.value = useBtn.dataset.recentUse;
+          syncClear();
+          updateSearchMode();
+          input.focus();
+        }
+      });
+
+      syncClear();
+      updateSearchMode();
+      renderRecentSearches();
     })();
 
     const STORAGE_KEY = 'hapa_auction_calc_v1';
@@ -1642,14 +1846,14 @@
     });
 
     function switchCalcSubtab(tab) {
-      ['short', 'vat', 'rent', 'sites', 'news'].forEach((t) => {
+      ['short', 'vat', 'rent', 'search', 'sites', 'news'].forEach((t) => {
         const el = document.getElementById(`subtab-${t}`);
         const active = t === tab;
         el.classList.toggle('hidden', !active);
         if (t === 'vat' || t === 'rent') el.classList.toggle('grid', active);
       });
       const strip = document.getElementById('quick-strip');
-      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news');
+      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search');
       const mobBar = document.getElementById('mobile-sticky-bar');
       if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short');
       document.querySelectorAll('.calc-subtab').forEach((b) => {
