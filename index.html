@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>경매 수익률 계산기 | made by HAPA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .card-soft {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+    }
+    .site-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 640px) {
+      input, select { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 text-amber-400 shadow-md">
+          <i data-lucide="calculator" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">경매 수익률 계산기</h1>
+            <span class="rounded-full bg-slate-900 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-400 shadow-sm">made by HAPA (하파)</span>
+          </div>
+          <p class="text-[11px] text-slate-500">낙찰가·대출·취득세·명도·수리·세금을 반영한 세후 순수익 시뮬레이션</p>
+        </div>
+      </div>
+
+      <!-- Mode Sub-tabs -->
+      <div class="no-scrollbar flex w-full sm:w-auto overflow-x-auto items-center rounded-2xl bg-slate-900 p-1 text-white shadow-sm gap-0.5 whitespace-nowrap">
+        <button type="button" data-calctab="short" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">단기매도</button>
+        <button type="button" data-calctab="vat" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부가세</button>
+        <button type="button" data-calctab="rent" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">월세 수익률</button>
+        <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
+        <button type="button" data-calctab="news" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부동산·경제 뉴스</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-4 pb-24 sm:px-6 lg:pb-8 space-y-4 sm:space-y-5">
+
+    <!-- Compact Quick Strip (Top 5 + View All) -->
+    <div id="quick-strip" class="card-soft flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
+      <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs pb-0.5 sm:pb-0">
+        <span class="mr-1 font-extrabold text-slate-500">빠른 이동</span>
+        <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 font-bold text-amber-900 hover:bg-amber-100 transition">1. 경매마당</a>
+        <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100 transition">2. 마이옥션</a>
+        <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">3. 네이버 부동산</a>
+        <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">4. 네이버 지도</a>
+        <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-200 transition">5. 아실</a>
+      </div>
+      <button type="button" id="btn-open-sites-tab" class="text-xs font-extrabold text-blue-600 hover:underline">전체 9개 사이트 보기 →</button>
+    </div>
+
+    <!-- SUBTAB A: 단기매도 -->
+    <section id="subtab-short" class="space-y-4">
+      <!-- Scenario Pills + Auto-save badge -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="scenario-tabs" class="flex flex-wrap items-center gap-2"></div>
+          <button id="btn-add-scenario" type="button" class="inline-flex items-center gap-1 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-slate-400 hover:bg-slate-50 transition">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            <span>사례 추가</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-3 w-3"></i>
+            <span>자동 저장됨</span>
+          </span>
+          <button id="btn-reset-all" type="button" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">초기화</button>
+        </div>
+      </div>
+
+      <!-- 0. 목표 수익률 기반 최대 입찰가 역산기 -->
+      <div class="card-soft rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-500">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="target" class="h-4 w-4 text-amber-600"></i>
+              <h2 class="text-sm font-extrabold text-slate-900">목표 수익률 기반 최대 입찰가 역산기</h2>
+            </div>
+            <p class="mt-0.5 text-[11px] text-slate-500">현재 입력된 예상 매도가·대출·세금·수리비 기준으로 목표치를 만족하는 상한 입찰가를 계산합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+              <button type="button" id="btn-rev-roi" class="rounded-md bg-slate-900 px-2.5 py-1 text-white">목표 수익률(%)</button>
+              <button type="button" id="btn-rev-profit" class="rounded-md px-2.5 py-1 text-slate-600">목표 순수익(원)</button>
+            </div>
+            <div class="relative w-36">
+              <input id="inp-rev-target" type="number" inputmode="numeric" step="1" min="0" value="40" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 pr-8 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+              <span id="rev-unit" class="absolute right-2.5 top-2 text-xs font-bold text-slate-500">%</span>
+            </div>
+            <button id="btn-calc-reverse" type="button" class="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400 transition">최대 입찰가 계산</button>
+          </div>
+        </div>
+        <div id="rev-result-box" class="mt-3 hidden flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-900 px-4 py-3 text-white">
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <div>
+              <span class="text-slate-400">추천 최대 입찰가: </span>
+              <strong id="rev-out-bid" class="text-base font-extrabold text-amber-400 tabular-nums">0원</strong>
+              <span id="rev-out-bid-kor" class="ml-1 text-slate-300">(0원)</span>
+            </div>
+            <div class="text-slate-300">예상 세후 순수익 <strong id="rev-out-profit" class="text-white tabular-nums">0원</strong></div>
+          </div>
+          <button id="btn-apply-reverse" type="button" class="rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-900 hover:bg-amber-100 transition">이 입찰가 바로 적용 →</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <!-- Left Input Panels -->
+        <div class="space-y-4 lg:col-span-7">
+          <!-- 1. 기본 정보 -->
+          <div class="card-soft rounded-2xl p-5">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+              <h2 class="text-base font-extrabold text-slate-900">기본 정보</h2>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="inp-type" class="block text-xs font-semibold text-slate-600 mb-1.5">물건 유형</label>
+                <select id="inp-type" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="villa">빌라·다세대</option>
+                  <option value="apt">아파트</option>
+                  <option value="officetel">오피스텔</option>
+                  <option value="commercial">상가·근린시설</option>
+                </select>
+                <p id="type-tax-hint" class="mt-1.5 text-[11px] text-slate-500">주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="inp-bid" class="block text-xs font-semibold text-slate-600 mb-1.5">낙찰가 (원)</label>
+                  <input id="inp-bid" type="number" inputmode="numeric" step="1000000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="hint-bid" class="mt-1 text-xs font-semibold text-slate-500">1억 2,000만원</p>
+                </div>
+                <div>
+                  <label for="inp-sell" class="block text-xs font-semibold text-slate-600 mb-1.5">예상 매도가 (원)</label>
+                  <input id="inp-sell" type="number" inputmode="numeric" step="1000000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="hint-sell" class="mt-1 text-xs font-semibold text-slate-500">2억 7,000만원</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="inp-assumed" class="block text-xs font-semibold text-slate-600 mb-1.5">매수인 인수금액 (대항력 있는 선순위 임차인 보증금 등)</label>
+                <input id="inp-assumed" type="number" inputmode="numeric" step="1000000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="hint-assumed" class="mt-1 text-[11px] font-medium text-slate-500">0원 · 인수금액이 있으면 실질 취득원가와 필요 현금에 자동 합산됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 대출 -->
+          <div class="card-soft rounded-2xl p-5">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+                <h2 class="text-base font-extrabold text-slate-900">대출</h2>
+              </div>
+              <div class="flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                <button type="button" id="btn-loan-ratio" class="rounded-md bg-slate-900 px-2.5 py-1 text-white">비율로</button>
+                <button type="button" id="btn-loan-amount" class="rounded-md px-2.5 py-1 text-slate-600 hover:text-slate-900">금액으로</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div id="wrap-loan-ratio">
+                <label for="inp-loan-ratio" class="block text-xs font-semibold text-slate-600 mb-1.5">대출 비율 (낙찰가 대비)</label>
+                <div class="relative">
+                  <input id="inp-loan-ratio" type="number" inputmode="numeric" step="1" min="0" max="100" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 pr-8 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <span class="absolute right-3 top-2.5 text-sm font-bold text-slate-500">%</span>
+                </div>
+                <p id="hint-loan-amt" class="mt-1 text-xs font-semibold text-slate-500">대출금 9,600만원</p>
+              </div>
+              <div id="wrap-loan-amount" class="hidden">
+                <label for="inp-loan-amount" class="block text-xs font-semibold text-slate-600 mb-1.5">대출 금액 (원)</label>
+                <input id="inp-loan-amount" type="number" inputmode="numeric" step="1000000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="hint-loan-pct" class="mt-1 text-xs font-semibold text-slate-500">낙찰가 대비 80.0%</p>
+              </div>
+
+              <div>
+                <label for="inp-loan-rate" class="block text-xs font-semibold text-slate-600 mb-1.5">대출 금리 (연)</label>
+                <div class="relative">
+                  <input id="inp-loan-rate" type="number" inputmode="decimal" step="0.1" min="0" max="30" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 pr-8 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <span class="absolute right-3 top-2.5 text-sm font-bold text-slate-500">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 items-center">
+              <div>
+                <label for="inp-hold-months" class="block text-xs font-semibold text-slate-600 mb-1.5">보유 기간 (이자·양도세 계산)</label>
+                <div class="relative">
+                  <input id="inp-hold-months" type="number" inputmode="numeric" step="1" min="1" max="120" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 pr-12 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-500">개월</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 text-right">
+                <p class="text-[11px] font-medium text-slate-500">예상 대출이자</p>
+                <p id="out-loan-interest" class="text-sm font-extrabold text-slate-900 tabular-nums">2,448,000원</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 취득 비용 -->
+          <div class="card-soft rounded-2xl p-5">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+              <h2 class="text-base font-extrabold text-slate-900">취득 비용</h2>
+            </div>
+
+            <div class="mb-4">
+              <span class="block text-xs font-semibold text-slate-600 mb-1.5">주택 수 · 매수 주체 (취득세 중과 선택)</span>
+              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-3 text-xs font-bold">
+                <button type="button" id="btn-tier-h1" class="rounded-xl bg-slate-900 py-2 px-2.5 text-white transition">1주택 · 비조정 2주택 (1~3%)</button>
+                <button type="button" id="btn-tier-h2" class="rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition">조정 2주택 · 비조정 3주택 (8%)</button>
+                <button type="button" id="btn-tier-h3" class="rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition">조정 3주택↑ · 법인 (12%)</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <span class="block text-xs font-semibold text-slate-600 mb-1.5">취득세율 (지방교육세·농특세 포함)</span>
+                <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                  <button type="button" id="btn-acq-auto" class="flex-1 rounded-md bg-slate-900 py-1 text-white">자동 계산</button>
+                  <button type="button" id="btn-acq-manual" class="flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900">직접 입력</button>
+                </div>
+                <div class="relative">
+                  <input id="inp-acq-rate" type="number" inputmode="decimal" step="0.1" min="0" max="20" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2 pr-8 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none" />
+                  <span class="absolute right-3 top-2 text-sm font-bold text-slate-500">%</span>
+                </div>
+                <p id="hint-acq-detail" class="mt-1 text-[11px] text-slate-500">취득세 1% + 교육세 0.1%</p>
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold text-slate-600 mb-1.5">법무·부대비용</span>
+                <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                  <button type="button" id="btn-legal-half" class="flex-1 rounded-md bg-slate-900 py-1 text-white">취득세 50%</button>
+                  <button type="button" id="btn-legal-pct" class="flex-1 rounded-md py-1 text-slate-600">낙찰가 %</button>
+                  <button type="button" id="btn-legal-manual" class="flex-1 rounded-md py-1 text-slate-600">직접</button>
+                </div>
+                <input id="inp-legal-val" type="number" inputmode="numeric" step="10000" min="0" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none" />
+                <p id="hint-legal-detail" class="mt-1 text-[11px] text-slate-500">법무·부대비용 66만원</p>
+              </div>
+            </div>
+
+            <label class="mt-3 flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+              <input id="chk-over85" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+              <span>전용면적 85㎡ 초과 (주택 농특세 0.2% 추가 / 오피스텔 중개보수 0.9% 적용)</span>
+            </label>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+              <span class="text-xs font-bold text-slate-600">취득 비용 소계</span>
+              <span id="out-acq-subtotal" class="text-sm font-extrabold text-slate-900 tabular-nums">1,980,000원</span>
+            </div>
+          </div>
+
+          <!-- 4. 명도·운영·매도 비용 -->
+          <div class="card-soft rounded-2xl p-5">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+              <h2 class="text-base font-extrabold text-slate-900">명도 · 운영 · 매도 비용</h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="inp-eviction" class="block text-xs font-semibold text-slate-600 mb-1.5">명도비 (이사비)</label>
+                <input id="inp-eviction" type="number" inputmode="numeric" step="100000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="hint-eviction" class="mt-1 text-[11px] text-slate-500">100만원</p>
+              </div>
+              <div>
+                <label for="inp-repair" class="block text-xs font-semibold text-slate-600 mb-1.5">인테리어 · 수리</label>
+                <input id="inp-repair" type="number" inputmode="numeric" step="100000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="hint-repair" class="mt-1 text-[11px] text-slate-500">300만원</p>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <span class="block text-xs font-semibold text-slate-600 mb-1.5">중개수수료</span>
+                <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                  <button type="button" id="btn-broker-auto" class="flex-1 rounded-md bg-slate-900 py-1 text-white">법정 상한요율 자동</button>
+                  <button type="button" id="btn-broker-manual" class="flex-1 rounded-md py-1 text-slate-600">직접 입력</button>
+                </div>
+                <input id="inp-broker-fee" type="number" inputmode="numeric" step="10000" min="0" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none" />
+                <p id="hint-broker-detail" class="mt-1 text-[11px] text-slate-500">주택 0.4% + 부가세 10%</p>
+                <label class="mt-2 flex cursor-pointer items-center gap-2 text-[11px] font-medium text-slate-700">
+                  <input id="chk-broker-vat" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-slate-900" />
+                  <span>중개보수 부가세 10% 포함 (일반과세 중개사무소)</span>
+                </label>
+              </div>
+
+              <div>
+                <div class="mb-1.5 flex items-center justify-between">
+                  <label for="inp-sell-vat" class="text-xs font-semibold text-slate-600">매도 부가세 (건물분)</label>
+                  <button id="btn-pull-vat" type="button" class="text-[11px] font-bold text-blue-600 hover:underline">부가세 탭 결과 가져오기</button>
+                </div>
+                <input id="inp-sell-vat" type="number" inputmode="numeric" step="10000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="hint-sell-vat" class="mt-1 text-[11px] text-slate-500">국민주택규모(85㎡ 이하) 주택은 면세</p>
+              </div>
+            </div>
+
+            <!-- Collapsible extra costs -->
+            <div class="mt-4 border-t border-slate-100 pt-3">
+              <button id="btn-toggle-extra" type="button" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900">
+                <span id="extra-arrow">+</span>
+                <span>미납 관리비 · 중도상환수수료 · 기타 비용</span>
+              </button>
+              <div id="extra-costs-panel" class="mt-3 hidden grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label for="inp-unpaid" class="block text-[11px] font-semibold text-slate-500 mb-1">미납 관리비</label>
+                  <input id="inp-unpaid" type="number" inputmode="numeric" step="10000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-right text-xs font-bold text-slate-900 tabular-nums" />
+                </div>
+                <div>
+                  <label for="inp-early-fee" class="block text-[11px] font-semibold text-slate-500 mb-1">중도상환수수료</label>
+                  <input id="inp-early-fee" type="number" inputmode="numeric" step="10000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-right text-xs font-bold text-slate-900 tabular-nums" />
+                </div>
+                <div>
+                  <label for="inp-other-cost" class="block text-[11px] font-semibold text-slate-500 mb-1">기타 비용</label>
+                  <input id="inp-other-cost" type="number" inputmode="numeric" step="10000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-right text-xs font-bold text-slate-900 tabular-nums" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+              <span class="text-xs font-bold text-slate-600">명도·운영·매도 비용 소계</span>
+              <span id="out-op-subtotal" class="text-sm font-extrabold text-slate-900 tabular-nums">5,188,000원</span>
+            </div>
+          </div>
+
+          <!-- 5. 세금 계산 방식 -->
+          <div class="card-soft rounded-2xl p-5">
+            <div class="mb-3 flex items-center gap-2">
+              <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+              <h2 class="text-base font-extrabold text-slate-900">세금 계산 방식</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <button type="button" id="btn-tax-biz" class="rounded-xl border-2 border-slate-900 bg-slate-900 p-3 text-left text-white transition">
+                <p class="text-xs font-extrabold">매매사업자 (종합소득세)</p>
+                <p class="mt-0.5 text-[11px] text-slate-300">누진세율 6%~45% + 지방소득세 10% (대출이자 경비 인정)</p>
+              </button>
+              <button type="button" id="btn-tax-personal" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left text-slate-700 hover:bg-slate-100 transition">
+                <p class="text-xs font-extrabold">개인 양도 (양도소득세)</p>
+                <p id="personal-tax-desc" class="mt-0.5 text-[11px] text-slate-500">주택 1년 미만 70%·1~2년 60% / 2년↑ 기본세율 (대출이자 경비 제외)</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Dark Summary Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-20">
+          <div class="mb-2.5 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">실시간 세후 수익 분석</span>
+            <button id="btn-export-png" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50 transition">
+              <i data-lucide="download" class="h-3.5 w-3.5"></i>
+              <span>결과 PNG 저장</span>
+            </button>
+          </div>
+
+          <div id="result-card-capture" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl">
+            <div class="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-amber-400/10 blur-2xl"></div>
+            <div class="relative flex items-center justify-between text-xs text-slate-400">
+              <span id="res-scenario-name" class="font-bold text-slate-200">기본 사례</span>
+              <span id="res-date" class="tabular-nums">2026.12.03</span>
+            </div>
+
+            <div class="relative mt-4">
+              <p class="text-xs font-medium text-slate-400">예상 수익률 (총 투입 현금 대비)</p>
+              <p id="res-roi" class="mt-1 text-5xl font-extrabold tracking-tight text-amber-400 tabular-nums">0.0%</p>
+            </div>
+
+            <div class="relative mt-4">
+              <p class="text-xs font-medium text-slate-400">세후 순수익</p>
+              <p id="res-net-profit" class="mt-0.5 text-3xl font-extrabold text-white tabular-nums">0원</p>
+              <p id="res-net-profit-kor" class="mt-0.5 text-xs font-medium text-slate-400">0원</p>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-800/80 p-3.5 border border-slate-700/60">
+                <p class="text-[11px] font-medium text-slate-400">입찰 시 필요 현금</p>
+                <p id="res-bid-cash" class="mt-1 text-base font-extrabold text-white tabular-nums">0원</p>
+                <p id="res-bid-cash-kor" class="mt-0.5 text-[11px] text-slate-400">0원</p>
+              </div>
+              <div class="rounded-2xl bg-slate-800/80 p-3.5 border border-slate-700/60">
+                <p class="text-[11px] font-medium text-slate-400">매도까지 필요 현금</p>
+                <p id="res-total-cash" class="mt-1 text-base font-extrabold text-white tabular-nums">0원</p>
+                <p id="res-total-cash-kor" class="mt-0.5 text-[11px] text-slate-400">0원</p>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-2.5 border-t border-slate-700/80 pt-4 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">매수인 인수금액 (선순위 보증금)</span>
+                <span id="res-assumed" class="font-bold text-slate-200 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">매매차익 (매도가 - 낙찰가 - 인수금)</span>
+                <span id="res-gross-gain" class="font-bold text-slate-100 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">제비용 (세금 제외)</span>
+                <span id="res-exp-notax" class="font-bold text-slate-100 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="res-tax-base-label" class="text-slate-400">과세표준 (사업소득)</span>
+                <span id="res-tax-base" class="font-bold text-slate-100 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="res-tax-label" class="text-slate-400">종합소득세 (지방세 포함)</span>
+                <span id="res-income-tax" class="font-bold text-rose-400 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-slate-700/60 pt-2.5">
+                <span class="font-semibold text-slate-300">총비용 (세금 포함)</span>
+                <span id="res-total-cost" class="font-extrabold text-white tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">대출금</span>
+                <span id="res-loan" class="font-bold text-slate-200 tabular-nums">0원</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">현금 (낙찰가 - 대출)</span>
+                <span id="res-equity" class="font-bold text-slate-200 tabular-nums">0원</span>
+              </div>
+            </div>
+
+            <!-- Expandable Cost Detail -->
+            <div class="mt-4 border-t border-slate-700/80 pt-3">
+              <button id="btn-toggle-cost-detail" type="button" class="flex w-full items-center justify-center gap-1 rounded-xl bg-slate-800/80 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <span>비용 항목 상세</span>
+                <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+              </button>
+              <div id="res-cost-detail" class="mt-3 hidden space-y-1.5 text-[11px] text-slate-300"></div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-[10px] text-slate-400">
+              <span>경매 수익률 시뮬레이션</span>
+              <span>made by <strong class="text-amber-400">HAPA (하파)</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBTAB B: 부가세 계산기 -->
+    <section id="subtab-vat" class="hidden grid-cols-1 gap-5 lg:grid-cols-12">
+      <div class="card-soft rounded-2xl p-5 lg:col-span-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+          <h2 class="text-base font-extrabold text-slate-900">매도 부가세 (건물분) 계산기</h2>
+        </div>
+        <p class="text-xs text-slate-500">토지·건물 시가표준액(공시지가·기준시가) 비율로 건물분 공급가액과 매도 부가세 10%를 안분 계산합니다.</p>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="vat-sell-price" class="block text-xs font-semibold text-slate-600 mb-1.5">매도가액 (부가세 포함, 원)</label>
+            <input id="vat-sell-price" type="number" inputmode="numeric" step="1000000" value="270000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="vat-exempt" class="block text-xs font-semibold text-slate-600 mb-1.5">부가세 과세 구분</label>
+            <select id="vat-exempt" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900">
+              <option value="taxable">과세 (상가 · 오피스텔 · 85㎡ 초과 주택)</option>
+              <option value="exempt">면세 (전용 85㎡ 이하 국민주택규모)</option>
+            </select>
+          </div>
+          <div>
+            <label for="vat-land-std" class="block text-xs font-semibold text-slate-600 mb-1.5">토지 시가표준액 (원)</label>
+            <input id="vat-land-std" type="number" inputmode="numeric" step="1000000" value="95000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="vat-bldg-std" class="block text-xs font-semibold text-slate-600 mb-1.5">건물 시가표준액 (원)</label>
+            <input id="vat-bldg-std" type="number" inputmode="numeric" step="1000000" value="105000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">산출된 매도 부가세 (건물분 10%)</p>
+          <p id="vat-out-amount" class="mt-1 text-4xl font-extrabold text-amber-400 tabular-nums">0원</p>
+          <div class="mt-5 space-y-2.5 border-t border-slate-800 pt-4 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">건물분 비율</span><span id="vat-out-ratio" class="font-bold tabular-nums">0%</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">건물분 매도가액</span><span id="vat-out-bldg-price" class="font-bold tabular-nums">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">공급가액 (부가세 제외)</span><span id="vat-out-supply" class="font-bold tabular-nums">0원</span></div>
+          </div>
+        </div>
+        <div class="mt-6 space-y-3">
+          <button id="btn-apply-vat" type="button" class="w-full rounded-xl bg-amber-500 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400">
+            단기매도 탭에 부가세 적용하기 →
+          </button>
+          <p class="text-right text-[10px] text-slate-400">made by <strong class="text-amber-400">HAPA (하파)</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBTAB C: 월세 수익률 계산기 -->
+    <section id="subtab-rent" class="hidden grid-cols-1 gap-5 lg:grid-cols-12">
+      <div class="card-soft rounded-2xl p-5 lg:col-span-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+          <h2 class="text-base font-extrabold text-slate-900">임대 · 월세 수익률 계산기</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="rent-bid" class="block text-xs font-semibold text-slate-600 mb-1.5">낙찰가 (원)</label>
+            <input id="rent-bid" type="number" inputmode="numeric" step="1000000" value="120000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="rent-extra" class="block text-xs font-semibold text-slate-600 mb-1.5">취득·수리·명도 부대비용 (원)</label>
+            <input id="rent-extra" type="number" inputmode="numeric" step="500000" value="6000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="rent-deposit" class="block text-xs font-semibold text-slate-600 mb-1.5">임대 보증금 (원)</label>
+            <input id="rent-deposit" type="number" inputmode="numeric" step="1000000" value="20000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="rent-monthly" class="block text-xs font-semibold text-slate-600 mb-1.5">월세 (원)</label>
+            <input id="rent-monthly" type="number" inputmode="numeric" step="50000" value="750000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="rent-loan" class="block text-xs font-semibold text-slate-600 mb-1.5">대출금 (원)</label>
+            <input id="rent-loan" type="number" inputmode="numeric" step="1000000" value="80000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+          <div>
+            <label for="rent-rate" class="block text-xs font-semibold text-slate-600 mb-1.5">대출 금리 (연 %)</label>
+            <input id="rent-rate" type="number" inputmode="decimal" step="0.1" value="4.8" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">레버리지 연 수익률 (실투자금 대비)</p>
+          <p id="rent-out-roi" class="mt-1 text-5xl font-extrabold text-amber-400 tabular-nums">0.0%</p>
+          <p class="mt-4 text-xs font-medium text-slate-400">월 순현금흐름 (월세 - 월 이자)</p>
+          <p id="rent-out-monthly-net" class="mt-0.5 text-2xl font-extrabold text-white tabular-nums">0원</p>
+          <div class="mt-5 space-y-2.5 border-t border-slate-800 pt-4 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">실투자금 (총투입 - 보증금 - 대출)</span><span id="rent-out-equity" class="font-bold tabular-nums">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">연 임대수익</span><span id="rent-out-annual-gross" class="font-bold tabular-nums">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">연 대출이자</span><span id="rent-out-annual-int" class="font-bold text-rose-400 tabular-nums">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">연 순수익</span><span id="rent-out-annual-net" class="font-bold text-emerald-400 tabular-nums">0원</span></div>
+          </div>
+        </div>
+        <p class="mt-5 text-right text-[10px] text-slate-400">made by <strong class="text-amber-400">HAPA (하파)</strong></p>
+      </div>
+    </section>
+    <!-- SUBTAB D: 경매·시세 사이트 모음 페이지 -->
+    <section id="subtab-sites" class="hidden space-y-5">
+      <div class="card-soft rounded-2xl p-5 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">경매 · 공매 · 시세 사이트 모음</h2>
+            <p class="mt-0.5 text-xs text-slate-500">물건 검색부터 시세 파악, 입지 로드뷰까지 순서대로 바로 이동할 수 있습니다.</p>
+          </div>
+          <span class="rounded-full bg-slate-900 px-3 py-1 text-[11px] font-bold text-amber-400">made by HAPA (하파)</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50/70 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">1순위 · 경매</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">1. 경매마당</h3>
+              <p class="mt-0.5 text-xs text-slate-600">전국 법원 경매·공매 통합 물건 검색</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-700"></i>
+          </a>
+
+          <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-rose-200/80 px-2 py-0.5 text-[10px] font-extrabold text-rose-950">2순위 · 무료 경매</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">2. 마이옥션</h3>
+              <p class="mt-0.5 text-xs text-slate-600">무료 경매 물건 열람 및 기일 확인</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-rose-600"></i>
+          </a>
+
+          <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">3순위 · 매물/호가</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">3. 네이버 부동산</h3>
+              <p class="mt-0.5 text-xs text-slate-600">현장 매물 호가, 전월세 시세, 단지 정보</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+          </a>
+
+          <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">4순위 · 입지/거리뷰</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">4. 네이버 지도</h3>
+              <p class="mt-0.5 text-xs text-slate-600">거리뷰, 역세권·학군·주변 상권 확인</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+          </a>
+
+          <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">5순위 · 아파트 분석</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">5. 아실</h3>
+              <p class="mt-0.5 text-xs text-slate-500">실거래가 비교, 매물 증감, 입주 물량</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
+          </a>
+
+          <a href="https://zippoom.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">6순위 · 실거래/후기</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">6. 집품</h3>
+              <p class="mt-0.5 text-xs text-slate-500">빌라·아파트 실거래가 및 실거주 후기</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
+          </a>
+
+          <a href="https://www.bdsplanet.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/50 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-blue-200/80 px-2 py-0.5 text-[10px] font-extrabold text-blue-950">7순위 · 전국 실거래</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">7. 부동산플래닛</h3>
+              <p class="mt-0.5 text-xs text-slate-600">전국 주거·상업용 실거래가 및 건물 정보</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-blue-600"></i>
+          </a>
+
+          <a href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">8순위 · 공식 경매</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">8. 법원경매정보</h3>
+              <p class="mt-0.5 text-xs text-slate-600">대법원 매각물건명세서·감정평가서 열람</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-600"></i>
+          </a>
+
+          <a href="https://www.onbid.co.kr/op/meminf/lgnmng/prtllgn/PrtlLgnController/main.do" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-orange-200 bg-orange-50/40 p-4 transition">
+            <div>
+              <span class="inline-block rounded-md bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-orange-900">9순위 · 공매</span>
+              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">9. 온비드</h3>
+              <p class="mt-0.5 text-xs text-slate-600">한국자산관리공사(캠코) 공매 입찰</p>
+            </div>
+            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-orange-600"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- SUBTAB E: 부동산·경제 뉴스 (매일 자동 업데이트) -->
+    <section id="subtab-news" class="hidden space-y-4">
+      <div class="card-soft rounded-2xl p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="h-4 w-1.5 rounded-full bg-blue-600"></span>
+              <h2 class="text-base font-extrabold text-slate-900">부동산 · 경제 뉴스 브리핑</h2>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">매일 07:00 자동 갱신</span>
+            </div>
+            <p id="news-updated-at" class="mt-1 text-xs text-slate-500">주요 부동산·금리·정책 헤드라인 (네이버 뉴스 검색 API · 매일 07:00 자동 갱신)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-refresh-news" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800 transition">
+              <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+              <span>최신 뉴스 불러오기</span>
+            </button>
+            <a href="https://news.naver.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100">네이버 뉴스 ↗</a>
+            <a href="https://www.hankyung.com/realestate" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">한경 부동산 ↗</a>
+            <a href="https://www.mk.co.kr/news/realestate" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">매경 부동산 ↗</a>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-newscat="all" class="news-cat-btn rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">전체</button>
+            <button type="button" data-newscat="realestate" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">부동산</button>
+            <button type="button" data-newscat="economy" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">경제·금리</button>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400"></i>
+            <input id="news-search" type="text" placeholder="뉴스 키워드 검색..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 focus:border-slate-400 focus:bg-white focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div id="news-list-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom Summary Bar (visible only on <lg when on 단기매도) -->
+  <div id="mobile-sticky-bar" class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/80 bg-slate-900/95 px-4 py-2.5 text-white backdrop-blur-md lg:hidden">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+      <div class="flex items-center gap-4 min-w-0">
+        <div>
+          <p class="text-[10px] text-slate-400">예상 수익률</p>
+          <p id="mob-res-roi" class="text-lg font-extrabold text-amber-400 tabular-nums leading-tight">0.0%</p>
+        </div>
+        <div class="h-7 w-px bg-slate-700"></div>
+        <div class="min-w-0">
+          <p class="text-[10px] text-slate-400">세후 순수익</p>
+          <p id="mob-res-profit" class="truncate text-sm font-extrabold text-white tabular-nums leading-tight">0원</p>
+        </div>
+      </div>
+      <button id="btn-scroll-result" type="button" class="shrink-0 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 active:scale-95 transition">
+        결과 상세 ↓
+      </button>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-3.5 text-center text-xs text-slate-500">
+    경매 수익률 계산기 · <span class="font-extrabold text-slate-800">made by HAPA (하파)</span>
+  </footer>
+
+  <script>
+    function fmtWon(n) {
+      return Math.round(n).toLocaleString('ko-KR') + '원';
+    }
+    function fmtKorUnit(n) {
+      const sign = n < 0 ? '-' : '';
+      const abs = Math.abs(Math.round(n));
+      if (abs === 0) return '0원';
+      const eok = Math.floor(abs / 100000000);
+      const man = Math.floor((abs % 100000000) / 10000);
+      let res = '';
+      if (eok > 0) res += eok.toLocaleString('ko-KR') + '억 ';
+      if (man > 0) res += man.toLocaleString('ko-KR') + '만원';
+      else if (eok > 0) res += '원';
+      else res += abs.toLocaleString('ko-KR') + '원';
+      return sign + res.trim();
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2400);
+    }
+
+    const STORAGE_KEY = 'hapa_auction_calc_v1';
+
+    function createDefaultScenario(name = '기본 사례') {
+      return {
+        id: Date.now() + Math.random(),
+        name,
+        type: 'villa',
+        bidPrice: 120000000,
+        sellPrice: 270000000,
+        assumedDeposit: 0,
+        loanMode: 'ratio',
+        loanRatio: 80,
+        loanAmount: 96000000,
+        loanRate: 5.1,
+        holdMonths: 6,
+        acqTier: 'h1', // 'h1' | 'h2' | 'h3'
+        acqMode: 'auto',
+        acqRate: 1.1,
+        over85: false,
+        legalMode: 'half',
+        legalManual: 660000,
+        eviction: 1000000,
+        repair: 3000000,
+        brokerMode: 'auto',
+        brokerManual: 1188000,
+        brokerVat: true,
+        sellVat: 0,
+        unpaid: 0,
+        earlyFee: 0,
+        otherCost: 0,
+        taxMode: 'biz'
+      };
+    }
+
+    let scenarios = [createDefaultScenario('기본 사례')];
+    let activeScenarioId = scenarios[0].id;
+    let revMode = 'roi'; // 'roi' | 'profit'
+    let lastReverseBid = null;
+
+    function saveStateToStorage() {
+      try {
+        const rentVat = {
+          vatSell: document.getElementById('vat-sell-price').value,
+          vatExempt: document.getElementById('vat-exempt').value,
+          vatLand: document.getElementById('vat-land-std').value,
+          vatBldg: document.getElementById('vat-bldg-std').value,
+          rentBid: document.getElementById('rent-bid').value,
+          rentExtra: document.getElementById('rent-extra').value,
+          rentDeposit: document.getElementById('rent-deposit').value,
+          rentMonthly: document.getElementById('rent-monthly').value,
+          rentLoan: document.getElementById('rent-loan').value,
+          rentRate: document.getElementById('rent-rate').value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ scenarios, activeScenarioId, rentVat }));
+      } catch (_) {}
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.scenarios) && parsed.scenarios.length > 0) {
+          scenarios = parsed.scenarios.map((sc) => ({ ...createDefaultScenario(sc.name), ...sc }));
+          activeScenarioId = parsed.activeScenarioId || scenarios[0].id;
+          if (!scenarios.some((x) => x.id === activeScenarioId)) activeScenarioId = scenarios[0].id;
+        }
+        if (parsed && parsed.rentVat) {
+          const rv = parsed.rentVat;
+          if (rv.vatSell !== undefined) document.getElementById('vat-sell-price').value = rv.vatSell;
+          if (rv.vatExempt !== undefined) document.getElementById('vat-exempt').value = rv.vatExempt;
+          if (rv.vatLand !== undefined) document.getElementById('vat-land-std').value = rv.vatLand;
+          if (rv.vatBldg !== undefined) document.getElementById('vat-bldg-std').value = rv.vatBldg;
+          if (rv.rentBid !== undefined) document.getElementById('rent-bid').value = rv.rentBid;
+          if (rv.rentExtra !== undefined) document.getElementById('rent-extra').value = rv.rentExtra;
+          if (rv.rentDeposit !== undefined) document.getElementById('rent-deposit').value = rv.rentDeposit;
+          if (rv.rentMonthly !== undefined) document.getElementById('rent-monthly').value = rv.rentMonthly;
+          if (rv.rentLoan !== undefined) document.getElementById('rent-loan').value = rv.rentLoan;
+          if (rv.rentRate !== undefined) document.getElementById('rent-rate').value = rv.rentRate;
+        }
+      } catch (_) {}
+    }
+
+    function getCurrentScenario() {
+      return scenarios.find((s) => s.id === activeScenarioId) || scenarios[0];
+    }
+
+    function calcAcqRateAuto(type, bidPrice, over85, acqTier = 'h1') {
+      if (type === 'officetel' || type === 'commercial') {
+        return { total: 4.6, desc: '취득세 4% + 농특세 0.2% + 교육세 0.4%' };
+      }
+      if (acqTier === 'h2') {
+        const agri = over85 ? 0.6 : 0.0;
+        const total = +(8.0 + 0.4 + agri).toFixed(2);
+        return { total, desc: `중과 8% + 교육세 0.4%${over85 ? ' + 농특세 0.6%' : ''}` };
+      }
+      if (acqTier === 'h3') {
+        const agri = over85 ? 1.0 : 0.0;
+        const total = +(12.0 + 0.4 + agri).toFixed(2);
+        return { total, desc: `중과 12% + 교육세 0.4%${over85 ? ' + 농특세 1.0%' : ''}` };
+      }
+      let base = 1.0;
+      if (bidPrice > 900000000) base = 3.0;
+      else if (bidPrice > 600000000) {
+        base = +(((bidPrice / 100000000) * 2 / 3) - 3).toFixed(4);
+      }
+      const edu = +(base * 0.1).toFixed(4);
+      const agri = over85 ? 0.2 : 0.0;
+      const total = +(base + edu + agri).toFixed(2);
+      return { total, desc: `취득세 ${base.toFixed(2).replace(/\.00$/, '')}% + 교육세 ${edu.toFixed(2).replace(/\.00$/, '')}%${over85 ? ' + 농특세 0.2%' : ''}` };
+    }
+
+    function calcBrokerAuto(type, sellPrice, includeVat, over85) {
+      let rate = 0.4;
+      let cap = Infinity;
+      let label = '주택';
+      if (type === 'officetel') {
+        if (over85) {
+          rate = 0.9;
+          label = '오피스텔(85㎡초과)';
+        } else {
+          rate = 0.5;
+          label = '오피스텔(85㎡이하)';
+        }
+      } else if (type === 'commercial') {
+        rate = 0.9;
+        label = '상가·주택외';
+      } else {
+        if (sellPrice < 50000000) { rate = 0.6; cap = 250000; }
+        else if (sellPrice < 200000000) { rate = 0.5; cap = 800000; }
+        else if (sellPrice < 900000000) { rate = 0.4; }
+        else if (sellPrice < 1200000000) { rate = 0.5; }
+        else if (sellPrice < 1500000000) { rate = 0.6; }
+        else { rate = 0.7; }
+      }
+      const baseFee = Math.min(Math.round(sellPrice * (rate / 100)), cap);
+      const fee = includeVat ? Math.round(baseFee * 1.1) : baseFee;
+      return { fee, rate, desc: `${label} ${rate}%${includeVat ? ' + 부가세 10%' : ''}` };
+    }
+
+    // 국세청 종합소득세 기본세율 (2023~2026 귀속, 지방소득세 10% 포함)
+    function calcIncomeTax(taxBase) {
+      if (taxBase <= 0) return 0;
+      const brackets = [
+        { upTo: 14000000, rate: 0.06, ded: 0 },
+        { upTo: 50000000, rate: 0.15, ded: 1260000 },
+        { upTo: 88000000, rate: 0.24, ded: 5760000 },
+        { upTo: 150000000, rate: 0.35, ded: 15440000 },
+        { upTo: 300000000, rate: 0.38, ded: 19940000 },
+        { upTo: 500000000, rate: 0.40, ded: 25940000 },
+        { upTo: 1000000000, rate: 0.42, ded: 35940000 },
+        { upTo: Infinity, rate: 0.45, ded: 65940000 }
+      ];
+      const b = brackets.find((x) => taxBase <= x.upTo);
+      const national = Math.max(0, Math.round(taxBase * b.rate - b.ded));
+      return Math.round(national * 1.1);
+    }
+
+    function calcShortSale(sc) {
+      const loanAmt = sc.loanMode === 'ratio'
+        ? Math.round(sc.bidPrice * (sc.loanRatio / 100))
+        : sc.loanAmount;
+      const loanRatioActual = sc.bidPrice > 0 ? (loanAmt / sc.bidPrice) * 100 : 0;
+      const loanInterest = Math.round(loanAmt * (sc.loanRate / 100) * (sc.holdMonths / 12));
+
+      const acqAuto = calcAcqRateAuto(sc.type, sc.bidPrice, sc.over85, sc.acqTier);
+      const acqRate = sc.acqMode === 'auto' ? acqAuto.total : sc.acqRate;
+      const acqTax = Math.round(sc.bidPrice * (acqRate / 100));
+
+      let legalFee = sc.legalManual;
+      if (sc.legalMode === 'half') legalFee = Math.round(acqTax * 0.5);
+      else if (sc.legalMode === 'pct') legalFee = Math.round(sc.bidPrice * 0.005);
+
+      const acqSubtotal = acqTax + legalFee;
+      const brokerAuto = calcBrokerAuto(sc.type, sc.sellPrice, sc.brokerVat, sc.over85);
+      const brokerFee = sc.brokerMode === 'auto' ? brokerAuto.fee : sc.brokerManual;
+
+      const assumed = sc.assumedDeposit || 0;
+      const opSubtotal = sc.eviction + sc.repair + brokerFee + sc.sellVat + sc.unpaid + sc.earlyFee + sc.otherCost;
+      const expNoTax = loanInterest + acqSubtotal + opSubtotal;
+      const grossGain = sc.sellPrice - sc.bidPrice - assumed;
+
+      let taxBase = 0;
+      let incomeTax = 0;
+      const isHousing = sc.type === 'villa' || sc.type === 'apt';
+
+      if (sc.taxMode === 'biz') {
+        taxBase = Math.max(0, grossGain - expNoTax);
+        incomeTax = calcIncomeTax(taxBase);
+      } else {
+        // 개인 양도소득세: 대출이자는 필요경비 불인정, 연 1회 기본공제 250만원
+        const expForCapitalGain = expNoTax - loanInterest;
+        const gainAfterExp = grossGain - expForCapitalGain;
+        taxBase = Math.max(0, gainAfterExp - 2500000);
+        if (sc.holdMonths < 12) {
+          incomeTax = Math.round(taxBase * (isHousing ? 0.70 : 0.50) * 1.1);
+        } else if (sc.holdMonths < 24) {
+          incomeTax = Math.round(taxBase * (isHousing ? 0.60 : 0.40) * 1.1);
+        } else {
+          incomeTax = calcIncomeTax(taxBase);
+        }
+      }
+
+      const totalCost = expNoTax + incomeTax;
+      const equity = Math.max(0, sc.bidPrice - loanAmt);
+      const bidCash = equity + assumed + acqSubtotal + sc.eviction;
+      const totalCash = equity + assumed + expNoTax;
+      const netProfit = grossGain - totalCost;
+      const roi = totalCash > 0 ? (netProfit / totalCash) * 100 : 0;
+
+      return {
+        loanAmt, loanRatioActual, loanInterest,
+        acqRate, acqDesc: acqAuto.desc, acqTax, legalFee, acqSubtotal,
+        brokerFee, brokerDesc: brokerAuto.desc,
+        opSubtotal, expNoTax, grossGain, taxBase, incomeTax, totalCost,
+        equity, bidCash, totalCash, netProfit, roi
+      };
+    }
+
+    function renderScenarioTabs() {
+      const wrap = document.getElementById('scenario-tabs');
+      wrap.innerHTML = '';
+      scenarios.forEach((sc) => {
+        const active = sc.id === activeScenarioId;
+        const pill = document.createElement('div');
+        pill.className = `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer transition ${active ? 'bg-orange-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+        const span = document.createElement('span');
+        span.textContent = sc.name;
+        pill.appendChild(span);
+        pill.addEventListener('click', () => {
+          activeScenarioId = sc.id;
+          syncInputsFromScenario();
+          calculateAndRender();
+        });
+        if (scenarios.length > 1) {
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = `ml-1 rounded-full px-1 text-xs ${active ? 'hover:bg-orange-700' : 'text-slate-400 hover:text-slate-700'}`;
+          closeBtn.textContent = '×';
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            scenarios = scenarios.filter((x) => x.id !== sc.id);
+            if (activeScenarioId === sc.id) activeScenarioId = scenarios[0].id;
+            syncInputsFromScenario();
+            calculateAndRender();
+          });
+          pill.appendChild(closeBtn);
+        }
+        wrap.appendChild(pill);
+      });
+    }
+
+    function syncInputsFromScenario() {
+      const sc = getCurrentScenario();
+      document.getElementById('inp-type').value = sc.type;
+      document.getElementById('inp-bid').value = sc.bidPrice;
+      document.getElementById('inp-sell').value = sc.sellPrice;
+      document.getElementById('inp-assumed').value = sc.assumedDeposit || 0;
+      document.getElementById('inp-loan-ratio').value = sc.loanRatio;
+      document.getElementById('inp-loan-amount').value = sc.loanAmount;
+      document.getElementById('inp-loan-rate').value = sc.loanRate;
+      document.getElementById('inp-hold-months').value = sc.holdMonths;
+      document.getElementById('inp-acq-rate').value = sc.acqRate;
+      document.getElementById('chk-over85').checked = sc.over85;
+      document.getElementById('inp-legal-val').value = sc.legalManual;
+      document.getElementById('inp-eviction').value = sc.eviction;
+      document.getElementById('inp-repair').value = sc.repair;
+      document.getElementById('inp-broker-fee').value = sc.brokerManual;
+      document.getElementById('chk-broker-vat').checked = sc.brokerVat;
+      document.getElementById('inp-sell-vat').value = sc.sellVat;
+      document.getElementById('inp-unpaid').value = sc.unpaid;
+      document.getElementById('inp-early-fee').value = sc.earlyFee;
+      document.getElementById('inp-other-cost').value = sc.otherCost;
+
+      const isRatio = sc.loanMode === 'ratio';
+      document.getElementById('wrap-loan-ratio').classList.toggle('hidden', !isRatio);
+      document.getElementById('wrap-loan-amount').classList.toggle('hidden', isRatio);
+      document.getElementById('btn-loan-ratio').className = isRatio ? 'rounded-md bg-slate-900 px-2.5 py-1 text-white' : 'rounded-md px-2.5 py-1 text-slate-600';
+      document.getElementById('btn-loan-amount').className = !isRatio ? 'rounded-md bg-slate-900 px-2.5 py-1 text-white' : 'rounded-md px-2.5 py-1 text-slate-600';
+
+      ['h1', 'h2', 'h3'].forEach((t) => {
+        document.getElementById(`btn-tier-${t}`).className = sc.acqTier === t
+          ? 'rounded-xl bg-slate-900 py-2 px-2.5 text-white transition'
+          : 'rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition';
+      });
+      const isAcqAuto = sc.acqMode === 'auto';
+      document.getElementById('inp-acq-rate').readOnly = isAcqAuto;
+      document.getElementById('inp-acq-rate').classList.toggle('bg-white', !isAcqAuto);
+      document.getElementById('btn-acq-auto').className = isAcqAuto ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600';
+      document.getElementById('btn-acq-manual').className = !isAcqAuto ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600';
+
+      ['half', 'pct', 'manual'].forEach((m) => {
+        document.getElementById(`btn-legal-${m}`).className = sc.legalMode === m
+          ? 'flex-1 rounded-md bg-slate-900 py-1 text-white'
+          : 'flex-1 rounded-md py-1 text-slate-600';
+      });
+      document.getElementById('inp-legal-val').readOnly = sc.legalMode !== 'manual';
+      document.getElementById('inp-legal-val').classList.toggle('bg-white', sc.legalMode === 'manual');
+
+      const isBrokerAuto = sc.brokerMode === 'auto';
+      document.getElementById('inp-broker-fee').readOnly = isBrokerAuto;
+      document.getElementById('inp-broker-fee').classList.toggle('bg-white', !isBrokerAuto);
+      document.getElementById('btn-broker-auto').className = isBrokerAuto ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600';
+      document.getElementById('btn-broker-manual').className = !isBrokerAuto ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600';
+
+      const isBiz = sc.taxMode === 'biz';
+      document.getElementById('btn-tax-biz').className = isBiz
+        ? 'rounded-xl border-2 border-slate-900 bg-slate-900 p-3 text-left text-white transition'
+        : 'rounded-xl border border-slate-200 bg-slate-50 p-3 text-left text-slate-700 hover:bg-slate-100 transition';
+      document.getElementById('btn-tax-personal').className = !isBiz
+        ? 'rounded-xl border-2 border-slate-900 bg-slate-900 p-3 text-left text-white transition'
+        : 'rounded-xl border border-slate-200 bg-slate-50 p-3 text-left text-slate-700 hover:bg-slate-100 transition';
+    }
+
+    function calculateAndRender() {
+      renderScenarioTabs();
+      const sc = getCurrentScenario();
+      const r = calcShortSale(sc);
+
+      const typeHints = {
+        villa: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
+        apt: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
+        officetel: '오피스텔 취득세: 단일 4.6% (취득세 4% + 농특세 0.2% + 교육세 0.4%)',
+        commercial: '상가·근린시설 취득세: 단일 4.6% (중개보수 상한 0.9%)'
+      };
+      document.getElementById('type-tax-hint').textContent = typeHints[sc.type];
+      document.getElementById('personal-tax-desc').textContent = (sc.type === 'villa' || sc.type === 'apt')
+        ? '주택 1년 미만 70%·1~2년 60% / 2년↑ 기본세율 (대출이자 경비 제외)'
+        : '비주택 1년 미만 50%·1~2년 40% / 2년↑ 기본세율 (대출이자 경비 제외)';
+
+      document.getElementById('hint-bid').textContent = fmtKorUnit(sc.bidPrice);
+      document.getElementById('hint-sell').textContent = fmtKorUnit(sc.sellPrice);
+      document.getElementById('hint-assumed').textContent = `${fmtKorUnit(sc.assumedDeposit || 0)} · 인수금액이 있으면 실질 취득원가와 필요 현금에 자동 합산됩니다.`;
+      document.getElementById('hint-loan-amt').textContent = `대출금 ${fmtKorUnit(r.loanAmt)}`;
+      document.getElementById('hint-loan-pct').textContent = `낙찰가 대비 ${r.loanRatioActual.toFixed(1)}%`;
+      document.getElementById('out-loan-interest').textContent = fmtWon(r.loanInterest);
+
+      if (sc.acqMode === 'auto') document.getElementById('inp-acq-rate').value = r.acqRate;
+      document.getElementById('hint-acq-detail').textContent = sc.acqMode === 'auto' ? `${r.acqDesc} (${fmtKorUnit(r.acqTax)})` : `취득세액 ${fmtKorUnit(r.acqTax)}`;
+
+      if (sc.legalMode !== 'manual') document.getElementById('inp-legal-val').value = r.legalFee;
+      document.getElementById('hint-legal-detail').textContent = `법무·부대비용 ${fmtKorUnit(r.legalFee)}`;
+      document.getElementById('out-acq-subtotal').textContent = fmtWon(r.acqSubtotal);
+
+      document.getElementById('hint-eviction').textContent = fmtKorUnit(sc.eviction);
+      document.getElementById('hint-repair').textContent = fmtKorUnit(sc.repair);
+      if (sc.brokerMode === 'auto') document.getElementById('inp-broker-fee').value = r.brokerFee;
+      document.getElementById('hint-broker-detail').textContent = sc.brokerMode === 'auto' ? r.brokerDesc : `직접 입력 (${fmtKorUnit(r.brokerFee)})`;
+      document.getElementById('out-op-subtotal').textContent = fmtWon(r.opSubtotal);
+
+      document.getElementById('res-scenario-name').textContent = sc.name;
+      document.getElementById('res-roi').textContent = `${r.roi.toFixed(1)}%`;
+      document.getElementById('mob-res-roi').textContent = `${r.roi.toFixed(1)}%`;
+      document.getElementById('mob-res-profit').textContent = fmtKorUnit(r.netProfit);
+      document.getElementById('res-roi').className = `mt-1 text-5xl font-extrabold tracking-tight tabular-nums ${r.roi >= 0 ? 'text-amber-400' : 'text-rose-400'}`;
+      document.getElementById('res-net-profit').textContent = fmtWon(r.netProfit);
+      document.getElementById('res-net-profit-kor').textContent = fmtKorUnit(r.netProfit);
+      document.getElementById('res-bid-cash').textContent = fmtWon(r.bidCash);
+      document.getElementById('res-bid-cash-kor').textContent = fmtKorUnit(r.bidCash);
+      document.getElementById('res-total-cash').textContent = fmtWon(r.totalCash);
+      document.getElementById('res-total-cash-kor').textContent = fmtKorUnit(r.totalCash);
+
+      document.getElementById('res-assumed').textContent = fmtWon(sc.assumedDeposit || 0);
+      document.getElementById('res-gross-gain').textContent = fmtWon(r.grossGain);
+      document.getElementById('res-exp-notax').textContent = fmtWon(r.expNoTax);
+      document.getElementById('res-tax-base-label').textContent = sc.taxMode === 'biz' ? '과세표준 (사업소득)' : '과세표준 (양도소득)';
+      document.getElementById('res-tax-base').textContent = fmtWon(r.taxBase);
+      document.getElementById('res-tax-label').textContent = sc.taxMode === 'biz' ? '종합소득세 (지방세 포함)' : '양도소득세 (지방세 포함)';
+      document.getElementById('res-income-tax').textContent = fmtWon(r.incomeTax);
+      document.getElementById('res-total-cost').textContent = fmtWon(r.totalCost);
+      document.getElementById('res-loan').textContent = fmtWon(r.loanAmt);
+      document.getElementById('res-equity').textContent = fmtWon(r.equity);
+
+      document.getElementById('res-cost-detail').innerHTML = `
+        <div class="flex justify-between"><span>취득세 (${r.acqRate}%)</span><span class="tabular-nums">${fmtWon(r.acqTax)}</span></div>
+        <div class="flex justify-between"><span>법무·부대비용</span><span class="tabular-nums">${fmtWon(r.legalFee)}</span></div>
+        <div class="flex justify-between"><span>대출이자 (${sc.holdMonths}개월)</span><span class="tabular-nums">${fmtWon(r.loanInterest)}</span></div>
+        <div class="flex justify-between"><span>명도비 (이사비)</span><span class="tabular-nums">${fmtWon(sc.eviction)}</span></div>
+        <div class="flex justify-between"><span>인테리어·수리</span><span class="tabular-nums">${fmtWon(sc.repair)}</span></div>
+        <div class="flex justify-between"><span>중개수수료</span><span class="tabular-nums">${fmtWon(r.brokerFee)}</span></div>
+        <div class="flex justify-between"><span>매도 부가세</span><span class="tabular-nums">${fmtWon(sc.sellVat)}</span></div>
+        <div class="flex justify-between"><span>기타 (관리비·중도상환 등)</span><span class="tabular-nums">${fmtWon(sc.unpaid + sc.earlyFee + sc.otherCost)}</span></div>
+      `;
+      saveStateToStorage();
+    }
+
+    function bindCalcInput(id, field, parser = Number) {
+      document.getElementById(id).addEventListener('input', (e) => {
+        getCurrentScenario()[field] = parser(e.target.value) || 0;
+        calculateAndRender();
+      });
+    }
+    document.getElementById('inp-type').addEventListener('change', (e) => {
+      getCurrentScenario().type = e.target.value;
+      calculateAndRender();
+    });
+    bindCalcInput('inp-bid', 'bidPrice');
+    bindCalcInput('inp-sell', 'sellPrice');
+    bindCalcInput('inp-assumed', 'assumedDeposit');
+    bindCalcInput('inp-loan-ratio', 'loanRatio');
+    bindCalcInput('inp-loan-amount', 'loanAmount');
+    bindCalcInput('inp-loan-rate', 'loanRate');
+    bindCalcInput('inp-hold-months', 'holdMonths');
+    bindCalcInput('inp-acq-rate', 'acqRate');
+    bindCalcInput('inp-legal-val', 'legalManual');
+    bindCalcInput('inp-eviction', 'eviction');
+    bindCalcInput('inp-repair', 'repair');
+    bindCalcInput('inp-broker-fee', 'brokerManual');
+    bindCalcInput('inp-sell-vat', 'sellVat');
+    bindCalcInput('inp-unpaid', 'unpaid');
+    bindCalcInput('inp-early-fee', 'earlyFee');
+    bindCalcInput('inp-other-cost', 'otherCost');
+
+    document.getElementById('chk-over85').addEventListener('change', (e) => {
+      getCurrentScenario().over85 = e.target.checked;
+      calculateAndRender();
+    });
+    document.getElementById('chk-broker-vat').addEventListener('change', (e) => {
+      getCurrentScenario().brokerVat = e.target.checked;
+      calculateAndRender();
+    });
+
+    document.getElementById('btn-loan-ratio').addEventListener('click', () => {
+      getCurrentScenario().loanMode = 'ratio';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-loan-amount').addEventListener('click', () => {
+      const sc = getCurrentScenario();
+      sc.loanAmount = Math.round(sc.bidPrice * (sc.loanRatio / 100));
+      sc.loanMode = 'amount';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-acq-auto').addEventListener('click', () => {
+      getCurrentScenario().acqMode = 'auto';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-acq-manual').addEventListener('click', () => {
+      getCurrentScenario().acqMode = 'manual';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    ['half', 'pct', 'manual'].forEach((m) => {
+      document.getElementById(`btn-legal-${m}`).addEventListener('click', () => {
+        getCurrentScenario().legalMode = m;
+        syncInputsFromScenario();
+        calculateAndRender();
+      });
+    });
+    document.getElementById('btn-broker-auto').addEventListener('click', () => {
+      getCurrentScenario().brokerMode = 'auto';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-broker-manual').addEventListener('click', () => {
+      getCurrentScenario().brokerMode = 'manual';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-tax-biz').addEventListener('click', () => {
+      getCurrentScenario().taxMode = 'biz';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+    document.getElementById('btn-tax-personal').addEventListener('click', () => {
+      getCurrentScenario().taxMode = 'personal';
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+
+    document.getElementById('btn-toggle-extra').addEventListener('click', () => {
+      const panel = document.getElementById('extra-costs-panel');
+      const hidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !hidden);
+      panel.classList.toggle('grid', hidden);
+      document.getElementById('extra-arrow').textContent = hidden ? '-' : '+';
+    });
+
+    document.getElementById('btn-toggle-cost-detail').addEventListener('click', () => {
+      document.getElementById('res-cost-detail').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-add-scenario').addEventListener('click', () => {
+      const sc = createDefaultScenario(`사례 ${scenarios.length + 1}`);
+      scenarios.push(sc);
+      activeScenarioId = sc.id;
+      syncInputsFromScenario();
+      calculateAndRender();
+    });
+
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      const card = document.getElementById('result-card-capture');
+      if (typeof html2canvas !== 'function') {
+        showToast('PNG 변환 라이브러리를 불러오는 중입니다.');
+        return;
+      }
+      html2canvas(card, { scale: 2, backgroundColor: '#0f172a' }).then((canvas) => {
+        const link = document.createElement('a');
+        link.download = `HAPA_경매수익률_${getCurrentScenario().name}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('결과 이미지(PNG)가 저장되었습니다.');
+      }).catch(() => showToast('PNG 저장 중 오류가 발생했습니다.'));
+    });
+
+    function calcVatTab() {
+      const sell = Number(document.getElementById('vat-sell-price').value) || 0;
+      const exempt = document.getElementById('vat-exempt').value === 'exempt';
+      const land = Number(document.getElementById('vat-land-std').value) || 0;
+      const bldg = Number(document.getElementById('vat-bldg-std').value) || 0;
+      const totalStd = land + bldg;
+      const ratio = totalStd > 0 ? bldg / totalStd : 0;
+      const bldgPrice = Math.round(sell * ratio);
+      const vat = exempt ? 0 : Math.round(bldgPrice / 11);
+      const supply = bldgPrice - vat;
+
+      document.getElementById('vat-out-amount').textContent = fmtWon(vat);
+      document.getElementById('vat-out-ratio').textContent = `${(ratio * 100).toFixed(1)}%`;
+      document.getElementById('vat-out-bldg-price').textContent = fmtWon(bldgPrice);
+      document.getElementById('vat-out-supply').textContent = fmtWon(supply);
+      return vat;
+    }
+    ['vat-sell-price', 'vat-exempt', 'vat-land-std', 'vat-bldg-std'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcVatTab);
+      document.getElementById(id).addEventListener('change', calcVatTab);
+    });
+    document.getElementById('btn-apply-vat').addEventListener('click', () => {
+      const vat = calcVatTab();
+      getCurrentScenario().sellVat = vat;
+      switchCalcSubtab('short');
+      syncInputsFromScenario();
+      calculateAndRender();
+      showToast(`매도 부가세 ${fmtWon(vat)}이 적용되었습니다.`);
+    });
+    document.getElementById('btn-pull-vat').addEventListener('click', () => {
+      const vat = calcVatTab();
+      getCurrentScenario().sellVat = vat;
+      syncInputsFromScenario();
+      calculateAndRender();
+      showToast(`부가세 탭 결과(${fmtWon(vat)})를 가져왔습니다.`);
+    });
+
+    function calcRentTab() {
+      const bid = Number(document.getElementById('rent-bid').value) || 0;
+      const extra = Number(document.getElementById('rent-extra').value) || 0;
+      const deposit = Number(document.getElementById('rent-deposit').value) || 0;
+      const monthly = Number(document.getElementById('rent-monthly').value) || 0;
+      const loan = Number(document.getElementById('rent-loan').value) || 0;
+      const rate = Number(document.getElementById('rent-rate').value) || 0;
+
+      const equity = Math.max(0, bid + extra - deposit - loan);
+      const annualGross = monthly * 12;
+      const annualInt = Math.round(loan * (rate / 100));
+      const annualNet = annualGross - annualInt;
+      const monthlyNet = Math.round(annualNet / 12);
+      const roi = equity > 0 ? (annualNet / equity) * 100 : 0;
+
+      document.getElementById('rent-out-roi').textContent = `${roi.toFixed(1)}%`;
+      document.getElementById('rent-out-monthly-net').textContent = fmtWon(monthlyNet);
+      document.getElementById('rent-out-equity').textContent = fmtWon(equity);
+      document.getElementById('rent-out-annual-gross').textContent = fmtWon(annualGross);
+      document.getElementById('rent-out-annual-int').textContent = fmtWon(annualInt);
+      document.getElementById('rent-out-annual-net').textContent = fmtWon(annualNet);
+    }
+    ['rent-bid', 'rent-extra', 'rent-deposit', 'rent-monthly', 'rent-loan', 'rent-rate'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcRentTab);
+    });
+
+    function switchCalcSubtab(tab) {
+      ['short', 'vat', 'rent', 'sites', 'news'].forEach((t) => {
+        const el = document.getElementById(`subtab-${t}`);
+        const active = t === tab;
+        el.classList.toggle('hidden', !active);
+        if (t === 'vat' || t === 'rent') el.classList.toggle('grid', active);
+      });
+      const strip = document.getElementById('quick-strip');
+      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news');
+      const mobBar = document.getElementById('mobile-sticky-bar');
+      if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short');
+      document.querySelectorAll('.calc-subtab').forEach((b) => {
+        const active = b.dataset.calctab === tab;
+        b.className = active
+          ? 'calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm'
+          : 'calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm';
+      });
+    }
+    document.getElementById('btn-open-sites-tab').addEventListener('click', () => switchCalcSubtab('sites'));
+    document.getElementById('btn-scroll-result').addEventListener('click', () => {
+      document.getElementById('result-card-capture').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.querySelectorAll('.calc-subtab').forEach((btn) => {
+      btn.addEventListener('click', () => switchCalcSubtab(btn.dataset.calctab));
+    });
+
+    ['h1', 'h2', 'h3'].forEach((t) => {
+      document.getElementById(`btn-tier-${t}`).addEventListener('click', () => {
+        getCurrentScenario().acqTier = t;
+        syncInputsFromScenario();
+        calculateAndRender();
+      });
+    });
+
+    document.getElementById('btn-rev-roi').addEventListener('click', () => {
+      revMode = 'roi';
+      document.getElementById('btn-rev-roi').className = 'rounded-md bg-slate-900 px-2.5 py-1 text-white';
+      document.getElementById('btn-rev-profit').className = 'rounded-md px-2.5 py-1 text-slate-600';
+      document.getElementById('rev-unit').textContent = '%';
+      document.getElementById('inp-rev-target').step = '1';
+      document.getElementById('inp-rev-target').value = '40';
+    });
+
+    document.getElementById('btn-rev-profit').addEventListener('click', () => {
+      revMode = 'profit';
+      document.getElementById('btn-rev-profit').className = 'rounded-md bg-slate-900 px-2.5 py-1 text-white';
+      document.getElementById('btn-rev-roi').className = 'rounded-md px-2.5 py-1 text-slate-600';
+      document.getElementById('rev-unit').textContent = '원';
+      document.getElementById('inp-rev-target').step = '1000000';
+      document.getElementById('inp-rev-target').value = '30000000';
+    });
+
+    document.getElementById('btn-calc-reverse').addEventListener('click', () => {
+      const target = Number(document.getElementById('inp-rev-target').value) || 0;
+      const baseSc = getCurrentScenario();
+      let lo = 1000000;
+      let hi = Math.max(baseSc.sellPrice * 1.5, 100000000);
+      let bestBid = null;
+      let bestRes = null;
+
+      for (let i = 0; i < 45; i++) {
+        const mid = Math.round((lo + hi) / 2);
+        const testSc = { ...baseSc, bidPrice: mid };
+        if (testSc.loanMode === 'ratio') {
+          testSc.loanAmount = Math.round(mid * (testSc.loanRatio / 100));
+        }
+        const res = calcShortSale(testSc);
+        const ok = revMode === 'roi' ? (res.roi >= target) : (res.netProfit >= target);
+        if (ok) {
+          bestBid = mid;
+          bestRes = res;
+          lo = mid + 100000;
+        } else {
+          hi = mid - 100000;
+        }
+      }
+
+      const box = document.getElementById('rev-result-box');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      if (bestBid === null) {
+        lastReverseBid = null;
+        document.getElementById('rev-out-bid').textContent = '달성 불가';
+        document.getElementById('rev-out-bid-kor').textContent = '(목표치를 낮추거나 예상 매도가를 확인해 주세요)';
+        document.getElementById('rev-out-profit').textContent = '0원';
+        return;
+      }
+      lastReverseBid = Math.floor(bestBid / 100000) * 100000;
+      const finalRes = calcShortSale({ ...baseSc, bidPrice: lastReverseBid });
+      document.getElementById('rev-out-bid').textContent = fmtWon(lastReverseBid);
+      document.getElementById('rev-out-bid-kor').textContent = `(${fmtKorUnit(lastReverseBid)})`;
+      document.getElementById('rev-out-profit').textContent = `${fmtWon(finalRes.netProfit)} (${finalRes.roi.toFixed(1)}%)`;
+    });
+
+    document.getElementById('btn-apply-reverse').addEventListener('click', () => {
+      if (!lastReverseBid) return;
+      getCurrentScenario().bidPrice = lastReverseBid;
+      syncInputsFromScenario();
+      calculateAndRender();
+      showToast(`추천 최대 입찰가 ${fmtKorUnit(lastReverseBid)}이 적용되었습니다.`);
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      scenarios = [createDefaultScenario('기본 사례')];
+      activeScenarioId = scenarios[0].id;
+      syncInputsFromScenario();
+      calculateAndRender();
+      showToast('모든 입력 내역이 기본값으로 초기화되었습니다.');
+    });
+
+    const DEFAULT_NEWS = [
+      { title: '1년 10개월 만에 서울 아파트값 하락 전환… 한강벨트 가격 조정 확산', source: '매일경제', category: 'realestate', date: '2026.12.03', summary: '한국부동산원 주간 동향 기준 서울 아파트 가격이 95주 만에 하락 전환하며 강남3구 및 마용성 중심으로 관망세가 짙어지고 있습니다.', url: 'https://www.mk.co.kr/news/realestate' },
+      { title: '전셋값도 꺾인 성동구… 3년 7개월 만에 낙폭 최대', source: '매일경제', category: 'realestate', date: '2026.12.03', summary: '전세대출 이자 부담 확대 등으로 고가 전세 수요가 위축되며 주요 지역 전셋값이 동반 하락 흐름을 보였습니다.', url: 'https://www.mk.co.kr/news/realestate' },
+      { title: '내년 국토부 공적주택 공급 예산 30조5000억 확정… 전년 대비 43.9% 증액', source: '매일경제', category: 'economy', date: '2026.12.03', summary: '국회 본회의를 통과한 내년 국토교통부 소관 예산·기금 중 공적주택 공급 예산이 대폭 확대되었습니다.', url: 'https://www.mk.co.kr/news/realestate' },
+      { title: '10년 만에 씨마른 서울 전세… 무주택 실수요자 청약·경매 관심 확대', source: '한국경제', category: 'realestate', date: '2026.12.03', summary: '전세 매물 감소 속에 내 집 마련 수요가 분양과 경매 시장으로 분산되는 흐름이 이어지고 있습니다.', url: 'https://www.hankyung.com/realestate' },
+      { title: '조합설립인가 사흘 만에 처리… 송파구, 서울 정비사업 평가 1위', source: '한국경제', category: 'realestate', date: '2026.12.03', summary: '서울시 정비사업 신속 처리 평가에서 송파구가 최우수 평가를 받으며 재건축·재개발 사업 속도가 주목받고 있습니다.', url: 'https://www.hankyung.com/realestate' },
+      { title: '시세 95%로 최장 20년 거주… 입주 문턱 낮춘 공공지원 임대 확대', source: '한국경제', category: 'economy', date: '2026.12.02', summary: '서민·무주택 세입자의 주거 안정을 위해 입주 요건을 완화한 장기 임대 물량이 확대 공급될 예정입니다.', url: 'https://www.hankyung.com/realestate' }
+    ];
+    let newsArticles = [...DEFAULT_NEWS];
+    let newsCat = 'all';
+    let newsKw = '';
+
+    function renderNews() {
+      const grid = document.getElementById('news-list-grid');
+      const filtered = newsArticles.filter((a) => {
+        if (newsCat !== 'all' && a.category !== newsCat) return false;
+        if (newsKw && !a.title.toLowerCase().includes(newsKw) && !(a.summary || '').toLowerCase().includes(newsKw)) return false;
+        return true;
+      });
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">조건에 맞는 뉴스가 없습니다.</div>';
+        return;
+      }
+      filtered.forEach((a) => {
+        const isRE = a.category === 'realestate';
+        const card = document.createElement('a');
+        card.href = a.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className = 'site-chip card-soft flex flex-col justify-between rounded-2xl p-4 transition';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded-md px-2 py-0.5 font-bold ${isRE ? 'bg-amber-100 text-amber-900' : 'bg-blue-100 text-blue-900'}">${isRE ? '부동산' : '경제·금리'} · ${a.source}</span>
+              <span class="text-slate-400 tabular-nums">${a.date}</span>
+            </div>
+            <h3 class="mt-2 text-sm font-extrabold text-slate-900 leading-snug">${a.title}</h3>
+            <p class="mt-1.5 text-xs text-slate-600 line-clamp-2">${a.summary || ''}</p>
+          </div>
+          <div class="mt-3 flex items-center justify-end text-[11px] font-bold text-blue-600">기사 원문 보기 →</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function tryLoadDailyNews(manual = false) {
+      try {
+        const res = await fetch('./data/news.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-news-json');
+        const data = await res.json();
+        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+          newsArticles = data.articles;
+          if (data.updated_at) {
+            document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} (한국경제 · 매일경제 RSS)`;
+          }
+          renderNews();
+          if (manual) showToast('최신 부동산·경제 뉴스를 불러왔습니다.');
+          return;
+        }
+        if (manual) showToast('수집된 뉴스 JSON이 비어 있어 기본 브리핑을 표시합니다.');
+      } catch (_) {
+        if (manual) showToast('GitHub Pages 배포 시 매일 자동 수집된 뉴스가 반영됩니다.');
+      }
+    }
+
+    document.querySelectorAll('.news-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        newsCat = btn.dataset.newscat;
+        document.querySelectorAll('.news-cat-btn').forEach((b) => {
+          const active = b.dataset.newscat === newsCat;
+          b.className = active
+            ? 'news-cat-btn rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white'
+            : 'news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200';
+        });
+        renderNews();
+      });
+    });
+
+    document.getElementById('news-search').addEventListener('input', (e) => {
+      newsKw = e.target.value.trim().toLowerCase();
+      renderNews();
+    });
+
+    document.getElementById('btn-refresh-news').addEventListener('click', () => tryLoadDailyNews(true));
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      loadStateFromStorage();
+      syncInputsFromScenario();
+      calculateAndRender();
+      calcVatTab();
+      calcRentTab();
+      renderNews();
+      tryLoadDailyNews(false);
+    });
+  </script>
+</body>
+</html>
