@@ -72,13 +72,13 @@
       </div>
 
       <!-- Mode Sub-tabs -->
-      <div class="no-scrollbar flex w-full sm:w-auto overflow-x-auto items-center rounded-2xl bg-slate-900 p-1 text-white shadow-sm gap-0.5 whitespace-nowrap">
-        <button type="button" data-calctab="news" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">부동산·경제 뉴스</button>
-        <button type="button" data-calctab="search" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 검색</button>
-        <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
-        <button type="button" data-calctab="short" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">수익률 계산기</button>
-        <button type="button" data-calctab="vat" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부가세</button>
-        <button type="button" data-calctab="rent" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">월세 수익률</button>
+      <div class="no-scrollbar flex w-full sm:w-auto items-center justify-between gap-0.5 overflow-x-auto whitespace-nowrap rounded-2xl bg-slate-900 p-1 text-white shadow-sm">
+        <button type="button" data-calctab="news" class="calc-subtab flex-1 rounded-xl bg-white px-1.5 py-1.5 text-[11px] font-extrabold leading-tight text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm">뉴스</button>
+        <button type="button" data-calctab="search" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">검색</button>
+        <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">사이트</button>
+        <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">계산기</button>
+        <button type="button" data-calctab="vat" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">부가세</button>
+        <button type="button" data-calctab="rent" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">월세</button>
       </div>
     </div>
   </header>
@@ -192,7 +192,7 @@
               <div>
                 <label for="inp-assumed" class="block text-xs font-semibold text-slate-600 mb-1.5">매수인 인수금액 (대항력 있는 선순위 임차인 보증금 등)</label>
                 <input id="inp-assumed" type="number" inputmode="numeric" step="1000000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
-                <p id="hint-assumed" class="mt-1 text-[11px] font-medium text-slate-500">0원 · 인수금액이 있으면 실질 취득원가와 필요 현금에 자동 합산됩니다.</p>
+                <p id="hint-assumed" class="mt-1 text-[11px] font-medium text-slate-500">0원 · 인수금액이 있으면 취득세 과세표준(낙찰가+인수금액)과 실질 취득원가·필요 현금에 자동 합산됩니다.</p>
               </div>
             </div>
           </div>
@@ -290,6 +290,8 @@
                 <p id="hint-legal-detail" class="mt-1 text-[11px] text-slate-500">법무·부대비용 66만원</p>
               </div>
             </div>
+
+            <p id="acq-base-note" class="mt-3 hidden rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-relaxed text-amber-900"></p>
 
             <label class="mt-3 flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
               <input id="chk-over85" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
@@ -1362,7 +1364,8 @@
       return scenarios.find((s) => s.id === activeScenarioId) || scenarios[0];
     }
 
-    function calcAcqRateAuto(type, bidPrice, over85, acqTier = 'h1') {
+    // 취득세율 자동 계산 — 과세표준(taxBase) = 낙찰가 + 인수 보증금(0보다 클 때)
+    function calcAcqRateAuto(type, taxBase, over85, acqTier = 'h1') {
       if (type === 'officetel' || type === 'commercial') {
         return { total: 4.6, desc: '취득세 4% + 농특세 0.2% + 교육세 0.4%' };
       }
@@ -1377,9 +1380,9 @@
         return { total, desc: `중과 12% + 교육세 0.4%${over85 ? ' + 농특세 1.0%' : ''}` };
       }
       let base = 1.0;
-      if (bidPrice > 900000000) base = 3.0;
-      else if (bidPrice > 600000000) {
-        base = +(((bidPrice / 100000000) * 2 / 3) - 3).toFixed(4);
+      if (taxBase > 900000000) base = 3.0;
+      else if (taxBase > 600000000) {
+        base = +(((taxBase / 100000000) * 2 / 3) - 3).toFixed(4);
       }
       const edu = +(base * 0.1).toFixed(4);
       const agri = over85 ? 0.2 : 0.0;
@@ -1440,9 +1443,12 @@
       const loanRatioActual = sc.bidPrice > 0 ? (loanAmt / sc.bidPrice) * 100 : 0;
       const loanInterest = Math.round(loanAmt * (sc.loanRate / 100) * (sc.holdMonths / 12));
 
-      const acqAuto = calcAcqRateAuto(sc.type, sc.bidPrice, sc.over85, sc.acqTier);
+      const assumed = Math.max(0, sc.assumedDeposit || 0);
+      // 인수 보증금이 있으면 취득세 과세표준 = 낙찰가 + 인수 보증금 (구간 판정·세액 모두 이 기준)
+      const acqTaxBase = sc.bidPrice + assumed;
+      const acqAuto = calcAcqRateAuto(sc.type, acqTaxBase, sc.over85, sc.acqTier);
       const acqRate = sc.acqMode === 'auto' ? acqAuto.total : sc.acqRate;
-      const acqTax = Math.round(sc.bidPrice * (acqRate / 100));
+      const acqTax = Math.round(acqTaxBase * (acqRate / 100));
 
       let legalFee = sc.legalManual;
       if (sc.legalMode === 'half') legalFee = Math.round(acqTax * 0.5);
@@ -1452,7 +1458,6 @@
       const brokerAuto = calcBrokerAuto(sc.type, sc.sellPrice, sc.brokerVat, sc.over85);
       const brokerFee = sc.brokerMode === 'auto' ? brokerAuto.fee : sc.brokerManual;
 
-      const assumed = sc.assumedDeposit || 0;
       const opSubtotal = sc.eviction + sc.repair + brokerFee + sc.sellVat + sc.unpaid + sc.earlyFee + sc.otherCost;
       const expNoTax = loanInterest + acqSubtotal + opSubtotal;
       const grossGain = sc.sellPrice - sc.bidPrice - assumed;
@@ -1487,7 +1492,7 @@
 
       return {
         loanAmt, loanRatioActual, loanInterest,
-        acqRate, acqDesc: acqAuto.desc, acqTax, legalFee, acqSubtotal,
+        acqRate, acqDesc: acqAuto.desc, acqTax, acqTaxBase, assumed, legalFee, acqSubtotal,
         brokerFee, brokerDesc: brokerAuto.desc,
         opSubtotal, expNoTax, grossGain, taxBase, incomeTax, totalCost,
         equity, bidCash, totalCash, netProfit, roi
@@ -1593,6 +1598,7 @@
       renderScenarioTabs();
       const sc = getCurrentScenario();
       const r = calcShortSale(sc);
+      const assumed = r.assumed;
 
       const typeHints = {
         villa: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
@@ -1607,13 +1613,25 @@
 
       document.getElementById('hint-bid').textContent = fmtKorUnit(sc.bidPrice);
       document.getElementById('hint-sell').textContent = fmtKorUnit(sc.sellPrice);
-      document.getElementById('hint-assumed').textContent = `${fmtKorUnit(sc.assumedDeposit || 0)} · 인수금액이 있으면 실질 취득원가와 필요 현금에 자동 합산됩니다.`;
+      document.getElementById('hint-assumed').textContent = assumed > 0
+        ? `${fmtKorUnit(assumed)} · 취득세 과세표준(낙찰가+인수금액)과 실질 취득원가·필요 현금에 합산됩니다.`
+        : '0원 · 인수금액이 있으면 취득세 과세표준(낙찰가+인수금액)과 실질 취득원가·필요 현금에 자동 합산됩니다.';
+
+      const acqBaseNote = document.getElementById('acq-base-note');
+      if (acqBaseNote) {
+        acqBaseNote.classList.toggle('hidden', assumed <= 0);
+        acqBaseNote.textContent = assumed > 0
+          ? `취득세 과세표준 ${fmtWon(r.acqTaxBase)} 기준 — 낙찰가 ${fmtWon(sc.bidPrice)} + 인수 보증금 ${fmtWon(assumed)}`
+          : '';
+      }
       document.getElementById('hint-loan-amt').textContent = `대출금 ${fmtKorUnit(r.loanAmt)}`;
       document.getElementById('hint-loan-pct').textContent = `낙찰가 대비 ${r.loanRatioActual.toFixed(1)}%`;
       document.getElementById('out-loan-interest').textContent = fmtWon(r.loanInterest);
 
       if (sc.acqMode === 'auto') document.getElementById('inp-acq-rate').value = r.acqRate;
-      document.getElementById('hint-acq-detail').textContent = sc.acqMode === 'auto' ? `${r.acqDesc} (${fmtKorUnit(r.acqTax)})` : `취득세액 ${fmtKorUnit(r.acqTax)}`;
+      document.getElementById('hint-acq-detail').textContent = sc.acqMode === 'auto'
+        ? `${r.acqDesc} (${fmtKorUnit(r.acqTax)}${assumed > 0 ? `, 과세표준 ${fmtKorUnit(r.acqTaxBase)} 기준` : ''})`
+        : `취득세액 ${fmtKorUnit(r.acqTax)}${assumed > 0 ? ` · 과세표준 ${fmtKorUnit(r.acqTaxBase)}` : ''}`;
 
       if (sc.legalMode !== 'manual') document.getElementById('inp-legal-val').value = r.legalFee;
       document.getElementById('hint-legal-detail').textContent = `법무·부대비용 ${fmtKorUnit(r.legalFee)}`;
@@ -1649,6 +1667,7 @@
       document.getElementById('res-equity').textContent = fmtWon(r.equity);
 
       document.getElementById('res-cost-detail').innerHTML = `
+        ${assumed > 0 ? `<div class="flex justify-between text-amber-700"><span>취득세 과세표준 (낙찰가+인수)</span><span class="tabular-nums">${fmtWon(r.acqTaxBase)}</span></div>` : ''}
         <div class="flex justify-between"><span>취득세 (${r.acqRate}%)</span><span class="tabular-nums">${fmtWon(r.acqTax)}</span></div>
         <div class="flex justify-between"><span>법무·부대비용</span><span class="tabular-nums">${fmtWon(r.legalFee)}</span></div>
         <div class="flex justify-between"><span>대출이자 (${sc.holdMonths}개월)</span><span class="tabular-nums">${fmtWon(r.loanInterest)}</span></div>
@@ -1859,8 +1878,8 @@
       document.querySelectorAll('.calc-subtab').forEach((b) => {
         const active = b.dataset.calctab === tab;
         b.className = active
-          ? 'calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm'
-          : 'calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm';
+          ? 'calc-subtab flex-1 rounded-xl bg-white px-1.5 py-1.5 text-[11px] font-extrabold leading-tight text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm'
+          : 'calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm';
       });
     }
     document.getElementById('btn-open-sites-tab').addEventListener('click', () => switchCalcSubtab('sites'));
