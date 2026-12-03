@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """
 네이버 뉴스 검색 API 기반 부동산 · 경제 뉴스 매일 오전 7시(KST) 자동 수집 스크립트
-- 공식 API: https://openapi.naver.com/v1/search/news.json
+- 기본 API: NAVER API HUB https://naverapihub.apigw.ntruss.com/search/v1/news
+  (헤더: X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY, JSON 응답)
+- 기존 개발자 센터 규격(https://openapi.naver.com/v1/search/news.json)은
+  API HUB 호출이 실패했을 때만 보조로 시도
 - NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 환경변수 설정 시 네이버 뉴스에서 부동산/경제 키워드 필터링 수집
-- 키가 없는 경우 한국경제·매일경제 공개 RSS 피드로 자동 폴백
+- 키가 없거나 API 호출이 모두 실패하면 한국경제·매일경제 공개 RSS 피드로 자동 폴백
 """
 import datetime
 import html
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-NAVER_NEWS_API = "https://openapi.naver.com/v1/search/news.json"
+# NAVER API HUB (2026-07-31 이후 신규 규격)
+NAVER_HUB_NEWS_API = "https://naverapihub.apigw.ntruss.com/search/v1/news"
+# 기존 NAVER 개발자 센터 규격 (API HUB 실패 시 보조 시도용)
+NAVER_LEGACY_NEWS_API = "https://openapi.naver.com/v1/search/news.json"
 
 NAVER_QUERIES = [
     ("realestate", "부동산 경매 아파트 실거래가"),
@@ -36,26 +43,51 @@ def clean_text(raw: str) -> str:
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
 
-def fetch_naver_news(client_id: str, client_secret: str) -> list:
+def _naver_request(url: str, headers: dict):
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", "replace")[:300]
+        except Exception:
+            pass
+        raise RuntimeError(f"HTTP {exc.code} {exc.reason} {body}".strip())
+    except Exception as exc:
+        raise RuntimeError(str(exc))
+
+def fetch_naver_news(client_id: str, client_secret: str, use_hub: bool = True) -> list:
+    """NAVER API HUB 규격(기본) 또는 기존 개발자 센터 규격으로 뉴스 검색."""
     articles = []
     seen = set()
+    endpoint = "NAVER API HUB" if use_hub else "NAVER 개발자 센터"
     for category, query in NAVER_QUERIES:
-        params = urllib.parse.urlencode({
+        params = {
             "query": query,
             "display": "12",
             "start": "1",
             "sort": "date",
-        })
-        url = f"{NAVER_NEWS_API}?{params}"
-        req = urllib.request.Request(url, headers={
-            "X-Naver-Client-Id": client_id,
-            "X-Naver-Client-Secret": client_secret,
-        })
+        }
+        if use_hub:
+            base = NAVER_HUB_NEWS_API
+            params["format"] = "json"
+            headers = {
+                "X-NCP-APIGW-API-KEY-ID": client_id,
+                "X-NCP-APIGW-API-KEY": client_secret,
+            }
+        else:
+            base = NAVER_LEGACY_NEWS_API
+            headers = {
+                "X-Naver-Client-Id": client_id,
+                "X-Naver-Client-Secret": client_secret,
+            }
+        url = f"{base}?{urllib.parse.urlencode(params)}"
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+            data = _naver_request(url, headers)
         except Exception as exc:
-            print(f"[WARN] 네이버 뉴스 API 조회 실패 ({query}): {exc}")
+            print(f"[WARN] {endpoint} 뉴스 검색 실패 ({query}): {exc}")
             continue
         for it in data.get("items", []):
             title = clean_text(it.get("title", ""))
@@ -108,8 +140,12 @@ def main():
 
     articles = []
     if cid and csec:
-        print("Fetching via Naver News Search API...")
-        articles = fetch_naver_news(cid, csec)
+        print("Fetching via NAVER API HUB news search...")
+        articles = fetch_naver_news(cid, csec, use_hub=True)
+        if not articles:
+            # 구 개발자 센터 키가 등록되어 있는 경우를 위한 보조 시도
+            print("[WARN] NAVER API HUB 결과 없음. 기존 개발자 센터 규격으로 재시도...")
+            articles = fetch_naver_news(cid, csec, use_hub=False)
     if not articles:
         print("Falling back to Korean Economic/Real Estate RSS feeds...")
         articles = fetch_rss_fallback()
