@@ -2837,8 +2837,7 @@
     }
 
     /* ══════════ 계산기 모드 전환 (매도 수익률 ↔ 경락잔금·실투자금) ═════════ */
-    const SHORT_MODE_KEY = 'hapa_auction_short_mode_v1';
-    let shortMode = 'sell';
+    let shortMode = 'sell'; // 기본은 기존 매도 수익률 계산기
 
     function applyShortMode() {
       const sell = document.getElementById('short-mode-sell');
@@ -2858,14 +2857,9 @@
       const mobBar = document.getElementById('mobile-sticky-bar');
       const shortSection = document.getElementById('subtab-short');
       if (mobBar && shortSection) mobBar.classList.toggle('hidden', shortSection.classList.contains('hidden') || !isSell);
-      try { localStorage.setItem(SHORT_MODE_KEY, shortMode); } catch (_) {}
     }
 
     function initShortMode() {
-      try {
-        const v = localStorage.getItem(SHORT_MODE_KEY);
-        if (v === 'settle' || v === 'sell') shortMode = v;
-      } catch (_) {}
       const bSell = document.getElementById('btn-short-mode-sell');
       const bSettle = document.getElementById('btn-short-mode-settle');
       if (bSell) bSell.addEventListener('click', () => { shortMode = 'sell'; applyShortMode(); });
@@ -3123,7 +3117,7 @@
         desc: '직접 가서 눈으로 확인해야 하는 항목',
         mount: 'chk-group-field',
         items: [
-          { id: 'f1', label: '외관 · 누수 · 결로', hint: '벽체 균열·곰방이, 창호 상태, 화장실·주방 누수 흔적 확인' },
+          { id: 'f1', label: '외관 · 누수 · 결로', hint: '벽체 균열·곰팡이, 창호 상태, 화장실·주방 누수 흔적 확인' },
           { id: 'f2', label: '실제 점유자 · 우편함 확인', hint: '점유자 유무, 우편함·전기계량기로 실제 거주 여부 확인' },
           { id: 'f3', label: '주변 시세 · 급매 호가', hint: '인근 공인중개사 2~3곳에서 시세와 급매 호가 확인' },
           { id: 'f4', label: '학군 · 교통 · 주차', hint: '도보 통학 거리, 역·버스 접근성, 주차 가능 대수 확인' }
