@@ -595,20 +595,12 @@
           <div class="flex items-center gap-2 rounded-2xl bg-white/95 p-1.5 shadow-inner">
             <i data-lucide="text-search" class="ml-2 h-4 w-4 shrink-0 text-slate-400"></i>
             <input id="quick-search" type="search" autocomplete="off" enterkeyhint="search"
-              placeholder="예: 2025타경13746, 중랑구 신내동, 제기동 노블하우스"
+              placeholder="사건번호 또는 지역·단지명을 입력하세요"
               class="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400" />
             <button type="button" id="quick-search-clear" class="hidden shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="검색어 지우기">
               <i data-lucide="x" class="h-4 w-4"></i>
             </button>
             <button type="button" id="quick-search-enter" class="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-slate-700">검색</button>
-          </div>
-
-          <div class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-            <span class="mr-0.5 shrink-0 text-[10px] font-bold text-slate-500">예시</span>
-            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="2025타경13746">2025타경13746</button>
-            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="서울 중랑구">서울 중랑구</button>
-            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="동대문구 제기동">동대문구 제기동</button>
-            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="남양주 평내동">남양주 평내동</button>
           </div>
         </div>
 
@@ -968,7 +960,9 @@
       // URL 파라미터 검색이 막혀(POST·보안 모듈) 검색어를 복사한 뒤 사이트를 여는 곳
       madangs: { url: 'https://madangs.com/', copy: true },
       court: { url: 'https://www.courtauction.go.kr/pgj/index.on', copy: true },
-      myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true },
+      // 마이옥션: 검색 폼은 GET(auction_list.php?aresult=all&sno=연도&tno=번호)이지만
+      // 로그인하지 않으면 결과 대신 로그인 페이지로 보내서 URL만으로는 결과가 열리지 않습니다(2026-12-03 확인)
+      myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true, note: '마이옥션 로그인 후 검색창에 붙여넣기 하세요' },
       // URL에 검색어를 넣어 바로 결과 페이지가 열리는 곳 (2026-12-03 브라우저 확인)
       navermap: { url: (q) => `https://map.naver.com/p/search/${encodeURIComponent(q)}` },
       hogangnono: { url: (q) => `https://hogangnono.com/search?q=${encodeURIComponent(q)}` },
@@ -1014,7 +1008,7 @@
         // 사이트가 POST·보안 모듈로 검색어를 받아 URL로는 못 넘깁니다 → 검색어를 복사한 뒤 창을 엽니다.
         let ok = quickCopyLegacy(q);
         if (navigator.clipboard && window.isSecureContext) ok = true;
-        showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
+        showToast(ok ? `검색어를 복사했어요! ${site.note || '열린 창에 붙여넣기 하세요'}` : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
         if (!ok) {
           ev.preventDefault();
           quickOpenTab(site.url);
@@ -1037,7 +1031,7 @@
           navigator.clipboard.writeText(q).catch(() => {});
           ok = true;
         }
-        showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
+        showToast(ok ? `검색어를 복사했어요! ${site.note || '열린 창에 붙여넣기 하세요'}` : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
         quickOpenTab(site.url);
       } else {
         quickOpenTab(site.url(q));
