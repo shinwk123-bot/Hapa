@@ -63,7 +63,7 @@
       <div class="no-scrollbar flex w-full sm:w-auto overflow-x-auto items-center rounded-2xl bg-slate-900 p-1 text-white shadow-sm gap-0.5 whitespace-nowrap">
         <button type="button" data-calctab="news" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">부동산·경제 뉴스</button>
         <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
-        <button type="button" data-calctab="short" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">단기매도</button>
+        <button type="button" data-calctab="short" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">수익률 계산기</button>
         <button type="button" data-calctab="vat" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부가세</button>
         <button type="button" data-calctab="rent" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">월세 수익률</button>
       </div>
@@ -86,7 +86,7 @@
       <button type="button" id="btn-open-sites-tab" class="text-xs font-extrabold text-blue-600 hover:underline">전체 17개 사이트 보기 →</button>
     </div>
 
-    <!-- SUBTAB A: 단기매도 -->
+    <!-- SUBTAB A: 수익률 계산기 -->
     <section id="subtab-short" class="hidden space-y-4">
       <!-- Scenario Pills + Auto-save badge -->
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -519,7 +519,7 @@
         </div>
         <div class="mt-6 space-y-3">
           <button id="btn-apply-vat" type="button" class="w-full rounded-xl bg-amber-500 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400">
-            단기매도 탭에 부가세 적용하기 →
+            수익률 계산기 탭에 부가세 적용하기 →
           </button>
           <p class="text-right text-[10px] text-slate-400">made by <strong class="text-amber-400">HAPA (하파)</strong></p>
         </div>
@@ -832,7 +832,7 @@
     </section>
   </main>
 
-  <!-- Mobile Sticky Bottom Summary Bar (visible only on <lg when on 단기매도) -->
+  <!-- Mobile Sticky Bottom Summary Bar (visible only on <lg when on 수익률 계산기) -->
   <div id="mobile-sticky-bar" class="hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/80 bg-slate-900/95 px-4 py-2.5 text-white backdrop-blur-md lg:hidden">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
       <div class="flex items-center gap-4 min-w-0">
