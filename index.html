@@ -951,7 +951,7 @@
       else res += abs.toLocaleString('ko-KR') + '원';
       return sign + res.trim();
     }
-    function showToast(msg) {
+    function showToast(msg, duration = 2400) {
       const el = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       el.classList.remove('hidden');
@@ -960,7 +960,7 @@
       window._toastTimer = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('flex');
-      }, 2400);
+      }, duration);
     }
 
     /* ── 경매·시세 빠른 검색 런처 ───────────────────────────── */
@@ -1021,7 +1021,7 @@
       if (site.copy) {
         quickCopy(q).then((ok) => {
           quickOpenTab(site.url);
-          showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요');
+          showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
         });
       } else {
         quickOpenTab(site.url(q));
