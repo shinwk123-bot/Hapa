@@ -101,7 +101,7 @@
         <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">사이트</button>
         <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">계산기</button>
         <button type="button" data-calctab="vat" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">부가세</button>
-        <button type="button" data-calctab="rent" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">월세</button>
+        <button type="button" data-calctab="check" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">체크리스트</button>
       </div>
     </div>
   </header>
@@ -198,6 +198,17 @@
 
     <!-- SUBTAB A: 수익률 계산기 -->
     <section id="subtab-short" class="hidden space-y-4">
+      <!-- 계산기 모드 토글: 매도 수익률 ↔ 경락잔금·실투자금 -->
+      <div class="flex items-center gap-2 rounded-2xl bg-slate-900 p-1 shadow-sm">
+        <div class="grid w-full grid-cols-2 gap-0.5 rounded-xl bg-white/10 p-0.5 text-[11px] font-extrabold sm:w-auto sm:grid-flow-col">
+          <button type="button" id="btn-short-mode-sell" class="rounded-lg bg-white px-3 py-1.5 text-slate-900 transition">매도 수익률</button>
+          <button type="button" id="btn-short-mode-settle" class="rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white">경락잔금·실투자금</button>
+        </div>
+        <p class="hidden text-[11px] text-slate-400 sm:block">같은 계산기 탭 안에서 전환합니다</p>
+      </div>
+
+      <!-- 매도 수익률 모드 -->
+      <div id="short-mode-sell" class="space-y-4">
       <!-- Scenario Pills + Auto-save badge -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -584,6 +595,179 @@
           </div>
         </div>
       </div>
+      </div>
+      <!-- /매도 수익률 모드 -->
+
+      <!-- 경락잔금 · 실투자금 모드 -->
+      <div id="short-mode-settle" class="hidden space-y-4">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+          <!-- 입력 -->
+          <div class="space-y-4 lg:col-span-7">
+            <!-- 1. 입찰 조건 -->
+            <div class="card-soft rounded-2xl p-5">
+              <div class="mb-4 flex items-center gap-2">
+                <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+                <h2 class="text-base font-extrabold text-slate-900">입찰 조건</h2>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="stl-appraisal" class="mb-1.5 block text-xs font-semibold text-slate-600">감정가 (원)</label>
+                  <input id="stl-appraisal" type="number" inputmode="numeric" step="1000000" min="0" value="500000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-appraisal" class="mt-1 text-xs font-semibold text-slate-500">5억원</p>
+                </div>
+                <div>
+                  <label for="stl-min" class="mb-1.5 block text-xs font-semibold text-slate-600">최저매각가격 (원)</label>
+                  <input id="stl-min" type="number" inputmode="numeric" step="1000000" min="0" value="350000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-min" class="mt-1 text-xs font-semibold text-slate-500">3억 5,000만원</p>
+                </div>
+              </div>
+              <div class="mt-4">
+                <label for="stl-bid" class="mb-1.5 block text-xs font-semibold text-slate-600">예상 낙찰가 (원)</label>
+                <input id="stl-bid" type="number" inputmode="numeric" step="1000000" min="0" value="400000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <p id="stl-hint-bid" class="mt-1 text-xs font-semibold text-slate-500">4억원</p>
+              </div>
+              <div class="mt-4">
+                <span class="mb-1.5 block text-xs font-semibold text-slate-600">입찰보증금 비율</span>
+                <div class="flex rounded-xl bg-slate-100 p-0.5 text-xs font-bold">
+                  <button type="button" id="btn-stl-dep10" class="flex-1 rounded-lg bg-slate-900 px-2 py-2 text-white transition">일반 10%</button>
+                  <button type="button" id="btn-stl-dep20" class="flex-1 rounded-lg px-2 py-2 text-slate-600 transition hover:text-slate-900">재경매 20%</button>
+                </div>
+                <p id="stl-hint-dep" class="mt-1 text-[11px] font-medium text-slate-500">최저매각가격의 10%를 입찰 당일 현금으로 준비합니다(민사집행법상 원칙).</p>
+              </div>
+            </div>
+
+            <!-- 2. 경락잔금대출 -->
+            <div class="card-soft rounded-2xl p-5">
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+                  <h2 class="text-base font-extrabold text-slate-900">경락잔금대출</h2>
+                </div>
+                <div class="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                  <button type="button" id="btn-stl-loan-bid" class="rounded-md bg-slate-900 px-2 py-1 text-white transition">낙찰가</button>
+                  <button type="button" id="btn-stl-loan-appraisal" class="rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900">감정가</button>
+                  <button type="button" id="btn-stl-loan-manual" class="rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900">직접입력</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div id="stl-wrap-pct">
+                  <label for="stl-loan-pct" id="stl-loan-pct-label" class="mb-1.5 block text-xs font-semibold text-slate-600">LTV · 낙찰가 대비 (%)</label>
+                  <div class="relative">
+                    <input id="stl-loan-pct" type="number" inputmode="decimal" step="1" min="0" max="100" value="70" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 pr-8 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                    <span class="absolute right-3 top-2.5 text-sm font-bold text-slate-500">%</span>
+                  </div>
+                  <p id="stl-hint-loan" class="mt-1 text-xs font-semibold text-slate-500">대출금 2억 8,000만원</p>
+                </div>
+                <div id="stl-wrap-amt" class="hidden">
+                  <label for="stl-loan-amt" class="mb-1.5 block text-xs font-semibold text-slate-600">대출금 직접 입력 (원)</label>
+                  <input id="stl-loan-amt" type="number" inputmode="numeric" step="1000000" min="0" value="280000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                </div>
+                <div>
+                  <label for="stl-rate" class="mb-1.5 block text-xs font-semibold text-slate-600">대출 금리 (연 %)</label>
+                  <input id="stl-rate" type="number" inputmode="decimal" step="0.1" min="0" value="4.5" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                </div>
+                <div>
+                  <label for="stl-term" class="mb-1.5 block text-xs font-semibold text-slate-600">대출 기간 (년)</label>
+                  <input id="stl-term" type="number" inputmode="numeric" step="1" min="1" max="50" value="30" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p class="mt-1 text-[11px] text-slate-500">원리금균등 월 납입액 계산에만 씁니다</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. 부대비용 · 추가 현금 -->
+            <div class="card-soft rounded-2xl p-5">
+              <div class="mb-4 flex items-center gap-2">
+                <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+                <h2 class="text-base font-extrabold text-slate-900">부대비용 · 추가 현금</h2>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="stl-senior" class="mb-1.5 block text-xs font-semibold text-slate-600">선순위 인수금액 (원)</label>
+                  <input id="stl-senior" type="number" inputmode="numeric" step="1000000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-senior" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-unpaid" class="mb-1.5 block text-xs font-semibold text-slate-600">미납관리비 (원)</label>
+                  <input id="stl-unpaid" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-unpaid" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-acq-tax" class="mb-1.5 block text-xs font-semibold text-slate-600">취득세 (원)</label>
+                  <input id="stl-acq-tax" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-acq-tax" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-legal" class="mb-1.5 block text-xs font-semibold text-slate-600">법무사비 (원)</label>
+                  <input id="stl-legal" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-legal" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-eviction" class="mb-1.5 block text-xs font-semibold text-slate-600">명도비 (원)</label>
+                  <input id="stl-eviction" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-eviction" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-repair" class="mb-1.5 block text-xs font-semibold text-slate-600">수리비 (원)</label>
+                  <input id="stl-repair" type="number" inputmode="numeric" step="500000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-repair" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-xl bg-amber-50/70 p-3 ring-1 ring-inset ring-amber-200/70">
+                <div class="flex flex-wrap items-end gap-2">
+                  <div class="min-w-0 flex-1">
+                    <label for="stl-type" class="mb-1 block text-[11px] font-bold text-amber-900">취득세율 자동 계산</label>
+                    <select id="stl-type" class="w-full rounded-lg border border-amber-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900">
+                      <option value="villa">빌라·다세대</option>
+                      <option value="apt">아파트</option>
+                      <option value="officetel">오피스텔</option>
+                      <option value="commercial">상가·근린시설</option>
+                    </select>
+                  </div>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-amber-200">
+                    <input id="stl-over85" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 accent-amber-600" />
+                    <span>전용 85㎡ 초과</span>
+                  </label>
+                  <button type="button" id="btn-stl-acq-auto" class="rounded-lg bg-slate-900 px-3 py-2 text-[11px] font-extrabold text-white transition hover:bg-slate-700">자동 계산</button>
+                </div>
+                <p class="mt-1.5 text-[10px] leading-relaxed text-amber-900/80">과세표준 = 낙찰가 + 선순위 인수금액. 취득세·농특세·교육세 합산 세율로 계산하며, 감면·중과 여부는 직접 확인해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 결과 -->
+          <div class="lg:col-span-5">
+            <div id="stl-result-card" class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl">
+              <p class="text-xs font-medium text-slate-400">입찰 당일 준비 · 입찰보증금</p>
+              <p id="stl-out-deposit" class="mt-1 text-4xl font-extrabold tabular-nums text-white">0원</p>
+              <p id="stl-out-deposit-basis" class="mt-1 text-[11px] text-slate-400">최저매각가격 × 10%</p>
+
+              <div class="mt-5 space-y-2.5 border-t border-slate-700/80 pt-4 text-xs">
+                <div class="flex items-center justify-between"><span class="text-slate-400">예상 경락잔금대출</span><span id="stl-out-loan" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">예상 낙찰가</span><span id="stl-out-bid" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">부대비용 합계</span><span id="stl-out-extra" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between border-t border-slate-700/60 pt-2.5"><span class="font-semibold text-slate-300">총 소요자금</span><span id="stl-out-total" class="font-extrabold tabular-nums">0원</span></div>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-amber-500/10 p-3.5 ring-1 ring-inset ring-amber-400/30">
+                <p class="text-[11px] font-bold text-amber-200">실제 필요한 내 현금 (실투자금)</p>
+                <p id="stl-out-equity" class="mt-0.5 text-3xl font-extrabold tabular-nums text-amber-400">0원</p>
+                <p id="stl-out-equity-kor" class="mt-0.5 text-[11px] text-amber-100/70">0원</p>
+                <p id="stl-out-cash" class="mt-2 text-[11px] leading-relaxed text-slate-300">보증금 차감 후 잔금일 추가 현금 0원</p>
+              </div>
+
+              <div class="mt-4 space-y-2.5 border-t border-slate-700/80 pt-4 text-xs">
+                <div class="flex items-center justify-between"><span class="text-slate-400">월 예상 이자 (원금 기준)</span><span id="stl-out-monthly-int" class="font-bold tabular-nums text-rose-300">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">연 예상 이자</span><span id="stl-out-annual-int" class="font-bold tabular-nums text-rose-300">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">원리금균등 월 납입액</span><span id="stl-out-monthly-pay" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">입찰보증금 (낙찰가 기준)</span><span id="stl-out-deposit-bid" class="font-bold tabular-nums">0원</span></div>
+              </div>
+              <p class="mt-4 text-[10px] leading-relaxed text-slate-400">※ 대출 한도·금리·취득세는 금융기관·지자체 판단에 따라 달라질 수 있습니다. 참고용 계산입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /경락잔금·실투자금 모드 -->
     </section>
 
     <!-- SUBTAB B: 부가세 계산기 -->
@@ -636,56 +820,69 @@
       </div>
     </section>
 
-    <!-- SUBTAB C: 월세 수익률 계산기 -->
-    <section id="subtab-rent" class="hidden grid-cols-1 gap-5 lg:grid-cols-12">
-      <div class="card-soft rounded-2xl p-5 lg:col-span-7 space-y-4">
-        <div class="flex items-center gap-2">
-          <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
-          <h2 class="text-base font-extrabold text-slate-900">임대 · 월세 수익률 계산기</h2>
+    <!-- SUBTAB D: 임장 · 권리분석 체크리스트 (이 기기 localStorage에만 저장) -->
+    <section id="subtab-check" class="hidden space-y-4">
+      <!-- 진행률 · 물건 선택 -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-5 text-white shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+              <i data-lucide="clipboard-check" class="h-5 w-5 text-amber-400"></i>
+              임장 · 권리분석 체크리스트
+            </h2>
+            <p class="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-slate-400">
+              <i data-lucide="hard-drive" class="h-3 w-3"></i>
+              <span>이 기기 브라우저에만 저장됩니다 · 다른 기기·브라우저와 공유되지 않습니다</span>
+            </p>
+          </div>
+          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400/15 px-3 py-1.5 text-sm font-extrabold tabular-nums text-amber-300 ring-1 ring-inset ring-amber-400/30">
+            <i data-lucide="check-check" class="h-4 w-4"></i>
+            <span id="chk-progress-badge">0 / 10 완료</span>
+          </span>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="rent-bid" class="block text-xs font-semibold text-slate-600 mb-1.5">낙찰가 (원)</label>
-            <input id="rent-bid" type="number" inputmode="numeric" step="1000000" value="120000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="rent-extra" class="block text-xs font-semibold text-slate-600 mb-1.5">취득·수리·명도 부대비용 (원)</label>
-            <input id="rent-extra" type="number" inputmode="numeric" step="500000" value="6000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="rent-deposit" class="block text-xs font-semibold text-slate-600 mb-1.5">임대 보증금 (원)</label>
-            <input id="rent-deposit" type="number" inputmode="numeric" step="1000000" value="20000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="rent-monthly" class="block text-xs font-semibold text-slate-600 mb-1.5">월세 (원)</label>
-            <input id="rent-monthly" type="number" inputmode="numeric" step="50000" value="750000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="rent-loan" class="block text-xs font-semibold text-slate-600 mb-1.5">대출금 (원)</label>
-            <input id="rent-loan" type="number" inputmode="numeric" step="1000000" value="80000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="rent-rate" class="block text-xs font-semibold text-slate-600 mb-1.5">대출 금리 (연 %)</label>
-            <input id="rent-rate" type="number" inputmode="decimal" step="0.1" value="4.8" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-700/70">
+          <div id="chk-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all"></div>
+        </div>
+
+        <!-- 물건 선택 -->
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <label for="chk-select" class="sr-only">물건 선택</label>
+          <select id="chk-select" class="min-w-0 flex-1 rounded-xl border-0 bg-white/95 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"></select>
+          <button type="button" id="chk-add" class="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-3 py-2.5 text-xs font-extrabold text-slate-900 transition hover:bg-amber-100 active:scale-95">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            <span>물건 추가</span>
+          </button>
+          <button type="button" id="chk-del" class="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white/10 px-3 py-2.5 text-xs font-extrabold text-slate-200 ring-1 ring-inset ring-white/15 transition hover:bg-white/20 active:scale-95">
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            <span>삭제</span>
+          </button>
+        </div>
+        <div class="mt-2">
+          <label for="chk-name" class="sr-only">물건명 또는 사건번호</label>
+          <input id="chk-name" type="text" maxlength="60" autocomplete="off" placeholder="물건명 또는 사건번호 (예: 2026타경12345 · 중곡동 빌라)" class="w-full rounded-xl border-0 bg-white/95 px-3 py-2.5 text-sm font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" />
         </div>
       </div>
 
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">레버리지 연 수익률 (실투자금 대비)</p>
-          <p id="rent-out-roi" class="mt-1 text-5xl font-extrabold text-amber-400 tabular-nums">0.0%</p>
-          <p class="mt-4 text-xs font-medium text-slate-400">월 순현금흐름 (월세 - 월 이자)</p>
-          <p id="rent-out-monthly-net" class="mt-0.5 text-2xl font-extrabold text-white tabular-nums">0원</p>
-          <div class="mt-5 space-y-2.5 border-t border-slate-800 pt-4 text-xs">
-            <div class="flex justify-between"><span class="text-slate-400">실투자금 (총투입 - 보증금 - 대출)</span><span id="rent-out-equity" class="font-bold tabular-nums">0원</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">연 임대수익</span><span id="rent-out-annual-gross" class="font-bold tabular-nums">0원</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">연 대출이자</span><span id="rent-out-annual-int" class="font-bold text-rose-400 tabular-nums">0원</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">연 순수익</span><span id="rent-out-annual-net" class="font-bold text-emerald-400 tabular-nums">0원</span></div>
+      <!-- 권리분석 체크 -->
+      <div id="chk-group-rights" class="card-soft rounded-2xl p-4 sm:p-5"></div>
+      <!-- 현장 임장 체크 -->
+      <div id="chk-group-field" class="card-soft rounded-2xl p-4 sm:p-5"></div>
+
+      <!-- 현장 메모 -->
+      <div class="card-soft rounded-2xl p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-amber-500 to-orange-500"></span>
+            <h2 class="text-sm font-extrabold text-slate-900">현장 메모</h2>
           </div>
+          <button type="button" id="chk-reset" class="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 active:scale-95">이 물건 초기화</button>
         </div>
+        <label for="chk-memo" class="sr-only">현장 메모</label>
+        <textarea id="chk-memo" rows="4" maxlength="2000" placeholder="임장 다녀와서 느낀 점, 점유자·집주인 태도, 낙찰가 판단 근거, 관리사무소 답변 등을 자유롭게 적어두세요." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none"></textarea>
+        <p id="chk-saved" class="mt-2 text-[11px] font-semibold text-slate-400">입력하면 자동 저장됩니다 · 이 기기 브라우저에만</p>
       </div>
     </section>
+
     <!-- SUBTAB C: 경매·시세 검색 (전용 탭) -->
     <section id="subtab-search" class="hidden space-y-4 sm:space-y-5">
       <!-- 검색 런처 -->
@@ -1484,13 +1681,7 @@
           vatSell: document.getElementById('vat-sell-price').value,
           vatExempt: document.getElementById('vat-exempt').value,
           vatLand: document.getElementById('vat-land-std').value,
-          vatBldg: document.getElementById('vat-bldg-std').value,
-          rentBid: document.getElementById('rent-bid').value,
-          rentExtra: document.getElementById('rent-extra').value,
-          rentDeposit: document.getElementById('rent-deposit').value,
-          rentMonthly: document.getElementById('rent-monthly').value,
-          rentLoan: document.getElementById('rent-loan').value,
-          rentRate: document.getElementById('rent-rate').value
+          vatBldg: document.getElementById('vat-bldg-std').value
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ scenarios, activeScenarioId, rentVat }));
       } catch (_) {}
@@ -1512,12 +1703,6 @@
           if (rv.vatExempt !== undefined) document.getElementById('vat-exempt').value = rv.vatExempt;
           if (rv.vatLand !== undefined) document.getElementById('vat-land-std').value = rv.vatLand;
           if (rv.vatBldg !== undefined) document.getElementById('vat-bldg-std').value = rv.vatBldg;
-          if (rv.rentBid !== undefined) document.getElementById('rent-bid').value = rv.rentBid;
-          if (rv.rentExtra !== undefined) document.getElementById('rent-extra').value = rv.rentExtra;
-          if (rv.rentDeposit !== undefined) document.getElementById('rent-deposit').value = rv.rentDeposit;
-          if (rv.rentMonthly !== undefined) document.getElementById('rent-monthly').value = rv.rentMonthly;
-          if (rv.rentLoan !== undefined) document.getElementById('rent-loan').value = rv.rentLoan;
-          if (rv.rentRate !== undefined) document.getElementById('rent-rate').value = rv.rentRate;
         }
       } catch (_) {}
     }
@@ -2000,43 +2185,18 @@
       showToast(`부가세 탭 결과(${fmtWon(vat)})를 가져왔습니다.`);
     });
 
-    function calcRentTab() {
-      const bid = Number(document.getElementById('rent-bid').value) || 0;
-      const extra = Number(document.getElementById('rent-extra').value) || 0;
-      const deposit = Number(document.getElementById('rent-deposit').value) || 0;
-      const monthly = Number(document.getElementById('rent-monthly').value) || 0;
-      const loan = Number(document.getElementById('rent-loan').value) || 0;
-      const rate = Number(document.getElementById('rent-rate').value) || 0;
-
-      const equity = Math.max(0, bid + extra - deposit - loan);
-      const annualGross = monthly * 12;
-      const annualInt = Math.round(loan * (rate / 100));
-      const annualNet = annualGross - annualInt;
-      const monthlyNet = Math.round(annualNet / 12);
-      const roi = equity > 0 ? (annualNet / equity) * 100 : 0;
-
-      document.getElementById('rent-out-roi').textContent = `${roi.toFixed(1)}%`;
-      document.getElementById('rent-out-monthly-net').textContent = fmtWon(monthlyNet);
-      document.getElementById('rent-out-equity').textContent = fmtWon(equity);
-      document.getElementById('rent-out-annual-gross').textContent = fmtWon(annualGross);
-      document.getElementById('rent-out-annual-int').textContent = fmtWon(annualInt);
-      document.getElementById('rent-out-annual-net').textContent = fmtWon(annualNet);
-    }
-    ['rent-bid', 'rent-extra', 'rent-deposit', 'rent-monthly', 'rent-loan', 'rent-rate'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', calcRentTab);
-    });
-
     function switchCalcSubtab(tab) {
-      ['short', 'vat', 'rent', 'search', 'sites', 'news'].forEach((t) => {
+      ['short', 'vat', 'check', 'search', 'sites', 'news'].forEach((t) => {
         const el = document.getElementById(`subtab-${t}`);
+        if (!el) return;
         const active = t === tab;
         el.classList.toggle('hidden', !active);
-        if (t === 'vat' || t === 'rent') el.classList.toggle('grid', active);
+        if (t === 'vat') el.classList.toggle('grid', active);
       });
       const strip = document.getElementById('quick-strip');
       if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search');
       const mobBar = document.getElementById('mobile-sticky-bar');
-      if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short');
+      if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short' || shortMode === 'settle');
       document.querySelectorAll('.calc-subtab').forEach((b) => {
         const active = b.dataset.calctab === tab;
         b.className = active
@@ -2676,6 +2836,506 @@
       setInterval(calSyncHeaderBadge, 60 * 1000); // 자정이 지나면 오늘 메모 기준도 바뀜
     }
 
+    /* ══════════ 계산기 모드 전환 (매도 수익률 ↔ 경락잔금·실투자금) ═════════ */
+    const SHORT_MODE_KEY = 'hapa_auction_short_mode_v1';
+    let shortMode = 'sell';
+
+    function applyShortMode() {
+      const sell = document.getElementById('short-mode-sell');
+      const settle = document.getElementById('short-mode-settle');
+      if (!sell || !settle) return;
+      const isSell = shortMode !== 'settle';
+      sell.classList.toggle('hidden', !isSell);
+      settle.classList.toggle('hidden', isSell);
+      const bSell = document.getElementById('btn-short-mode-sell');
+      const bSettle = document.getElementById('btn-short-mode-settle');
+      if (bSell) bSell.className = isSell
+        ? 'rounded-lg bg-white px-3 py-1.5 text-slate-900 transition'
+        : 'rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white';
+      if (bSettle) bSettle.className = isSell
+        ? 'rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white'
+        : 'rounded-lg bg-white px-3 py-1.5 text-slate-900 transition';
+      const mobBar = document.getElementById('mobile-sticky-bar');
+      const shortSection = document.getElementById('subtab-short');
+      if (mobBar && shortSection) mobBar.classList.toggle('hidden', shortSection.classList.contains('hidden') || !isSell);
+      try { localStorage.setItem(SHORT_MODE_KEY, shortMode); } catch (_) {}
+    }
+
+    function initShortMode() {
+      try {
+        const v = localStorage.getItem(SHORT_MODE_KEY);
+        if (v === 'settle' || v === 'sell') shortMode = v;
+      } catch (_) {}
+      const bSell = document.getElementById('btn-short-mode-sell');
+      const bSettle = document.getElementById('btn-short-mode-settle');
+      if (bSell) bSell.addEventListener('click', () => { shortMode = 'sell'; applyShortMode(); });
+      if (bSettle) bSettle.addEventListener('click', () => { shortMode = 'settle'; applyShortMode(); });
+      applyShortMode();
+    }
+
+    /* ══════════ 경락잔금 · 실투자금 계산기 ═════════════════════ */
+    const STL_KEY = 'hapa_auction_settle_v1';
+    const settleState = { depRatio: 10, loanMode: 'bid', type: 'villa', over85: false };
+    let stlAcqDesc = '';
+    const STL_NUM_FIELDS = ['stl-appraisal', 'stl-min', 'stl-bid', 'stl-loan-pct', 'stl-loan-amt', 'stl-senior', 'stl-unpaid', 'stl-acq-tax', 'stl-legal', 'stl-eviction', 'stl-repair', 'stl-rate', 'stl-term'];
+    const STL_HINTS = [
+      ['stl-appraisal', 'stl-hint-appraisal'],
+      ['stl-min', 'stl-hint-min'],
+      ['stl-bid', 'stl-hint-bid'],
+      ['stl-senior', 'stl-hint-senior'],
+      ['stl-unpaid', 'stl-hint-unpaid'],
+      ['stl-acq-tax', 'stl-hint-acq-tax'],
+      ['stl-legal', 'stl-hint-legal'],
+      ['stl-eviction', 'stl-hint-eviction'],
+      ['stl-repair', 'stl-hint-repair']
+    ];
+
+    function stlNum(id) {
+      const el = document.getElementById(id);
+      return el ? Number(el.value) || 0 : 0;
+    }
+
+    function stlSyncHints() {
+      STL_HINTS.forEach(([inp, hintId]) => {
+        const el = document.getElementById(inp);
+        const h = document.getElementById(hintId);
+        if (!el || !h) return;
+        const v = Number(el.value) || 0;
+        if (inp === 'stl-acq-tax') {
+          h.textContent = `${fmtKorUnit(v)}${stlAcqDesc ? ' · ' + stlAcqDesc : ''}`;
+        } else {
+          h.textContent = fmtKorUnit(v);
+        }
+      });
+    }
+
+    function stlSyncModeUI() {
+      const b10 = document.getElementById('btn-stl-dep10');
+      const b20 = document.getElementById('btn-stl-dep20');
+      if (b10) b10.className = settleState.depRatio === 10 ? 'flex-1 rounded-lg bg-slate-900 px-2 py-2 text-white transition' : 'flex-1 rounded-lg px-2 py-2 text-slate-600 transition hover:text-slate-900';
+      if (b20) b20.className = settleState.depRatio === 20 ? 'flex-1 rounded-lg bg-slate-900 px-2 py-2 text-white transition' : 'flex-1 rounded-lg px-2 py-2 text-slate-600 transition hover:text-slate-900';
+
+      const modes = { bid: 'btn-stl-loan-bid', appraisal: 'btn-stl-loan-appraisal', manual: 'btn-stl-loan-manual' };
+      Object.keys(modes).forEach((k) => {
+        const b = document.getElementById(modes[k]);
+        if (!b) return;
+        b.className = settleState.loanMode === k ? 'rounded-md bg-slate-900 px-2 py-1 text-white transition' : 'rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900';
+      });
+
+      const wrapPct = document.getElementById('stl-wrap-pct');
+      const wrapAmt = document.getElementById('stl-wrap-amt');
+      if (wrapPct) wrapPct.classList.toggle('hidden', settleState.loanMode === 'manual');
+      if (wrapAmt) wrapAmt.classList.toggle('hidden', settleState.loanMode !== 'manual');
+      const lbl = document.getElementById('stl-loan-pct-label');
+      if (lbl) lbl.textContent = settleState.loanMode === 'appraisal' ? 'LTV · 감정가 대비 (%)' : 'LTV · 낙찰가 대비 (%)';
+      const dep = document.getElementById('stl-hint-dep');
+      if (dep) dep.textContent = settleState.depRatio === 20
+        ? '재경매(유찰 후 재매각)는 최저매각가격의 20%를 준비합니다. 보증금은 최저매각가격 기준으로 계산했습니다.'
+        : '최저매각가격의 10%를 입찰 당일 현금으로 준비합니다(민사집행법상 원칙). 보증금은 최저매각가격 기준입니다.';
+    }
+
+    function calcSettle() {
+      const appraisal = stlNum('stl-appraisal');
+      const minPrice = stlNum('stl-min');
+      const bid = stlNum('stl-bid');
+      const depBase = minPrice > 0 ? minPrice : bid;
+      const deposit = Math.round(depBase * (settleState.depRatio / 100));
+      const depositOnBid = Math.round(bid * (settleState.depRatio / 100));
+
+      const senior = stlNum('stl-senior');
+      const unpaid = stlNum('stl-unpaid');
+      const acqTax = stlNum('stl-acq-tax');
+      const legal = stlNum('stl-legal');
+      const eviction = stlNum('stl-eviction');
+      const repair = stlNum('stl-repair');
+      const rate = stlNum('stl-rate');
+      const termYears = Math.max(1, stlNum('stl-term') || 30);
+
+      const pct = stlNum('stl-loan-pct');
+      let loan = 0;
+      let loanBasis = '';
+      if (settleState.loanMode === 'manual') {
+        loan = stlNum('stl-loan-amt');
+        loanBasis = '직접입력';
+      } else if (settleState.loanMode === 'appraisal') {
+        loan = Math.round(appraisal * (pct / 100));
+        loanBasis = `감정가의 ${pct}%`;
+      } else {
+        loan = Math.round(bid * (pct / 100));
+        loanBasis = `낙찰가의 ${pct}%`;
+      }
+
+      const extraCost = senior + unpaid + acqTax + legal + eviction + repair;
+      const totalNeed = bid + extraCost;
+      const equity = Math.max(0, totalNeed - loan);
+      const cashAtBalance = Math.max(0, equity - deposit);
+
+      const monthlyInt = Math.round(loan * (rate / 100) / 12);
+      const annualInt = Math.round(loan * (rate / 100));
+      const n = Math.round(termYears * 12);
+      const r = rate / 100 / 12;
+      let monthlyPay = 0;
+      if (loan > 0 && n > 0) {
+        monthlyPay = r > 0 ? Math.round((loan * r) / (1 - Math.pow(1 + r, -n))) : Math.round(loan / n);
+      }
+
+      const set = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      set('stl-out-deposit', fmtWon(deposit));
+      const basis = `${minPrice > 0 ? '최저매각가격' : '예상 낙찰가'} ${fmtWon(depBase)} × ${settleState.depRatio}%`;
+      set('stl-out-deposit-basis', minPrice > 0 && depositOnBid !== deposit
+        ? `${basis} · 낙찰가 기준이면 ${fmtWon(depositOnBid)}`
+        : basis);
+      set('stl-out-deposit-bid', fmtWon(depositOnBid));
+      set('stl-out-loan', fmtWon(loan));
+      set('stl-out-bid', fmtWon(bid));
+      set('stl-out-extra', fmtWon(extraCost));
+      set('stl-out-total', fmtWon(totalNeed));
+      set('stl-out-equity', fmtWon(equity));
+      set('stl-out-equity-kor', fmtKorUnit(equity));
+      set('stl-out-cash', `보증금 ${fmtWon(deposit)} 낸 뒤 잔금일에 추가로 필요한 현금 ${fmtWon(cashAtBalance)}`);
+      set('stl-out-monthly-int', fmtWon(monthlyInt));
+      set('stl-out-annual-int', fmtWon(annualInt));
+      set('stl-out-monthly-pay', termYears > 0 && loan > 0 ? `${fmtWon(monthlyPay)} × ${Math.round(termYears)}년` : fmtWon(0));
+
+      const hintLoan = document.getElementById('stl-hint-loan');
+      if (hintLoan) hintLoan.textContent = `대출금 ${fmtWon(loan)}${loanBasis ? ` · ${loanBasis}` : ''}`;
+    }
+
+    function stlSave() {
+      try {
+        const values = {};
+        STL_NUM_FIELDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) values[id] = el.value;
+        });
+        localStorage.setItem(STL_KEY, JSON.stringify({
+          values,
+          state: { depRatio: settleState.depRatio, loanMode: settleState.loanMode, type: settleState.type, over85: settleState.over85, acqDesc: stlAcqDesc }
+        }));
+      } catch (_) {}
+    }
+
+    function stlLoad() {
+      try {
+        const raw = localStorage.getItem(STL_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (!p) return;
+        if (p.values) {
+          STL_NUM_FIELDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && p.values[id] !== undefined && p.values[id] !== null && p.values[id] !== '') el.value = p.values[id];
+          });
+        }
+        if (p.state) {
+          if (p.state.depRatio === 20 || p.state.depRatio === 10) settleState.depRatio = p.state.depRatio;
+          if (['bid', 'appraisal', 'manual'].indexOf(p.state.loanMode) >= 0) settleState.loanMode = p.state.loanMode;
+          if (p.state.type) settleState.type = p.state.type;
+          settleState.over85 = !!p.state.over85;
+          if (p.state.acqDesc) stlAcqDesc = p.state.acqDesc;
+        }
+        const typeEl = document.getElementById('stl-type');
+        if (typeEl) typeEl.value = settleState.type;
+        const o85 = document.getElementById('stl-over85');
+        if (o85) o85.checked = settleState.over85;
+      } catch (_) {}
+    }
+
+    function initSettleCalc() {
+      stlLoad();
+      STL_NUM_FIELDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const onChange = () => {
+          if (id === 'stl-acq-tax') stlAcqDesc = '';
+          stlSyncHints();
+          calcSettle();
+          stlSave();
+        };
+        el.addEventListener('input', onChange);
+        el.addEventListener('change', onChange);
+      });
+
+      const typeEl = document.getElementById('stl-type');
+      if (typeEl) typeEl.addEventListener('change', () => {
+        settleState.type = typeEl.value;
+        stlAcqDesc = '';
+        stlSyncHints(); calcSettle(); stlSave();
+      });
+      const o85 = document.getElementById('stl-over85');
+      if (o85) o85.addEventListener('change', () => {
+        settleState.over85 = o85.checked;
+        stlAcqDesc = '';
+        stlSyncHints(); calcSettle(); stlSave();
+      });
+
+      const b10 = document.getElementById('btn-stl-dep10');
+      const b20 = document.getElementById('btn-stl-dep20');
+      if (b10) b10.addEventListener('click', () => { settleState.depRatio = 10; stlSyncModeUI(); calcSettle(); stlSave(); });
+      if (b20) b20.addEventListener('click', () => { settleState.depRatio = 20; stlSyncModeUI(); calcSettle(); stlSave(); });
+
+      ['bid', 'appraisal', 'manual'].forEach((m) => {
+        const b = document.getElementById(`btn-stl-loan-${m}`);
+        if (b) b.addEventListener('click', () => { settleState.loanMode = m; stlSyncModeUI(); calcSettle(); stlSave(); });
+      });
+
+      const acqBtn = document.getElementById('btn-stl-acq-auto');
+      if (acqBtn) acqBtn.addEventListener('click', () => {
+        const base = stlNum('stl-bid') + stlNum('stl-senior');
+        if (base <= 0) { showToast('예상 낙찰가를 먼저 입력하세요.'); return; }
+        const auto = calcAcqRateAuto(settleState.type, base, settleState.over85, 'h1');
+        const tax = Math.round(base * (auto.total / 100));
+        stlAcqDesc = auto.desc;
+        const inp = document.getElementById('stl-acq-tax');
+        if (inp) inp.value = tax;
+        stlSyncHints(); calcSettle(); stlSave();
+        showToast(`취득세 ${fmtWon(tax)} (${auto.total}%) 적용`);
+      });
+
+      stlSyncModeUI();
+      stlSyncHints();
+      calcSettle();
+    }
+
+    /* ══════════ 임장 · 권리분석 체크리스트 (기기 localStorage) ══════════ */
+    const CHK_KEY = 'hapa_auction_checklist_v1';
+    const CHK_GROUPS = [
+      {
+        key: 'rights',
+        title: '권리분석 체크',
+        desc: '등기부·매각물건명세서·전입세대열람원으로 인수 위험 확인',
+        mount: 'chk-group-rights',
+        items: [
+          { id: 'r1', label: '말소기준권리 확인', hint: '등기부등본에서 말소기준권리(근저당·가압류 등)와 그 이후 권리관계 확인' },
+          { id: 'r2', label: '선순위 임차인 · 대항력 · 확정일자', hint: '대항력 있는 임차인의 보증금 인수 여부와 확정일자 순위 확인' },
+          { id: 'r3', label: '전입세대열람원 확인', hint: '주민센터·정부24에서 전입세대열람원으로 실제 점유 세대 확인' },
+          { id: 'r4', label: '매각물건명세서 비고', hint: '비고란의 특별매각조건(인수 조건·지분 매각·법정지상권 등) 확인' },
+          { id: 'r5', label: '체납 관리비', hint: '관리사무소에 관리비 체납액과 매수인 인수 여부 문의' },
+          { id: 'r6', label: '유치권 · 법정지상권 여부', hint: '공사업자 유치권 신고, 토지·건물 소유자 분리로 인한 법정지상권 성립 여부 확인' }
+        ]
+      },
+      {
+        key: 'field',
+        title: '현장 임장 체크',
+        desc: '직접 가서 눈으로 확인해야 하는 항목',
+        mount: 'chk-group-field',
+        items: [
+          { id: 'f1', label: '외관 · 누수 · 결로', hint: '벽체 균열·곰방이, 창호 상태, 화장실·주방 누수 흔적 확인' },
+          { id: 'f2', label: '실제 점유자 · 우편함 확인', hint: '점유자 유무, 우편함·전기계량기로 실제 거주 여부 확인' },
+          { id: 'f3', label: '주변 시세 · 급매 호가', hint: '인근 공인중개사 2~3곳에서 시세와 급매 호가 확인' },
+          { id: 'f4', label: '학군 · 교통 · 주차', hint: '도보 통학 거리, 역·버스 접근성, 주차 가능 대수 확인' }
+        ]
+      }
+    ];
+    const CHK_TOTAL = CHK_GROUPS.reduce((n, g) => n + g.items.length, 0);
+    let chkState = { activeId: '', items: [] };
+
+    function chkId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function chkNewItem(name) { return { id: chkId(), name: name || '', memo: '', checks: {}, at: Date.now() }; }
+    function chkEscape(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function chkLoad() {
+      try {
+        const raw = localStorage.getItem(CHK_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.items)) {
+            chkState.items = p.items.filter((x) => x && x.id).map((x) => ({
+              id: x.id,
+              name: typeof x.name === 'string' ? x.name : '',
+              memo: typeof x.memo === 'string' ? x.memo : '',
+              checks: x.checks && typeof x.checks === 'object' ? x.checks : {},
+              at: x.at || 0
+            }));
+            chkState.activeId = p.activeId || '';
+          }
+        }
+      } catch (_) {}
+      if (!chkState.items.length) {
+        const first = chkNewItem('');
+        chkState.items = [first];
+        chkState.activeId = first.id;
+      }
+      if (!chkState.items.some((x) => x.id === chkState.activeId)) chkState.activeId = chkState.items[0].id;
+    }
+    function chkSave() {
+      try { localStorage.setItem(CHK_KEY, JSON.stringify(chkState)); } catch (_) {}
+    }
+    function chkActive() {
+      return chkState.items.find((x) => x.id === chkState.activeId) || chkState.items[0];
+    }
+    function chkDone(item) {
+      return CHK_GROUPS.reduce((n, g) => n + g.items.filter((x) => item.checks[x.id]).length, 0);
+    }
+    function chkLabel(item, idx) {
+      const n = (item.name || '').trim();
+      return n || `물건 ${idx + 1}`;
+    }
+    function chkRenderSelect() {
+      const sel = document.getElementById('chk-select');
+      if (!sel) return;
+      sel.innerHTML = chkState.items.map((it, i) => `<option value="${chkEscape(it.id)}">${chkEscape(chkLabel(it, i))} (${chkDone(it)}/${CHK_TOTAL})</option>`).join('');
+      sel.value = chkState.activeId;
+    }
+    function chkRenderGroups() {
+      const item = chkActive();
+      if (!item) return;
+      CHK_GROUPS.forEach((g) => {
+        const mount = document.getElementById(g.mount);
+        if (!mount) return;
+        const done = g.items.filter((x) => item.checks[x.id]).length;
+        mount.innerHTML = `
+          <div class="mb-3 flex items-start justify-between gap-2">
+            <div class="flex min-w-0 items-start gap-2">
+              <span class="mt-0.5 h-4 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-slate-800 to-slate-500"></span>
+              <div class="min-w-0">
+                <h2 class="text-sm font-extrabold text-slate-900">${g.title}</h2>
+                <p class="mt-0.5 text-[11px] leading-snug text-slate-500">${g.desc}</p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-extrabold tabular-nums text-slate-600">${done} / ${g.items.length}</span>
+          </div>
+          <div class="space-y-0.5">
+            ${g.items.map((it) => {
+              const on = !!item.checks[it.id];
+              return `<label class="flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-2 transition hover:bg-slate-50">
+                <input type="checkbox" data-chk="${it.id}" ${on ? 'checked' : ''} class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-slate-900" />
+                <span class="min-w-0">
+                  <span class="block text-[13px] font-bold leading-snug ${on ? 'text-slate-400 line-through' : 'text-slate-800'}">${it.label}</span>
+                  <span class="mt-0.5 block text-[11px] leading-snug text-slate-500">${it.hint}</span>
+                </span>
+              </label>`;
+            }).join('')}
+          </div>`;
+      });
+    }
+    function chkUpdateProgress() {
+      const item = chkActive();
+      if (!item) return;
+      const done = chkDone(item);
+      const badge = document.getElementById('chk-progress-badge');
+      const bar = document.getElementById('chk-progress-bar');
+      if (badge) badge.textContent = `${done} / ${CHK_TOTAL} 완료`;
+      if (bar) {
+        bar.style.width = `${CHK_TOTAL ? (done / CHK_TOTAL) * 100 : 0}%`;
+        bar.classList.toggle('w-0', done === 0);
+      }
+    }
+    function chkRenderAll() {
+      chkRenderSelect();
+      chkRenderGroups();
+      const item = chkActive();
+      const nameEl = document.getElementById('chk-name');
+      const memoEl = document.getElementById('chk-memo');
+      if (item && nameEl && nameEl.value !== item.name) nameEl.value = item.name || '';
+      if (item && memoEl && memoEl.value !== item.memo) memoEl.value = item.memo || '';
+      chkUpdateProgress();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initChecklist() {
+      chkLoad();
+      const sel = document.getElementById('chk-select');
+      const nameEl = document.getElementById('chk-name');
+      const memoEl = document.getElementById('chk-memo');
+      if (!sel || !nameEl || !memoEl) return;
+
+      sel.addEventListener('change', () => {
+        chkState.activeId = sel.value;
+        chkSave();
+        chkRenderAll();
+      });
+
+      const addBtn = document.getElementById('chk-add');
+      if (addBtn) addBtn.addEventListener('click', () => {
+        const it = chkNewItem('');
+        chkState.items.push(it);
+        chkState.activeId = it.id;
+        chkSave();
+        chkRenderAll();
+        nameEl.focus();
+        showToast('새 물건을 추가했습니다. 이름을 적어두세요.', 1800);
+      });
+
+      const delBtn = document.getElementById('chk-del');
+      if (delBtn) delBtn.addEventListener('click', () => {
+        const item = chkActive();
+        if (!item) return;
+        const label = (item.name || '').trim() || '이 물건';
+        if (!window.confirm(`"${label}" 체크리스트를 삭제할까요? 되돌릴 수 없습니다.`)) return;
+        const idx = chkState.items.findIndex((x) => x.id === item.id);
+        chkState.items.splice(idx, 1);
+        if (!chkState.items.length) chkState.items.push(chkNewItem(''));
+        chkState.activeId = chkState.items[Math.max(0, idx - 1) > chkState.items.length - 1 ? chkState.items.length - 1 : Math.max(0, idx - 1)].id;
+        chkSave();
+        chkRenderAll();
+        showToast('삭제했습니다.', 1600);
+      });
+
+      nameEl.addEventListener('input', () => {
+        const item = chkActive();
+        if (!item) return;
+        item.name = nameEl.value.slice(0, 60);
+        item.at = Date.now();
+        chkSave();
+        chkRenderSelect();
+      });
+
+      memoEl.addEventListener('input', () => {
+        const item = chkActive();
+        if (!item) return;
+        item.memo = memoEl.value.slice(0, 2000);
+        item.at = Date.now();
+        chkSave();
+        const saved = document.getElementById('chk-saved');
+        if (saved) {
+          const t = new Date();
+          const hh = String(t.getHours()).padStart(2, '0');
+          const mm = String(t.getMinutes()).padStart(2, '0');
+          saved.textContent = `자동 저장됨 ${hh}:${mm} · 이 기기 브라우저에만`;
+        }
+      });
+
+      CHK_GROUPS.forEach((g) => {
+        const mount = document.getElementById(g.mount);
+        if (!mount) return;
+        mount.addEventListener('change', (e) => {
+          const cb = e.target.closest('input[data-chk]');
+          if (!cb) return;
+          const item = chkActive();
+          if (!item) return;
+          const key = cb.getAttribute('data-chk');
+          if (cb.checked) item.checks[key] = true; else delete item.checks[key];
+          item.at = Date.now();
+          chkSave();
+          chkRenderGroups();
+          chkRenderSelect();
+          chkUpdateProgress();
+        });
+      });
+
+      const resetBtn = document.getElementById('chk-reset');
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        const item = chkActive();
+        if (!item) return;
+        const label = (item.name || '').trim() || '이 물건';
+        if (!window.confirm(`"${label}"의 체크와 메모를 모두 지울까요?`)) return;
+        item.checks = {};
+        item.memo = '';
+        item.at = Date.now();
+        memoEl.value = '';
+        chkSave();
+        chkRenderAll();
+        showToast('이 물건의 체크·메모를 초기화했습니다.', 1800);
+      });
+
+      chkRenderAll();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
       initHeaderWidget();
@@ -2685,7 +3345,9 @@
       syncInputsFromScenario();
       calculateAndRender();
       calcVatTab();
-      calcRentTab();
+      initSettleCalc();
+      initChecklist();
+      initShortMode();
       renderNews();
       tryLoadDailyNews(false);
     });
