@@ -77,13 +77,13 @@
     <div id="quick-strip" class="card-soft hidden flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
       <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs pb-0.5 sm:pb-0">
         <span class="mr-1 font-extrabold text-slate-500">빠른 이동</span>
-        <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 font-bold text-amber-900 hover:bg-amber-100 transition">1. 경매마당</a>
-        <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100 transition">2. 마이옥션</a>
-        <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">3. 네이버 부동산</a>
-        <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">4. 네이버 지도</a>
-        <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-200 transition">5. 아실</a>
+        <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 font-bold text-amber-900 hover:bg-amber-100 transition">경매마당</a>
+        <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100 transition">마이옥션</a>
+        <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">네이버 부동산</a>
+        <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-900 hover:bg-emerald-100 transition">네이버 지도</a>
+        <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-200 transition">아실</a>
       </div>
-      <button type="button" id="btn-open-sites-tab" class="text-xs font-extrabold text-blue-600 hover:underline">전체 9개 사이트 보기 →</button>
+      <button type="button" id="btn-open-sites-tab" class="text-xs font-extrabold text-blue-600 hover:underline">전체 17개 사이트 보기 →</button>
     </div>
 
     <!-- SUBTAB A: 단기매도 -->
@@ -583,92 +583,212 @@
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">경매 · 공매 · 시세 사이트 모음</h2>
-            <p class="mt-0.5 text-xs text-slate-500">물건 검색부터 시세 파악, 입지 로드뷰까지 순서대로 바로 이동할 수 있습니다.</p>
+            <p class="mt-0.5 text-xs text-slate-500">물건 찾기부터 시세 확인, 입지·권리 확인, 차량 이력까지 테마별 17곳입니다. 카드를 누르면 새 탭에서 열립니다.</p>
           </div>
           <span class="rounded-full bg-slate-900 px-3 py-1 text-[11px] font-bold text-amber-400">made by HAPA (하파)</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50/70 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">경매</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">1. 경매마당</h3>
-              <p class="mt-0.5 text-xs text-slate-600">전국 법원 경매·공매 통합 물건 검색</p>
+        <div class="space-y-7">
+          <!-- 테마 1: 경매 · 공매 -->
+          <div>
+            <div class="mb-3 border-l-4 border-amber-500 pl-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">경매 · 공매</h3>
+                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">4곳</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-500">법원 경매와 캠코 공매 물건을 찾고, 기일과 권리관계를 확인합니다.</p>
             </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-700"></i>
-          </a>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50/70 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">법원 경매</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">경매마당</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">전국 법원 경매·공매 통합 물건 검색</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-700"></i>
+              </a>
 
-          <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-rose-200/80 px-2 py-0.5 text-[10px] font-extrabold text-rose-950">무료 경매</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">2. 마이옥션</h3>
-              <p class="mt-0.5 text-xs text-slate-600">무료 경매 물건 열람 및 기일 확인</p>
-            </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-rose-600"></i>
-          </a>
+              <a href="https://m.my-auction.co.kr/main/main.php" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-rose-200/80 px-2 py-0.5 text-[10px] font-extrabold text-rose-950">무료 경매</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">마이옥션</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">무료 경매 물건 열람 및 기일 확인</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-rose-600"></i>
+              </a>
 
-          <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">매물/호가</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">3. 네이버 부동산</h3>
-              <p class="mt-0.5 text-xs text-slate-600">현장 매물 호가, 전월세 시세, 단지 정보</p>
-            </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
-          </a>
+              <a href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">공식 경매</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">법원경매정보</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">대법원 매각물건명세서·감정평가서 열람</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-600"></i>
+              </a>
 
-          <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">입지/거리뷰</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">4. 네이버 지도</h3>
-              <p class="mt-0.5 text-xs text-slate-600">거리뷰, 역세권·학군·주변 상권 확인</p>
+              <a href="https://www.onbid.co.kr/op/meminf/lgnmng/prtllgn/PrtlLgnController/main.do" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-orange-200 bg-orange-50/40 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-orange-900">공매</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">온비드</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">한국자산관리공사(캠코) 공매 입찰</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-orange-600"></i>
+              </a>
             </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
-          </a>
+          </div>
 
-          <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">아파트 분석</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">5. 아실</h3>
-              <p class="mt-0.5 text-xs text-slate-500">실거래가 비교, 매물 증감, 입주 물량</p>
+          <!-- 테마 2: 시세 · 실거래 · 단지 분석 -->
+          <div>
+            <div class="mb-3 border-l-4 border-emerald-500 pl-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">시세 · 실거래 · 단지 분석</h3>
+                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">6곳</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-500">호가와 실거래가, 매물 증감을 함께 봐서 이 물건의 시세를 잡습니다.</p>
             </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
-          </a>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <a href="https://land.naver.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">매물/호가</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">네이버 부동산</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">현장 매물 호가, 전월세 시세, 단지 정보</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+              </a>
 
-          <a href="https://zippoom.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">실거래/후기</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">6. 집품</h3>
-              <p class="mt-0.5 text-xs text-slate-500">빌라·아파트 실거래가 및 실거주 후기</p>
-            </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
-          </a>
+              <a href="https://asil.kr/asil/index.jsp" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">아파트 분석</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">아실</h4>
+                  <p class="mt-0.5 text-xs text-slate-500">실거래가 비교, 매물 증감, 입주 물량</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
+              </a>
 
-          <a href="https://www.bdsplanet.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/50 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-blue-200/80 px-2 py-0.5 text-[10px] font-extrabold text-blue-950">전국 실거래</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">7. 부동산플래닛</h3>
-              <p class="mt-0.5 text-xs text-slate-600">전국 주거·상업용 실거래가 및 건물 정보</p>
-            </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-blue-600"></i>
-          </a>
+              <a href="https://zippoom.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">실거래/후기</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">집품</h4>
+                  <p class="mt-0.5 text-xs text-slate-500">빌라·아파트 실거래가 및 실거주 후기</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
+              </a>
 
-          <a href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">공식 경매</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">8. 법원경매정보</h3>
-              <p class="mt-0.5 text-xs text-slate-600">대법원 매각물건명세서·감정평가서 열람</p>
-            </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-600"></i>
-          </a>
+              <a href="https://hogangnono.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-teal-200/80 px-2 py-0.5 text-[10px] font-extrabold text-teal-950">시세 지도</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">호갱노노</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">지도에서 단지별 실거래가·시세 흐름 비교</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-teal-600"></i>
+              </a>
 
-          <a href="https://www.onbid.co.kr/op/meminf/lgnmng/prtllgn/PrtlLgnController/main.do" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-orange-200 bg-orange-50/40 p-4 transition">
-            <div>
-              <span class="inline-block rounded-md bg-orange-100 px-2 py-0.5 text-[10px] font-extrabold text-orange-900">공매</span>
-              <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">9. 온비드</h3>
-              <p class="mt-0.5 text-xs text-slate-600">한국자산관리공사(캠코) 공매 입찰</p>
+              <a href="https://www.bdsplanet.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-blue-200/80 px-2 py-0.5 text-[10px] font-extrabold text-blue-950">전국 실거래</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">부동산플래닛</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">전국 주거·상업용 실거래가 및 건물 정보</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-blue-600"></i>
+              </a>
+
+              <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-sky-200/80 px-2 py-0.5 text-[10px] font-extrabold text-sky-950">공식 실거래</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">국토부 실거래가</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">국토부 신고 기준 매매·전월세 실거래가 조회</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-sky-600"></i>
+              </a>
             </div>
-            <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-orange-600"></i>
-          </a>
+          </div>
+
+          <!-- 테마 3: 입지 · 토지 · 도시개발 -->
+          <div>
+            <div class="mb-3 border-l-4 border-indigo-500 pl-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">입지 · 토지 · 도시개발 · 공부열람</h3>
+                <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-extrabold text-indigo-800">5곳</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-500">주변 환경과 토지·건축 규제, 개발계획까지 원문으로 확인합니다.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <a href="https://map.naver.com/p/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">입지/거리뷰</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">네이버 지도</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">거리뷰, 역세권·학군·주변 상권 확인</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+              </a>
+
+              <a href="https://www.kgeop.go.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-indigo-200/80 px-2 py-0.5 text-[10px] font-extrabold text-indigo-950">토지/건물</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">스마트국토정보</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">필지 지목·공시지가와 건축물대장 정보 조회</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-indigo-600"></i>
+              </a>
+
+              <a href="https://cleanup.seoul.go.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-violet-200/80 px-2 py-0.5 text-[10px] font-extrabold text-violet-950">정비사업</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">정비사업 정보몽땅</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">서울 재개발·재건축 구역 추진 단계와 추정 분담금</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-violet-600"></i>
+              </a>
+
+              <a href="https://urban.seoul.go.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-white p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-indigo-100 px-2 py-0.5 text-[10px] font-extrabold text-indigo-900">도시계획</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">서울도시공간포털</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">서울 도시계획 결정고시·용도지역·지구단위계획 열람</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-indigo-500"></i>
+              </a>
+
+              <a href="https://koreadocs.com/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">개발계획</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">코리아닥스</h4>
+                  <p class="mt-0.5 text-xs text-slate-500">부동산 개발계획·정책 문서 원문 모아보기</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-slate-400"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 테마 4: 차량 공매 · 이력 -->
+          <div>
+            <div class="mb-3 border-l-4 border-cyan-500 pl-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">차량 공매 · 이력</h3>
+                <span class="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-extrabold text-cyan-800">2곳</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-500">공매로 차량을 사기 전에 압류·사고·침수 이력을 먼저 확인합니다.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <a href="https://www.automart.co.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-cyan-200/80 px-2 py-0.5 text-[10px] font-extrabold text-cyan-950">차량 공매</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">오토마트</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">세금체납·압류 차량 인터넷 공매 입찰</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-cyan-600"></i>
+              </a>
+
+              <a href="https://www.carhistory.or.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/50 p-4 transition">
+                <div>
+                  <span class="inline-block rounded-md bg-sky-200/80 px-2 py-0.5 text-[10px] font-extrabold text-sky-950">사고이력</span>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">카히스토리</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">차량번호로 사고·침수·소유자 변경 이력 조회</p>
+                </div>
+                <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-sky-600"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
