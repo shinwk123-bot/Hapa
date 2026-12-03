@@ -29,7 +29,9 @@ NAVER_QUERIES = [
     ("realestate", "아파트"),
     ("realestate", "경매"),
     ("realestate", "전세"),
+    ("realestate", "월세"),
     ("realestate", "재개발"),
+    ("realestate", "재건축"),
     ("economy", "기준금리"),
     ("economy", "대출금리"),
 ]
@@ -37,11 +39,14 @@ NAVER_QUERIES = [
 NEWS_DISPLAY = 15
 NEWS_LIMIT = 30
 
-# 제목·요약에 이 중 하나도 없는 기사는 부동산·경제 뉴스로 보지 않고 걷러낸다.
-RELEVANT_KEYWORDS = [
+# 부동산·주택 키워드: 제목에 하나라도 있으면 관련 기사로 본다.
+RE_KEYWORDS = [
     "부동산", "경매", "아파트", "전세", "월세", "재개발", "재건축",
-    "분양", "금리", "대출", "청약", "집값", "주택",
+    "분양", "청약", "집값", "주택", "임대", "매매", "전셋값", "아파트값",
 ]
+# 금리·대출 키워드: 경제 카테고리 기사의 제목 판별에 쓴다.
+ECON_KEYWORDS = ["기준금리", "대출금리", "금리", "대출"]
+RELEVANT_KEYWORDS = RE_KEYWORDS + ECON_KEYWORDS
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -64,8 +69,10 @@ def title_key(title: str) -> str:
 
 
 def is_relevant(article: dict) -> bool:
-    text = f"{article.get('title', '')} {article.get('summary', '')}"
-    return any(k in text for k in RELEVANT_KEYWORDS)
+    """제목에 부동산·금리 키워드가 있어야 관련 기사로 본다.
+    (본문에만 스치는 키워드로 끌려온 연예·증시·게임 기사를 걷러내기 위함)"""
+    title = article.get("title", "") or ""
+    return any(k in title for k in RELEVANT_KEYWORDS)
 
 def _naver_request(url: str, headers: dict):
     req = urllib.request.Request(url, headers=headers)
