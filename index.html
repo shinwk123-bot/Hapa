@@ -1189,10 +1189,17 @@
       // 네이버 부동산: PC는 new.land 검색 URL(sk)이 결과 목록을 바로 띄웁니다.
       // 모바일은 new.land가 모바일 화면으로 넘어가며 sk를 버려 검색어가 풀리므로,
       // 모바일웹인 Npay 부동산(fin.land)의 검색 URL(q)로 보냅니다. (2026-12-04 확인: 검색창에 검색어가 남고 단지·지역 결과 목록이 펼쳐짐)
+      // 모바일(fin.land)은 검색어 끝에 '아파트'가 붙으면 "검색 결과가 없습니다"가 뜨므로 떼고 넘깁니다.
+      // 예: '중화 한신아파트' → '중화 한신' → '아파트 한신' 결과 (2026-12-04 실측)
+      // PC(new.land sk)는 '아파트'가 붙어도 정상 동작하므로 그대로 둡니다.
       naverland: {
-        url: (q) => (isMobileUA()
-          ? `https://fin.land.naver.com/search?q=${encodeURIComponent(q)}`
-          : `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}`),
+        url: (q) => {
+          if (isMobileUA()) {
+            const mq = String(q || '').replace(/\s*아파트\s*$/, '').trim() || q;
+            return `https://fin.land.naver.com/search?q=${encodeURIComponent(mq)}`;
+          }
+          return `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}`;
+        },
       },
     };
     function isMobileUA() {
