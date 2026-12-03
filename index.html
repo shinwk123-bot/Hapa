@@ -1025,6 +1025,25 @@
       el.setAttribute('href', site.url(q));
       showToast('새 탭에서 검색 결과를 열었어요');
     }
+    // 엔터·검색 버튼: 클릭 이벤트 안에서 바로 새 탭을 엽니다 (팝업 차단 회피)
+    function quickLaunch(key) {
+      const site = QUICK_SITES[key];
+      if (!site) return;
+      const q = quickQueryValue();
+      if (!q) { quickWarnEmpty(); return; }
+      if (site.copy) {
+        let ok = quickCopyLegacy(q);
+        if (!ok && navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(q).catch(() => {});
+          ok = true;
+        }
+        showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요', 4500);
+        quickOpenTab(site.url);
+      } else {
+        quickOpenTab(site.url(q));
+        showToast('새 탭에서 검색 결과를 열었어요');
+      }
+    }
     (function initQuickSearch() {
       const input = document.getElementById('quick-search');
       if (!input) return;
@@ -1049,9 +1068,7 @@
       const submitQuick = () => {
         const q = quickQueryValue();
         if (!q) { quickWarnEmpty(); return; }
-        const key = /\d{4}\s*타경/.test(q) ? 'madangs' : 'navermap';
-        const target = document.querySelector(`[data-quick-site="${key}"]`);
-        if (target) target.click();
+        quickLaunch(/\d{4}\s*타경/.test(q) ? 'madangs' : 'navermap');
       };
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); submitQuick(); }
