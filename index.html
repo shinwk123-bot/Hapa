@@ -61,11 +61,11 @@
 
       <!-- Mode Sub-tabs -->
       <div class="no-scrollbar flex w-full sm:w-auto overflow-x-auto items-center rounded-2xl bg-slate-900 p-1 text-white shadow-sm gap-0.5 whitespace-nowrap">
-        <button type="button" data-calctab="short" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">단기매도</button>
+        <button type="button" data-calctab="news" class="calc-subtab rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-900 transition sm:text-sm">부동산·경제 뉴스</button>
+        <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
+        <button type="button" data-calctab="short" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">단기매도</button>
         <button type="button" data-calctab="vat" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부가세</button>
         <button type="button" data-calctab="rent" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">월세 수익률</button>
-        <button type="button" data-calctab="sites" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">경매·시세 사이트</button>
-        <button type="button" data-calctab="news" class="calc-subtab rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition sm:text-sm">부동산·경제 뉴스</button>
       </div>
     </div>
   </header>
@@ -74,7 +74,7 @@
   <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-4 pb-24 sm:px-6 lg:pb-8 space-y-4 sm:space-y-5">
 
     <!-- Compact Quick Strip (Top 5 + View All) -->
-    <div id="quick-strip" class="card-soft flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
+    <div id="quick-strip" class="card-soft hidden flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
       <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs pb-0.5 sm:pb-0">
         <span class="mr-1 font-extrabold text-slate-500">빠른 이동</span>
         <a href="https://madangs.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 font-bold text-amber-900 hover:bg-amber-100 transition">1. 경매마당</a>
@@ -87,7 +87,7 @@
     </div>
 
     <!-- SUBTAB A: 단기매도 -->
-    <section id="subtab-short" class="space-y-4">
+    <section id="subtab-short" class="hidden space-y-4">
       <!-- Scenario Pills + Auto-save badge -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -673,7 +673,7 @@
       </div>
     </section>
     <!-- SUBTAB E: 부동산·경제 뉴스 (매일 자동 업데이트) -->
-    <section id="subtab-news" class="hidden space-y-4">
+    <section id="subtab-news" class="space-y-4">
       <div class="card-soft rounded-2xl p-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -713,7 +713,7 @@
   </main>
 
   <!-- Mobile Sticky Bottom Summary Bar (visible only on <lg when on 단기매도) -->
-  <div id="mobile-sticky-bar" class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/80 bg-slate-900/95 px-4 py-2.5 text-white backdrop-blur-md lg:hidden">
+  <div id="mobile-sticky-bar" class="hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/80 bg-slate-900/95 px-4 py-2.5 text-white backdrop-blur-md lg:hidden">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
       <div class="flex items-center gap-4 min-w-0">
         <div>
@@ -1534,6 +1534,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      switchCalcSubtab('news');
       loadStateFromStorage();
       syncInputsFromScenario();
       calculateAndRender();
