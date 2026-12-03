@@ -2100,7 +2100,7 @@
 
     async function tryLoadDailyNews(manual = false) {
       try {
-        const res = await fetch('./data/news.json', { cache: 'no-store' });
+        const res = await fetch('./data/news.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no-news-json');
         const data = await res.json();
         if (data && Array.isArray(data.articles) && data.articles.length > 0) {

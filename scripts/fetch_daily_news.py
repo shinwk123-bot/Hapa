@@ -9,6 +9,7 @@
 - 키가 없거나 API 호출이 모두 실패하면 한국경제·매일경제 공개 RSS 피드로 자동 폴백
 """
 import datetime
+import email.utils
 import html
 import json
 import os
@@ -24,10 +25,15 @@ NAVER_HUB_NEWS_API = "https://naverapihub.apigw.ntruss.com/search/v1/news"
 NAVER_LEGACY_NEWS_API = "https://openapi.naver.com/v1/search/news.json"
 
 NAVER_QUERIES = [
-    ("realestate", "부동산 경매 아파트 실거래가"),
-    ("realestate", "전세 매매 주택 공급"),
-    ("economy", "기준금리 대출금리 경제"),
+    ("realestate", "부동산 경매"),
+    ("realestate", "아파트 실거래가"),
+    ("realestate", "전세 매매"),
+    ("economy", "기준금리 대출금리"),
+    ("economy", "부동산 정책"),
 ]
+
+NEWS_DISPLAY = 10
+NEWS_LIMIT = 30
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -66,7 +72,7 @@ def fetch_naver_news(client_id: str, client_secret: str, use_hub: bool = True) -
     for category, query in NAVER_QUERIES:
         params = {
             "query": query,
-            "display": "12",
+            "display": str(NEWS_DISPLAY),
             "start": "1",
             "sort": "date",
         }
@@ -93,7 +99,8 @@ def fetch_naver_news(client_id: str, client_secret: str, use_hub: bool = True) -
             title = clean_text(it.get("title", ""))
             link = it.get("link") or it.get("originallink") or ""
             desc = clean_text(it.get("description", ""))[:140]
-            pub = (it.get("pubDate") or "")[:16]
+            raw_pub = (it.get("pubDate") or "").strip()
+            pub = raw_pub[:16]
             if title and link and title not in seen:
                 seen.add(title)
                 articles.append({
@@ -103,6 +110,7 @@ def fetch_naver_news(client_id: str, client_secret: str, use_hub: bool = True) -
                     "date": pub or datetime.date.today().strftime("%Y.%m.%d"),
                     "summary": desc,
                     "url": link,
+                    "_pub": raw_pub,
                 })
     return articles
 
@@ -118,7 +126,8 @@ def fetch_rss_fallback() -> list:
                 title = clean_text(it.findtext("title", ""))
                 link = clean_text(it.findtext("link", ""))
                 desc = clean_text(it.findtext("description", ""))[:140]
-                pub = clean_text(it.findtext("pubDate", ""))[:16]
+                raw_pub = clean_text(it.findtext("pubDate", ""))
+                pub = raw_pub[:16]
                 if title and link and title not in seen:
                     seen.add(title)
                     articles.append({
@@ -128,10 +137,36 @@ def fetch_rss_fallback() -> list:
                         "date": pub or datetime.date.today().strftime("%Y.%m.%d"),
                         "summary": desc,
                         "url": link,
+                        "_pub": raw_pub,
                     })
         except Exception as exc:
             print(f"[WARN] RSS 수집 실패 ({source}): {exc}")
     return articles
+
+def parse_pubdate(raw: str):
+    """pubDate 문자열을 timezone-aware datetime으로 파싱. 실패 시 None."""
+    if not raw:
+        return None
+    try:
+        dt = email.utils.parsedate_to_datetime(raw)
+    except Exception:
+        return None
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt
+
+
+def sort_articles_by_pubdate(articles: list) -> list:
+    """수집된 기사 전체를 pubDate 최신순(내림차순)으로 정렬."""
+    oldest = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+
+    def key(a):
+        return parse_pubdate(a.get("_pub", "")) or oldest
+
+    return sorted(articles, key=key, reverse=True)
+
 
 def main():
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
@@ -150,15 +185,19 @@ def main():
         print("Falling back to Korean Economic/Real Estate RSS feeds...")
         articles = fetch_rss_fallback()
 
+    articles = sort_articles_by_pubdate(articles)[:NEWS_LIMIT]
+    for a in articles:
+        a.pop("_pub", None)
+
     os.makedirs("data", exist_ok=True)
     out_path = os.path.join("data", "news.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "updated_at": now.strftime("%Y.%m.%d %H:%M KST"),
-            "count": len(articles[:30]),
-            "articles": articles[:30],
+            "count": len(articles),
+            "articles": articles,
         }, f, ensure_ascii=False, indent=2)
-    print(f"Saved {len(articles[:30])} articles to {out_path}")
+    print(f"Saved {len(articles)} articles to {out_path}")
 
 if __name__ == "__main__":
     main()
