@@ -43,6 +43,7 @@
     }
     .search-site.is-rec[data-rec="case"] { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.65); }
     .search-site.is-rec[data-rec="place"] { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.65); }
+    .search-site.is-rec[data-rec="land"] { box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.65); }
     .rec-badge { display: none; }
     .search-site.is-rec .rec-badge { display: inline-flex; }
     @media (max-width: 640px) {
@@ -622,6 +623,13 @@
               <span id="search-mode-text">지역·단지명 모드</span>
             </span>
             <span id="search-enter-hint" class="text-[11px] font-semibold text-slate-400">Enter → 네이버 지도에서 바로 검색</span>
+            <div id="search-target-wrap" class="flex w-full items-center gap-2 sm:w-auto">
+              <span class="text-[11px] font-bold text-slate-500">기본 열기</span>
+              <div role="group" aria-label="기본 검색 대상" class="inline-flex items-center gap-1 rounded-full bg-white/10 p-0.5 ring-1 ring-white/15">
+                <button type="button" data-search-target="map" aria-pressed="true" class="rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow transition">네이버 지도</button>
+                <button type="button" data-search-target="land" aria-pressed="false" class="rounded-full px-2.5 py-1 text-[11px] font-extrabold text-slate-300 transition hover:text-white">네이버 부동산</button>
+              </div>
+            </div>
           </div>
 
           <!-- 사건번호 전용 보조 버튼 -->
@@ -726,13 +734,16 @@
             <span class="text-[10px] font-semibold text-slate-500">단지 시세·실거래</span>
             <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-teal-800 ring-1 ring-teal-200">바로 검색</span>
           </a>
-          <a href="https://new.land.naver.com/" target="_blank" rel="noopener noreferrer" data-search-site="naverland" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-sky-200 bg-sky-50/50 p-3 text-left">
+          <a href="https://new.land.naver.com/" target="_blank" rel="noopener noreferrer" data-search-site="naverland" data-rec="land" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-sky-200 bg-sky-50/50 p-3 text-left">
             <span class="flex items-center justify-between gap-1">
               <span class="truncate text-[13px] font-extrabold text-slate-900">네이버 부동산</span>
               <i data-lucide="building-2" class="h-3.5 w-3.5 shrink-0 text-sky-600"></i>
             </span>
             <span class="text-[10px] font-semibold text-slate-500">매물·호가</span>
-            <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-sky-800 ring-1 ring-sky-200">바로 검색</span>
+            <span class="flex items-center gap-1">
+              <span class="rec-badge items-center rounded-md bg-sky-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">기본</span>
+              <span class="inline-flex w-fit items-center rounded-md bg-white px-1.5 py-0.5 text-[9px] font-extrabold text-sky-800 ring-1 ring-sky-200">바로 검색</span>
+            </span>
           </a>
           <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" data-search-site="molit" class="search-site group flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 text-left">
             <span class="flex items-center justify-between gap-1">
@@ -1064,6 +1075,8 @@
     /* ── 경매·시세 검색 전용 탭 ─────────────────────────────── */
     const SEARCH_RECENT_KEY = 'hapa_auction_recent_searches_v1';
     const SEARCH_RECENT_MAX = 8;
+    const SEARCH_TARGET_KEY = 'hapa_auction_search_target_v1';
+    const SEARCH_TARGETS = { map: 'navermap', land: 'naverland' };
     const SEARCH_CASE_RE = /\d{4}\s*타경/;
     const SEARCH_SITES = {
       // 검색 폼이 POST·보안 모듈이라 URL로 검색어를 넘길 수 없는 곳 → 검색어를 복사한 뒤 창을 엽니다.
@@ -1086,6 +1099,18 @@
     }
     function searchModeOf(q) {
       return SEARCH_CASE_RE.test(q || '') ? 'case' : 'place';
+    }
+    // 기본 열기 대상(네이버 지도 / 네이버 부동산) — 이 기기에 기억
+    let searchTarget = (() => {
+      try { return localStorage.getItem(SEARCH_TARGET_KEY) === 'land' ? 'land' : 'map'; } catch (_) { return 'map'; }
+    })();
+    function setSearchTarget(value) {
+      searchTarget = value === 'land' ? 'land' : 'map';
+      try { localStorage.setItem(SEARCH_TARGET_KEY, searchTarget); } catch (_) {}
+      updateSearchMode();
+    }
+    function defaultSearchSiteKey() {
+      return searchModeOf(searchInputValue()) === 'case' ? 'madangs' : SEARCH_TARGETS[searchTarget];
     }
     function searchCaseParts(q) {
       const m = (q || '').match(/(\d{4})\s*타경\s*(\d+)/);
@@ -1165,16 +1190,35 @@
       const label = document.getElementById('search-mode-text');
       const hint = document.getElementById('search-enter-hint');
       const tools = document.getElementById('search-case-tools');
+      const targetWrap = document.getElementById('search-target-wrap');
       if (label) label.textContent = mode === 'case' ? '사건번호 모드' : '지역·단지명 모드';
       if (badge) {
         badge.className = mode === 'case'
           ? 'inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 ring-1 ring-amber-300/40'
           : 'inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 ring-1 ring-emerald-300/40';
       }
-      if (hint) hint.textContent = mode === 'case' ? 'Enter → 경매마당에서 사건번호 검색' : 'Enter → 네이버 지도에서 바로 검색';
+      if (hint) {
+        hint.textContent = mode === 'case'
+          ? 'Enter → 경매마당에서 사건번호 검색'
+          : (searchTarget === 'land' ? 'Enter → 네이버 부동산에서 바로 검색' : 'Enter → 네이버 지도에서 바로 검색');
+      }
       if (tools) tools.classList.toggle('hidden', mode !== 'case');
+      if (targetWrap) targetWrap.classList.toggle('hidden', mode === 'case');
+      document.querySelectorAll('[data-search-target]').forEach((btn) => {
+        const on = btn.dataset.searchTarget === searchTarget;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.className = on
+          ? 'rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow transition'
+          : 'rounded-full px-2.5 py-1 text-[11px] font-extrabold text-slate-300 transition hover:text-white';
+      });
       document.querySelectorAll('[data-rec]').forEach((el) => {
-        el.classList.toggle('is-rec', el.dataset.rec === mode);
+        const rec = el.dataset.rec;
+        const on = mode === 'case'
+          ? rec === 'case'
+          : rec === (searchTarget === 'land' ? 'land' : 'place');
+        el.classList.toggle('is-rec', on);
+        const recBadge = el.querySelector('.rec-badge');
+        if (recBadge) recBadge.textContent = on && mode === 'place' ? '기본' : '추천';
       });
     }
     function warnSearchEmpty() {
@@ -1206,7 +1250,7 @@
       input.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter') return;
         e.preventDefault();
-        launchSearchSite(searchModeOf(searchInputValue()) === 'case' ? 'madangs' : 'navermap');
+        launchSearchSite(defaultSearchSiteKey());
       });
       if (clearBtn) clearBtn.addEventListener('click', () => {
         input.value = '';
@@ -1216,7 +1260,12 @@
       });
       const enterBtn = document.getElementById('search-enter');
       if (enterBtn) enterBtn.addEventListener('click', () => {
-        launchSearchSite(searchModeOf(searchInputValue()) === 'case' ? 'madangs' : 'navermap');
+        launchSearchSite(defaultSearchSiteKey());
+      });
+
+      // 기본 열기 대상 토글 (네이버 지도 / 네이버 부동산)
+      document.querySelectorAll('[data-search-target]').forEach((btn) => {
+        btn.addEventListener('click', () => setSearchTarget(btn.dataset.searchTarget));
       });
 
       // 링크(<a target="_blank">) 기본 이동을 그대로 살려 팝업 차단 없이 새 탭을 엽니다.
