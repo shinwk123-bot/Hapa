@@ -2173,6 +2173,8 @@
       const vat = calcVatTab();
       getCurrentScenario().sellVat = vat;
       switchCalcSubtab('short');
+      shortMode = 'sell';
+      applyShortMode();
       syncInputsFromScenario();
       calculateAndRender();
       showToast(`매도 부가세 ${fmtWon(vat)}이 적용되었습니다.`);
@@ -2488,6 +2490,8 @@
       if (calcBtn) {
         calcBtn.addEventListener('click', () => {
           switchCalcSubtab('short'); // 수익률 계산기 탭
+          shortMode = 'sell';
+          applyShortMode();
           try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
         });
       }
