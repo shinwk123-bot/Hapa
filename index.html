@@ -575,6 +575,87 @@
     </section>
     <!-- SUBTAB D: 경매·시세 사이트 모음 페이지 -->
     <section id="subtab-sites" class="hidden space-y-5">
+      <!-- 빠른 검색 런처 -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-5 text-white shadow-xl sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+              <i data-lucide="search" class="h-5 w-5 text-amber-400"></i>
+              경매·시세 빠른 검색
+            </h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">사건번호나 지역·단지명을 한 번 입력하고 원하는 사이트 버튼만 누르세요.</p>
+          </div>
+          <span class="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-slate-300">Enter = 사건번호→경매마당 · 지역→네이버 지도</span>
+        </div>
+
+        <div class="mt-4">
+          <label for="quick-search" class="sr-only">검색어</label>
+          <div class="flex items-center gap-2 rounded-2xl bg-white/95 p-1.5 shadow-inner">
+            <i data-lucide="text-search" class="ml-2 h-4 w-4 shrink-0 text-slate-400"></i>
+            <input id="quick-search" type="search" autocomplete="off" enterkeyhint="search"
+              placeholder="예: 2025타경13746, 중랑구 신내동, 제기동 노블하우스"
+              class="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400" />
+            <button type="button" id="quick-search-clear" class="hidden shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="검색어 지우기">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+            <button type="button" id="quick-search-enter" class="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-slate-700">검색</button>
+          </div>
+
+          <div class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+            <span class="mr-0.5 shrink-0 text-[10px] font-bold text-slate-500">예시</span>
+            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="2025타경13746">2025타경13746</button>
+            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="서울 중랑구">서울 중랑구</button>
+            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="동대문구 제기동">동대문구 제기동</button>
+            <button type="button" class="quick-chip shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white" data-q="남양주 평내동">남양주 평내동</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <button type="button" data-quick-site="madangs" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-3 py-2.5 text-left transition hover:border-amber-300 hover:bg-amber-400/20">
+            <span class="min-w-0">
+              <span class="flex items-center gap-1 text-[13px] font-extrabold text-white">경매마당</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-amber-200/80">복사 후 붙여넣기</span>
+            </span>
+            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-amber-300"></i>
+          </button>
+          <button type="button" data-quick-site="court" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
+            <span class="min-w-0">
+              <span class="flex items-center gap-1 text-[13px] font-extrabold text-white">법원경매</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">복사 후 붙여넣기</span>
+            </span>
+            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-slate-300"></i>
+          </button>
+          <button type="button" data-quick-site="myauction" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
+            <span class="min-w-0">
+              <span class="flex items-center gap-1 text-[13px] font-extrabold text-white">마이옥션</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">복사 후 붙여넣기</span>
+            </span>
+            <i data-lucide="clipboard-copy" class="h-4 w-4 shrink-0 text-slate-300"></i>
+          </button>
+          <button type="button" data-quick-site="navermap" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-400/10 px-3 py-2.5 text-left transition hover:border-emerald-300 hover:bg-emerald-400/20">
+            <span class="min-w-0">
+              <span class="text-[13px] font-extrabold text-white">네이버 지도</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-emerald-200/80">바로 검색</span>
+            </span>
+            <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-emerald-300"></i>
+          </button>
+          <button type="button" data-quick-site="hogangnono" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-teal-400/40 bg-teal-400/10 px-3 py-2.5 text-left transition hover:border-teal-300 hover:bg-teal-400/20">
+            <span class="min-w-0">
+              <span class="text-[13px] font-extrabold text-white">호갱노노</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-teal-200/80">바로 검색</span>
+            </span>
+            <i data-lucide="trending-up" class="h-4 w-4 shrink-0 text-teal-300"></i>
+          </button>
+          <button type="button" data-quick-site="naverland" class="quick-site group flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2.5 text-left transition hover:border-white/30 hover:bg-white/10">
+            <span class="min-w-0">
+              <span class="text-[13px] font-extrabold text-white">네이버 부동산</span>
+              <span class="mt-0.5 block truncate text-[10px] font-medium text-slate-400">단지·지역 검색</span>
+            </span>
+            <i data-lucide="building-2" class="h-4 w-4 shrink-0 text-slate-300"></i>
+          </button>
+        </div>
+      </div>
+
       <div class="card-soft rounded-2xl p-5 sm:p-6">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -879,6 +960,104 @@
         el.classList.remove('flex');
       }, 2400);
     }
+
+    /* ── 경매·시세 빠른 검색 런처 ───────────────────────────── */
+    const QUICK_SITES = {
+      // URL 파라미터 검색이 막혀(POST·보안 모듈) 검색어를 복사한 뒤 사이트를 여는 곳
+      madangs: { url: 'https://madangs.com/', copy: true },
+      court: { url: 'https://www.courtauction.go.kr/pgj/index.on', copy: true },
+      myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true },
+      // URL에 검색어를 넣어 바로 결과 페이지가 열리는 곳 (2026-12-03 브라우저 확인)
+      navermap: { url: (q) => `https://map.naver.com/p/search/${encodeURIComponent(q)}` },
+      hogangnono: { url: (q) => `https://hogangnono.com/search?q=${encodeURIComponent(q)}` },
+      naverland: { url: (q) => `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}` },
+    };
+
+    function quickQueryValue() {
+      const input = document.getElementById('quick-search');
+      return input ? input.value.replace(/\s+/g, ' ').trim() : '';
+    }
+    function quickWarnEmpty() {
+      showToast('검색어를 먼저 입력해 주세요');
+      const input = document.getElementById('quick-search');
+      if (input) input.focus();
+    }
+    function quickOpenTab(url) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    function quickCopyLegacy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    function quickCopy(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => quickCopyLegacy(text));
+      }
+      return Promise.resolve(quickCopyLegacy(text));
+    }
+    function runQuickSearch(key) {
+      const site = QUICK_SITES[key];
+      if (!site) return;
+      const q = quickQueryValue();
+      if (!q) { quickWarnEmpty(); return; }
+      if (site.copy) {
+        quickCopy(q).then((ok) => {
+          quickOpenTab(site.url);
+          showToast(ok ? '검색어를 복사했어요! 열린 창에 붙여넣기 하세요' : '복사가 막혔어요. 열린 창에 직접 입력해 주세요');
+        });
+      } else {
+        quickOpenTab(site.url(q));
+        showToast('새 탭에서 검색 결과를 열었어요');
+      }
+    }
+    (function initQuickSearch() {
+      const input = document.getElementById('quick-search');
+      if (!input) return;
+      const clearBtn = document.getElementById('quick-search-clear');
+      const syncClear = () => { if (clearBtn) clearBtn.classList.toggle('hidden', !input.value); };
+      input.addEventListener('input', syncClear);
+      syncClear();
+
+      document.querySelectorAll('[data-quick-site]').forEach((btn) => {
+        btn.addEventListener('click', () => runQuickSearch(btn.dataset.quickSite));
+      });
+      document.querySelectorAll('.quick-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          input.value = chip.dataset.q || chip.textContent.trim();
+          syncClear();
+          input.focus();
+        });
+      });
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => { input.value = ''; syncClear(); input.focus(); });
+      }
+      const submitQuick = () => {
+        const q = quickQueryValue();
+        if (!q) { quickWarnEmpty(); return; }
+        runQuickSearch(/\d{4}\s*타경/.test(q) ? 'madangs' : 'navermap');
+      };
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); submitQuick(); }
+      });
+      const goBtn = document.getElementById('quick-search-enter');
+      if (goBtn) goBtn.addEventListener('click', submitQuick);
+    })();
 
     const STORAGE_KEY = 'hapa_auction_calc_v1';
 
