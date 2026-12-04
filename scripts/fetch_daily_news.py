@@ -232,6 +232,169 @@ def parse_pubdate(raw: str):
     return dt
 
 
+# ── 오늘의 뉴스 핵심 요약(digest) ─────────────────────────────────────────
+# 유료 AI API 없이 제목·요약 문자열만으로 만드는 0원 요약.
+# index.html의 fallback 계산과 같은 규칙을 쓴다(둘 중 하나만 고칠 때는 양쪽을 맞춘다).
+
+# 제목에 등장한 횟수(기사 수)를 세는 태그 묶음. 한 기사는 한 태그에 1번만 센다.
+DIGEST_TAG_GROUPS = [
+    ("아파트", ["아파트"]),
+    ("재건축", ["재건축"]),
+    ("재개발", ["재개발"]),
+    ("정비사업", ["정비사업", "리모델링", "안전진단"]),
+    ("분양", ["분양"]),
+    ("청약", ["청약"]),
+    ("전월세", ["전월세", "전세", "월세", "전셋값", "보증금", "반전세"]),
+    ("매매", ["매매", "집값", "시세", "거래", "아파트값"]),
+    ("경매", ["경매", "공매", "낙찰", "감정가"]),
+    ("금리", ["금리"]),
+    ("대출", ["대출", "주담대", "DSR", "LTV"]),
+    ("공급", ["공급", "택지"]),
+    ("세제", ["양도세", "종부세", "취득세", "세제", "세금"]),
+    ("정책", ["국토부", "정부", "대책", "규제"]),
+    ("오피스텔", ["오피스텔"]),
+    ("상가", ["상가", "상권"]),
+    ("토지", ["토지", "땅값"]),
+    ("임대주택", ["임대주택", "공공임대", "행복주택"]),
+]
+
+# 분야별 핵심 요약 줄. 앞에서부터 우선순위대로 5개까지 싣는다.
+DIGEST_SECTIONS = [
+    {
+        "key": "market", "label": "매매·시세",
+        "words": ["아파트값", "집값", "시세", "매매가", "매매", "거래", "상승", "하락", "보합", "부동산원"],
+    },
+    {
+        "key": "supply", "label": "정비·청약",
+        "words": ["재건축", "재개발", "정비사업", "리모델링", "안전진단", "분양가", "분양", "청약", "입주권", "조합", "공급"],
+    },
+    {
+        "key": "rent", "label": "전월세",
+        "words": ["전월세", "전셋값", "전세", "월세", "보증금", "반전세", "임대", "계약갱신"],
+    },
+    {
+        "key": "auction", "label": "경매·투자",
+        "words": ["경매", "공매", "낙찰", "감정가", "입찰", "유찰", "법원"],
+    },
+    {
+        "key": "rate", "label": "금리·대출",
+        "words": ["기준금리", "금리", "대출", "주담대", "DSR", "LTV", "한국은행", "한은"],
+    },
+    {
+        "key": "policy", "label": "정책·세제",
+        "words": ["양도세", "종부세", "취득세", "세제", "세금", "국토부", "정부", "대책", "규제"],
+    },
+]
+
+DIGEST_TAG_LIMIT = 5
+DIGEST_SECTION_LIMIT = 5
+DIGEST_SENTENCE_LIMIT = 88
+
+
+def digest_sentence(raw: str, limit: int = DIGEST_SENTENCE_LIMIT) -> str:
+    """본문 요약에서 한 문장 분량만 남긴다(인터뷰 머리말·말줄임표 정리 후 길이 제한)."""
+    text = clean_text(raw)
+    if not text:
+        return ""
+    text = re.sub(r"^(?:▶|◇|☞)\s*[^:：]{0,20}[:：]\s*", "", text)
+    text = text.strip(" \t\"'“”‘’[]")
+    text = re.sub(r"(?:\s*\.{2,}|\s*…+|\s*↑)+$", "", text).strip()
+    first = re.search(r"[.!?]\s", text)
+    if first and first.start() + 1 <= limit:
+        text = text[: first.start() + 1]
+    if len(text) > limit:
+        cut = text[:limit]
+        if " " in cut[limit // 2:]:
+            cut = cut[: cut.rfind(" ")]
+        text = cut.rstrip(" ,·-") + "…"
+    # 문장을 끊은 뒤 남은 말줌표("나타났다....")를 다시 정리한다.
+    text = re.sub(r"(?:\s*\.{2,}|\s*…+)+", "…", text).strip()
+    return text
+
+
+def digest_tags(articles: list, limit: int = DIGEST_TAG_LIMIT) -> list:
+    """오늘 기사 제목에서 많이 다뤄진 키워드 상위 N개 + 기사 수."""
+    counts = {tag: 0 for tag, _ in DIGEST_TAG_GROUPS}
+    for art in articles:
+        title = art.get("title", "") or ""
+        for tag, words in DIGEST_TAG_GROUPS:
+            if any(w in title for w in words):
+                counts[tag] += 1
+    order = {tag: i for i, (tag, _) in enumerate(DIGEST_TAG_GROUPS)}
+    ranked = sorted(
+        ((tag, n) for tag, n in counts.items() if n > 0),
+        key=lambda x: (-x[1], order.get(x[0], 99)),
+    )
+    return [{"word": tag, "count": n} for tag, n in ranked[:limit]]
+
+
+# 문장 중간에서 잘려나온 요약(예: "따른 대출 부실이...", "그런데 정작...")은 쓰지 않는다.
+SUMMARY_BAD_STARTS = (
+    "그런데", "그래서", "그러나", "하지만", "다만", "이에", "이어", "한편", "또한",
+    "결국", "따른", "따라", "관련", "위해", "때문", "앞서", "이후", "현재",
+    "▶", "◇", "[", "(", "\u201c", "'", "\"",
+)
+
+
+def is_readable_summary(text: str) -> bool:
+    """그대로 읽어도 말이 되는 한 문장 요약인지."""
+    if not text or len(text) < 30:
+        return False
+    if text.endswith("?") or text.endswith("까"):
+        return False
+    if text.startswith(SUMMARY_BAD_STARTS):
+        return False
+    return True
+
+
+def digest_sections(articles: list, limit: int = DIGEST_SECTION_LIMIT) -> list:
+    """분야별로 대표 기사 1건(제목·한 문장 요약·원문 링크)과 관련 기사 수를 뽑는다."""
+    used = set()
+    out = []
+    for sec in DIGEST_SECTIONS:
+        words = sec["words"]
+        matched = [a for a in articles if any(w in (a.get("title", "") or "") for w in words)]
+        if not matched:
+            continue
+
+        pool = [a for a in matched if a.get("url") not in used] or matched
+        scored = []
+        for art in pool:
+            title = art.get("title", "") or ""
+            sentence = digest_sentence(art.get("summary", ""))
+            scored.append({
+                "art": art,
+                "hits": len({w for w in words if w in title}),
+                "sentence": sentence if is_readable_summary(sentence) else "",
+            })
+        # 말이 되는 요약이 있는 기사를 먼저, 그다음 제목이 분야에 맞는 기사를 고른다(동점이면 최신).
+        best = max(scored, key=lambda s: (1 if s["sentence"] else 0, s["hits"]))
+        art = best["art"]
+        used.add(art.get("url"))
+        out.append({
+            "key": sec["key"],
+            "label": sec["label"],
+            "title": art.get("title", ""),
+            "summary": best["sentence"],
+            "url": art.get("url", ""),
+            "source": art.get("source", ""),
+            "count": len(matched),
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def build_digest(articles: list, updated_at: str = "") -> dict:
+    """data/news.json에 함께 저장하는 오늘의 핵심 요약."""
+    return {
+        "generated_at": updated_at,
+        "total": len(articles),
+        "keywords": digest_tags(articles),
+        "sections": digest_sections(articles),
+    }
+
+
 def sort_articles_by_pubdate(articles: list) -> list:
     """수집된 기사 전체를 pubDate 최신순(내림차순)으로 정렬."""
     oldest = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
@@ -268,15 +431,44 @@ def main():
     for a in articles:
         a.pop("_pub", None)
 
+    updated_at = now.strftime("%Y.%m.%d %H:%M KST")
+    digest = build_digest(articles, updated_at)
+    print(
+        "Digest tags: "
+        + ", ".join(f"{k['word']} {k['count']}" for k in digest["keywords"])
+        + " / sections: "
+        + ", ".join(s["label"] for s in digest["sections"])
+    )
+
     os.makedirs("data", exist_ok=True)
     out_path = os.path.join("data", "news.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
-            "updated_at": now.strftime("%Y.%m.%d %H:%M KST"),
+            "updated_at": updated_at,
             "count": len(articles),
+            "digest": digest,
             "articles": articles,
         }, f, ensure_ascii=False, indent=2)
     print(f"Saved {len(articles)} articles to {out_path}")
 
+
+def rebuild_digest_only():
+    """--digest-only: 새로 수집하지 않고 기존 data/news.json에 digest만 다시 만든다."""
+    out_path = os.path.join("data", "news.json")
+    with open(out_path, encoding="utf-8") as f:
+        data = json.load(f)
+    articles = data.get("articles") or data.get("items") or []
+    updated_at = data.get("updated_at", "")
+    data["digest"] = build_digest(articles, updated_at)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    print(f"Rebuilt digest for {len(articles)} articles in {out_path}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if "--digest-only" in sys.argv[1:]:
+        rebuild_digest_only()
+    else:
+        main()

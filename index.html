@@ -1598,6 +1598,29 @@
         </div>
       </div>
 
+      <!-- 📌 오늘의 뉴스 핵심 요약 (data/news.json digest · 무료 자동 생성) -->
+      <div id="news-digest-card" class="card-soft relative hidden overflow-hidden rounded-2xl border-l-4 border-l-blue-600 px-4 py-3 sm:px-5 sm:py-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-extrabold text-blue-700">📌 오늘의 뉴스 핵심 요약</span>
+              <span id="news-digest-date" class="text-[10px] font-semibold text-slate-400 tabular-nums"></span>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">자동 요약 · 무료</span>
+            </div>
+            <p class="mt-1 text-[10.5px] font-semibold leading-snug text-slate-500">오늘 수집한 기사의 키워드 빈도와 분야별 대표 기사만 추렸습니다.</p>
+          </div>
+          <button id="btn-toggle-digest" type="button" aria-expanded="true" aria-controls="news-digest-body"
+            class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-50 active:scale-95">
+            <i data-lucide="chevron-up" class="h-3 w-3 transition-transform" id="news-digest-chevron"></i>
+            <span id="news-digest-toggle-text">접기</span>
+          </button>
+        </div>
+        <div id="news-digest-body" class="mt-2.5 border-t border-slate-100 pt-2.5">
+          <div id="news-digest-tags" class="flex flex-wrap items-center gap-1.5"></div>
+          <ul id="news-digest-lines" class="mt-2 space-y-1.5"></ul>
+        </div>
+      </div>
+
       <div class="card-soft rounded-2xl p-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -2681,12 +2704,14 @@
         const res = await fetch('./data/news.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no-news-json');
         const data = await res.json();
-        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
-          newsArticles = data.articles;
-          const srcs = [...new Set(data.articles.map((a) => (a && a.source ? String(a.source).trim() : '')).filter(Boolean))];
+        const list = data && (Array.isArray(data.articles) ? data.articles : (Array.isArray(data.items) ? data.items : null));
+        if (list && list.length > 0) {
+          newsArticles = list;
+          const srcs = [...new Set(list.map((a) => (a && a.source ? String(a.source).trim() : '')).filter(Boolean))];
           if (data.updated_at) {
             document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} (${srcs.join(' · ') || '출처 미상'})`;
           }
+          renderNewsDigest(data.digest || data.summary_box || null, newsArticles, data.updated_at || '');
           renderNews();
           if (manual) showToast('최신 부동산·경제 뉴스를 불러왔습니다.');
           return;
@@ -2716,6 +2741,182 @@
     });
 
     document.getElementById('btn-refresh-news').addEventListener('click', () => tryLoadDailyNews(true));
+
+    /* ── 📌 오늘의 뉴스 핵심 요약 ─────────────────────────────────────────────
+       data/news.json의 digest가 있으면 그대로 그리고, 없으면 같은 규칙으로 즉시 계산한다.
+       (규칙은 scripts/fetch_daily_news.py의 DIGEST_TAG_GROUPS / DIGEST_SECTIONS와 같다) */
+    const DIGEST_TAG_GROUPS = [
+      ['아파트', ['아파트']],
+      ['재건축', ['재건축']],
+      ['재개발', ['재개발']],
+      ['정비사업', ['정비사업', '리모델링', '안전진단']],
+      ['분양', ['분양']],
+      ['청약', ['청약']],
+      ['전월세', ['전월세', '전세', '월세', '전셋값', '보증금', '반전세']],
+      ['매매', ['매매', '집값', '시세', '거래', '아파트값']],
+      ['경매', ['경매', '공매', '낙찰', '감정가']],
+      ['금리', ['금리']],
+      ['대출', ['대출', '주담대', 'DSR', 'LTV']],
+      ['공급', ['공급', '택지']],
+      ['세제', ['양도세', '종부세', '취득세', '세제', '세금']],
+      ['정책', ['국토부', '정부', '대책', '규제']],
+      ['오피스텔', ['오피스텔']],
+      ['상가', ['상가', '상권']],
+      ['토지', ['토지', '땅값']],
+      ['임대주택', ['임대주택', '공공임대', '행복주택']]
+    ];
+    const DIGEST_SECTIONS = [
+      { key: 'market', label: '매매·시세', words: ['아파트값', '집값', '시세', '매매가', '매매', '거래', '상승', '하락', '보합', '부동산원'] },
+      { key: 'supply', label: '정비·청약', words: ['재건축', '재개발', '정비사업', '리모델링', '안전진단', '분양가', '분양', '청약', '입주권', '조합', '공급'] },
+      { key: 'rent', label: '전월세', words: ['전월세', '전셋값', '전세', '월세', '보증금', '반전세', '임대', '계약갱신'] },
+      { key: 'auction', label: '경매·투자', words: ['경매', '공매', '낙찰', '감정가', '입찰', '유찰', '법원'] },
+      { key: 'rate', label: '금리·대출', words: ['기준금리', '금리', '대출', '주담대', 'DSR', 'LTV', '한국은행', '한은'] },
+      { key: 'policy', label: '정책·세제', words: ['양도세', '종부세', '취득세', '세제', '세금', '국토부', '정부', '대책', '규제'] }
+    ];
+    const DIGEST_BAD_STARTS = ['그런데', '그래서', '그러나', '하지만', '다만', '이에', '이어', '한편', '또한', '결국', '따른', '따라', '관련', '위해', '때문', '앞서', '이후', '현재', '▶', '◇', '[', '(', '“', "'", '"'];
+
+    function digestSentence(raw, limit) {
+      limit = limit || 88;
+      let t = String(raw == null ? '' : raw).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!t) return '';
+      t = t.replace(/^(?:▶|◇|☞)\s*[^:：]{0,20}[:：]\s*/, '').replace(/^[\s"'“”‘’\[\]]+/, '');
+      t = t.replace(/(?:\s*\.{2,}|\s*…+|\s*↑)+$/, '').trim();
+      const first = t.search(/[.!?]\s/);
+      if (first > -1 && first + 1 <= limit) t = t.slice(0, first + 1);
+      if (t.length > limit) {
+        let cut = t.slice(0, limit);
+        if (cut.slice(Math.floor(limit / 2)).indexOf(' ') > -1) cut = cut.slice(0, cut.lastIndexOf(' '));
+        t = cut.replace(/[\s,·-]+$/, '') + '…';
+      }
+      t = t.replace(/(?:\s*\.{2,}|\s*…+)+/g, '…').trim();
+      return t;
+    }
+
+    function digestReadable(text) {
+      if (!text || text.length < 30) return false;
+      if (/[?까]$/.test(text)) return false;
+      return !DIGEST_BAD_STARTS.some((w) => text.startsWith(w));
+    }
+
+    function buildDigestFallback(articles, updatedAt) {
+      const list = Array.isArray(articles) ? articles : [];
+      const counts = {};
+      DIGEST_TAG_GROUPS.forEach(([tag]) => { counts[tag] = 0; });
+      list.forEach((a) => {
+        const title = String((a && a.title) || '');
+        DIGEST_TAG_GROUPS.forEach(([tag, words]) => {
+          if (words.some((w) => title.indexOf(w) > -1)) counts[tag] += 1;
+        });
+      });
+      const keywords = DIGEST_TAG_GROUPS
+        .map(([tag], i) => ({ word: tag, count: counts[tag], i }))
+        .filter((k) => k.count > 0)
+        .sort((a, b) => (b.count - a.count) || (a.i - b.i))
+        .slice(0, 5)
+        .map((k) => ({ word: k.word, count: k.count }));
+
+      const used = {};
+      const sections = [];
+      DIGEST_SECTIONS.forEach((sec) => {
+        const matched = list.filter((a) => sec.words.some((w) => String((a && a.title) || '').indexOf(w) > -1));
+        if (!matched.length || sections.length >= 5) return;
+        const pool = matched.filter((a) => !used[a && a.url]) .length ? matched.filter((a) => !used[a && a.url]) : matched;
+        let best = null;
+        pool.forEach((a) => {
+          const title = String((a && a.title) || '');
+          const hits = sec.words.filter((w) => title.indexOf(w) > -1).length;
+          const sentence = digestSentence(a && a.summary);
+          const scored = { art: a, hits, sentence: digestReadable(sentence) ? sentence : '', rank: (digestReadable(sentence) ? 2e6 : 0) + hits };
+          if (!best || scored.rank > best.rank) best = scored;
+        });
+        used[best.art && best.art.url] = 1;
+        sections.push({
+          key: sec.key,
+          label: sec.label,
+          title: String((best.art && best.art.title) || ''),
+          summary: best.sentence,
+          url: String((best.art && best.art.url) || ''),
+          source: String((best.art && best.art.source) || ''),
+          count: matched.length
+        });
+      });
+      return { generated_at: updatedAt || '', total: list.length, keywords, sections };
+    }
+
+    function digestEsc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderNewsDigest(digest, articles, updatedAt) {
+      const card = document.getElementById('news-digest-card');
+      const tagsBox = document.getElementById('news-digest-tags');
+      const linesBox = document.getElementById('news-digest-lines');
+      if (!card || !tagsBox || !linesBox) return;
+      const d = (digest && Array.isArray(digest.sections) && digest.sections.length) ? digest : buildDigestFallback(articles, updatedAt);
+      const tags = Array.isArray(d.keywords) ? d.keywords.filter((k) => k && k.word) : [];
+      const sections = Array.isArray(d.sections) ? d.sections.filter((s) => s && s.title) : [];
+      if (!tags.length && !sections.length) { card.classList.add('hidden'); return; }
+
+      const dateEl = document.getElementById('news-digest-date');
+      if (dateEl) dateEl.textContent = d.generated_at || updatedAt || '';
+
+      tagsBox.innerHTML = '<span class="text-[10px] font-extrabold text-slate-400">오늘 많이 다뤄진 키워드</span>'
+        + tags.map((k) => `<span class="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">${digestEsc(k.word)}<span class="text-[9.5px] font-extrabold text-amber-300 tabular-nums">${digestEsc(k.count)}</span></span>`).join('');
+
+      linesBox.innerHTML = sections.map((s) => {
+        const meta = [s.source, (s.count ? `관련 ${s.count}건` : '')].filter(Boolean).map(digestEsc).join(' · ');
+        const body = s.summary
+          ? `<p class="mt-0.5 line-clamp-2 text-[11px] font-semibold leading-snug text-slate-500">${digestEsc(s.summary)}</p>`
+          : '';
+        return `<li>
+          ${s.url
+            ? `<a href="${digestEsc(s.url)}" target="_blank" rel="noopener noreferrer" class="group block rounded-lg px-1.5 py-1 transition hover:bg-slate-50">
+                <div class="flex items-start gap-1.5">
+                  <span class="mt-0.5 shrink-0 rounded-md bg-blue-50 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-700">${digestEsc(s.label)}</span>
+                  <div class="min-w-0">
+                    <p class="line-clamp-2 text-[12px] font-extrabold leading-snug text-slate-900 group-hover:text-blue-700">${digestEsc(s.title)}<span class="ml-1 text-[10px] font-bold text-blue-500">↗</span></p>
+                    ${body}
+                    <p class="mt-0.5 text-[9.5px] font-semibold text-slate-400">${meta}</p>
+                  </div>
+                </div>
+              </a>`
+            : `<div class="px-1.5 py-1">
+                <div class="flex items-start gap-1.5">
+                  <span class="mt-0.5 shrink-0 rounded-md bg-blue-50 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-700">${digestEsc(s.label)}</span>
+                  <div class="min-w-0"><p class="text-[12px] font-extrabold leading-snug text-slate-900">${digestEsc(s.title)}</p>${body}</div>
+                </div>
+              </div>`}
+        </li>`;
+      }).join('');
+
+      card.classList.remove('hidden');
+      applyDigestOpenState();
+    }
+
+    function applyDigestOpenState() {
+      const body = document.getElementById('news-digest-body');
+      const btn = document.getElementById('btn-toggle-digest');
+      const txt = document.getElementById('news-digest-toggle-text');
+      const chev = document.getElementById('news-digest-chevron');
+      if (!body || !body.hasChildNodes()) return;
+      let open = true;
+      try { open = localStorage.getItem('hapa-news-digest-open') !== '0'; } catch (_) {}
+      body.classList.toggle('hidden', !open);
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (txt) txt.textContent = open ? '접기' : '펼치기';
+      if (chev) chev.style.transform = open ? '' : 'rotate(180deg)';
+    }
+
+    const digestToggleBtn = document.getElementById('btn-toggle-digest');
+    if (digestToggleBtn) {
+      digestToggleBtn.addEventListener('click', () => {
+        const body = document.getElementById('news-digest-body');
+        if (!body) return;
+        const nextOpen = body.classList.contains('hidden');
+        try { localStorage.setItem('hapa-news-digest-open', nextOpen ? '1' : '0'); } catch (_) {}
+        applyDigestOpenState();
+      });
+    }
 
     /* ── 헤더 위젯: 오늘 날짜 · 실시간 시간 · 서울 날씨 ─────────────── */
     const HDR_WEEKDAY_KR = ['일', '월', '화', '수', '목', '금', '토'];
@@ -3912,11 +4113,7 @@
         {
           key: 'spec', title: '입지 · 건물 스펙', cat: 'spec',
           rows: [
-            {
-              label: '전용면적', cell: (it) => (it.area > 0
-                ? { t: `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡`, full: `${(it.area / 3.3058).toFixed(1)}평` }
-                : { t: '-' })
-            },
+            { label: '전용면적', cell: (it) => ({ t: cmpAreaText(it.area) }) },
             { label: '대지면적', cell: (it) => ({ t: cmpAreaText(it.landArea) }) },
             { label: '층/총층', cell: (it) => ({ t: it.floor || '-' }) },
             {
@@ -4018,7 +4215,7 @@
       if (it.deposit > 0) add('인수 보증금', cmpShort(it.deposit));
       if (it.repair > 0) add('수리·명도비', cmpShort(it.repair));
       if (it.loan > 0) add('대출', cmpShort(it.loan) + (it.rate > 0 ? ` · ${cmpPct(it.rate)}` : ''));
-      if (it.area > 0) add('전용', `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡ (${(it.area / 3.3058).toFixed(1)}평)`);
+      if (it.area > 0) add('전용', cmpAreaText(it.area));
       if (it.landArea > 0) add('대지면적', cmpAreaText(it.landArea));
       if (it.floor) add('층', it.floor);
       if (it.year > 1900) add('준공', `${it.year}년`);
@@ -4331,6 +4528,7 @@
       initShortMode();
       renderQuote();
       renderNews();
+      renderNewsDigest(null, newsArticles, '');
       tryLoadDailyNews(false);
       cmpInit();
     });

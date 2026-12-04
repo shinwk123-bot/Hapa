@@ -322,5 +322,78 @@
       "summary": "대한 전세 대출 제한 조치를 두고 \"투기 억제라는 정책 목적이 정당하더라도 국민의 기본권 제한은 최소한에 그쳐야 한다\"며 전면 철회를 촉구했다. 김 부대표가 우려한 것은 해당 규제가 전세 시장에 미칠 부작용이다....",
       "url": "https://www.sisaweek.com/news/articleView.html?idxno=239367"
     }
-  ]
+  ],
+  "digest": {
+    "generated_at": "2026.12.04 21:57 KST",
+    "total": 40,
+    "keywords": [
+      {
+        "word": "분양",
+        "count": 8
+      },
+      {
+        "word": "아파트",
+        "count": 7
+      },
+      {
+        "word": "금리",
+        "count": 7
+      },
+      {
+        "word": "재건축",
+        "count": 6
+      },
+      {
+        "word": "전월세",
+        "count": 6
+      }
+    ],
+    "sections": [
+      {
+        "key": "market",
+        "label": "매매·시세",
+        "title": "대구 아파트 전세가격 20주 연속 상승",
+        "summary": "한국 부동산 원에 따르면 지난달(11월) 30일 기준 대구의 아파트 전세가격은 한 주 전보다 0.06% 올랐지만 매매가격은 0.01% 내렸습니다.",
+        "url": "https://www.tbc.co.kr/news/view?pno=20261204084353AE09605&id=214178",
+        "source": "네이버 뉴스",
+        "count": 6
+      },
+      {
+        "key": "supply",
+        "label": "정비·청약",
+        "title": "올 재건축 최대어 '반포124' … 분양가 평당 9768만원 확정",
+        "summary": "재건축 최대어로 꼽히는 서울 서초구 '디에이치반포124'의 분양가가 3.3㎡당 9768만원으로 책정됐다.",
+        "url": "https://n.news.naver.com/mnews/article/009/0005773636?sid=101",
+        "source": "네이버 뉴스",
+        "count": 14
+      },
+      {
+        "key": "rent",
+        "label": "전월세",
+        "title": "경기도, 전세 매물 1년 새 33% 감소…전월세 가격 동반 상승",
+        "summary": "경기도 내 아파트 전세 매물이 1년 전보다 33% 줄고 월세 매물도 연초 대비 43% 감소한 것으로 나타났다…",
+        "url": "https://www.newstnt.com/news/articleView.html?idxno=732385",
+        "source": "네이버 뉴스",
+        "count": 9
+      },
+      {
+        "key": "rate",
+        "label": "금리·대출",
+        "title": "시장 금리 뛰자 리츠도 '긴장'…내년 대출 갈아타기 '비상'",
+        "summary": "최근 시장금리 상승세는 기준금리 인상 폭을 웃돌고 있다.",
+        "url": "https://n.news.naver.com/mnews/article/018/0006420534?sid=101",
+        "source": "네이버 뉴스",
+        "count": 9
+      },
+      {
+        "key": "policy",
+        "label": "정책·세제",
+        "title": "[Editorial-우리 생각엔…] 카운트다운 시작된 주택 양도세 시한폭탄",
+        "summary": "특히 서울의 중대형 아파트 가 기천만원 수준이던 시절 집을 구입해 보유해온 1가구 1주택 고령자들은 집을 팔 때 발생하는 양도차액이 매매가와 거의 같아지게…",
+        "url": "https://www.niceeconomy.co.kr/news/articleView.html?idxno=92184",
+        "source": "네이버 뉴스",
+        "count": 2
+      }
+    ]
+  }
 }
