@@ -81,6 +81,42 @@
     .map-chip { border-radius: 9999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,.12); color: #cbd5e1; border: 1px solid rgba(255,255,255,.14); transition: .15s; }
     .map-chip.is-on { background: #fff; color: #0f172a; border-color: #fff; }
     .map-chip:active { transform: scale(.96); }
+    .calc-subtab {
+      flex: 0 0 auto; border-radius: .75rem; padding: .4rem .28rem;
+      font-size: 11px; font-weight: 700; line-height: 1.1; letter-spacing: -.045em;
+      color: #cbd5e1; white-space: nowrap; transition: .15s;
+    }
+    .calc-subtab:hover { color: #fff; }
+    .calc-subtab.is-active { background: #fff; color: #0f172a; font-weight: 800; }
+    @media (min-width: 640px) {
+      .calc-subtab { padding: .4rem .875rem; font-size: .875rem; letter-spacing: 0; }
+    }
+    .map-date {
+      border-radius: .6rem; border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.1); color: #fff; color-scheme: dark;
+      padding: .28rem .4rem; font-size: 11px; font-weight: 700; outline: none;
+    }
+    .map-date:focus { border-color: rgba(255,255,255,.45); }
+    .region-quick {
+      border-radius: .7rem; border: 1px solid #e2e8f0; background: #f8fafc;
+      color: #334155; font-size: 11.5px; font-weight: 800; padding: .5rem .25rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: .12s;
+    }
+    .region-quick:hover { background: #f1f5f9; }
+    .region-quick.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .region-tab {
+      border-radius: .55rem; padding: .4rem .2rem; font-size: 11.5px; font-weight: 800;
+      color: #64748b; background: transparent; white-space: nowrap; transition: .12s;
+    }
+    .region-tab.is-on { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.14); }
+    .region-chip {
+      border-radius: .7rem; border: 1px solid #e2e8f0; background: #fff; color: #334155;
+      font-size: 11.5px; font-weight: 700; padding: .48rem .2rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: .12s;
+    }
+    .region-chip:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .region-chip.is-on { background: #1e293b; border-color: #1e293b; color: #fff; }
+    .region-chip:active, .region-quick:active { transform: scale(.97); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -127,13 +163,13 @@
       </div>
 
       <!-- Mode Sub-tabs -->
-      <div class="no-scrollbar flex w-full sm:w-auto items-center justify-between gap-0.5 overflow-x-auto whitespace-nowrap rounded-2xl bg-slate-900 p-1 text-white shadow-sm">
-        <button type="button" data-calctab="news" class="calc-subtab flex-1 rounded-xl bg-white px-0.5 py-1.5 text-[10px] font-extrabold leading-tight tracking-tighter text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">뉴스</button>
-        <button type="button" data-calctab="search" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">검색</button>
-        <button type="button" data-calctab="map" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">지도</button>
-        <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">사이트</button>
-        <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">계산기</button>
-        <button type="button" data-calctab="check" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">체크리스트</button>
+      <div class="flex w-full items-center justify-between gap-0.5 overflow-hidden rounded-2xl bg-slate-900 p-1 text-white shadow-sm sm:w-auto sm:justify-start sm:gap-1">
+        <button type="button" data-calctab="news" class="calc-subtab is-active">뉴스</button>
+        <button type="button" data-calctab="search" class="calc-subtab">검색</button>
+        <button type="button" data-calctab="sites" class="calc-subtab">사이트</button>
+        <button type="button" data-calctab="map" class="calc-subtab">실거래가지도</button>
+        <button type="button" data-calctab="check" class="calc-subtab">체크리스트</button>
+        <button type="button" data-calctab="short" class="calc-subtab">계산기</button>
       </div>
     </div>
   </header>
@@ -1070,11 +1106,32 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <label for="map-district" class="sr-only">지역 선택</label>
-          <select id="map-district" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-white/40 sm:flex-none sm:w-48">
-            <option value="all">수도권 전체</option>
-          </select>
+          <button id="map-region-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="map-region-modal"
+            class="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-extrabold text-white outline-none transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-amber-400 sm:w-48 sm:flex-none">
+            <span class="flex min-w-0 items-center gap-1.5">
+              <span class="text-[13px] leading-none">📍</span>
+              <span id="map-region-label" class="truncate">수도권 전체</span>
+            </span>
+            <i data-lucide="chevron-down" class="h-3.5 w-3.5 shrink-0 text-slate-300"></i>
+          </button>
           <span id="map-count" class="rounded-xl bg-white/10 px-2.5 py-2 text-[11px] font-extrabold text-amber-300 tabular-nums">0건</span>
+        </div>
+
+        <div class="mt-2 flex flex-wrap items-center gap-1">
+          <span class="mr-0.5 text-[10px] font-bold text-slate-400">기간</span>
+          <button type="button" data-mapperiod="2m" class="map-chip is-on">최근 2개월</button>
+          <button type="button" data-mapperiod="3m" class="map-chip">3개월</button>
+          <button type="button" data-mapperiod="6m" class="map-chip">6개월</button>
+          <button type="button" data-mapperiod="1y" class="map-chip">1년</button>
+          <button type="button" data-mapperiod="custom" class="map-chip">직접 날짜</button>
+        </div>
+        <div id="map-date-range" class="mt-2 hidden flex-wrap items-center gap-1.5">
+          <label for="map-date-from" class="sr-only">시작일</label>
+          <input type="date" id="map-date-from" class="map-date">
+          <span class="text-[11px] font-bold text-slate-400">~</span>
+          <label for="map-date-to" class="sr-only">종료일</label>
+          <input type="date" id="map-date-to" class="map-date">
+          <button type="button" id="map-date-apply" class="map-chip is-on">적용</button>
         </div>
 
         <div class="mt-2 flex flex-wrap items-center gap-1">
@@ -1112,7 +1169,31 @@
         <div id="map-recent" class="mt-2 divide-y divide-slate-100"></div>
       </div>
 
-      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 서울 25개 자치구와 경기·인천 주요 시·구의 아파트·연립다세대 매매 신고분 중 최신순 발췌 · 계약 해제 건 제외. 신고 지연으로 최근 거래는 일부 빠져 있을 수 있습니다.</p>
+      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 서울 25개 자치구와 경기·인천 주요 시·구의 아파트·연립다세대 매매 신고분을 월별로 나눠 최신순 발췌(월 2,200건 내외, 최근 1년) · 계약 해제 건 제외. 신고 지연으로 최근 거래는 일부 빠져 있을 수 있습니다.</p>
+
+      <!-- 지역 선택 모달 -->
+      <div id="map-region-modal" class="fixed inset-0 z-[1200] hidden" role="dialog" aria-modal="true" aria-labelledby="map-region-title">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-region-close></div>
+        <div class="absolute inset-x-0 bottom-0 mx-auto flex max-h-[84dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl ring-1 ring-slate-900/10 sm:inset-y-0 sm:my-auto sm:h-[560px] sm:rounded-3xl">
+          <div class="flex shrink-0 items-start justify-between gap-2 border-b border-slate-100 px-4 py-3">
+            <div class="min-w-0">
+              <h3 id="map-region-title" class="text-sm font-extrabold text-slate-900">지역 선택</h3>
+              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">서울 25구 · 경기 26곳 · 인천 7구</p>
+            </div>
+            <button type="button" data-region-close class="shrink-0 rounded-xl p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label="지역 선택 닫기">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div class="shrink-0 space-y-2 border-b border-slate-100 px-3 py-2.5">
+            <div id="map-region-quick" class="grid grid-cols-3 gap-1.5"></div>
+            <div id="map-region-tabs" class="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1"></div>
+          </div>
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <div id="map-region-grid" class="grid grid-cols-3 gap-1.5 sm:grid-cols-4"></div>
+          </div>
+          <p class="shrink-0 border-t border-slate-100 px-4 py-2 text-[10px] font-semibold text-slate-400">가나다순 · 누르면 바로 지도에 적용됩니다</p>
+        </div>
+      </div>
     </section>
     <!-- SUBTAB E: 경매·시세 사이트 모음 페이지 -->
     <section id="subtab-sites" class="hidden space-y-5">
@@ -2232,10 +2313,7 @@
       if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short' || shortMode === 'settle');
       if (tab === 'map' && typeof HapaMap !== 'undefined' && HapaMap) setTimeout(() => HapaMap.ensure(), 40);
       document.querySelectorAll('.calc-subtab').forEach((b) => {
-        const active = b.dataset.calctab === tab;
-        b.className = active
-          ? 'calc-subtab flex-1 rounded-xl bg-white px-0.5 py-1.5 text-[10px] font-extrabold leading-tight tracking-tighter text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal'
-          : 'calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal';
+        b.classList.toggle('is-active', b.dataset.calctab === tab);
       });
     }
     document.getElementById('btn-open-sites-tab').addEventListener('click', () => switchCalcSubtab('sites'));
@@ -3534,20 +3612,39 @@
       chkRenderAll();
     }
 
-    /* ===== 서울·수도권 실거래가 미니 지도 (Leaflet + MarkerCluster) ===== */
+    /* ===== 서울·수도권 실거래가 미니 지도 (Leaflet + MarkerCluster · 월별 파일) ===== */
     const HapaMap = (() => {
       const CENTER = [37.55, 126.95];
       const START_ZOOM = 10;
-      const DATA_URL = 'data/real_trades.json';
+      const INDEX_URL = 'data/trades_index.json';
+      const FALLBACK_URL = 'data/real_trades.json';
+      const MONTH_URL = (m) => `data/trades/${m}.json`;
       const SEOUL_NAMES = ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'];
       const REGION_ORDER = ['서울', '경기', '인천'];
+      const PERIODS = [
+        { key: '2m', label: '최근 2개월', months: 2 },
+        { key: '3m', label: '3개월', months: 3 },
+        { key: '6m', label: '6개월', months: 6 },
+        { key: '1y', label: '1년', months: 12 },
+        { key: 'custom', label: '직접 날짜', months: 0 },
+      ];
+      const QUICK = [
+        ['all', '수도권 전체'],
+        ['region:서울', '서울 전체'],
+        ['region:경기·인천', '경기·인천 전체'],
+      ];
 
       let map = null, cluster = null, loaded = false, loading = false, firstFit = true;
-      let trades = [], meta = {};
-      let state = { district: 'all', type: 'all', price: 'all' };
+      let legacyMode = false;
+      let trades = [], meta = {}, availableMonths = [], monthInfo = new Map();
+      let state = { district: 'all', type: 'all', price: 'all', period: '2m', from: '', to: '' };
+      let monthCache = new Map(), inflight = new Map();
       let markerCache = new Map();
       let recentTrades = [];
       let regions = { '서울': SEOUL_NAMES.slice() };
+      let regionTab = '서울';
+      let monthsShown = [];
+      let loadToken = 0;
 
       const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const won = (man) => fmtKorUnit(man * 10000);
@@ -3567,6 +3664,11 @@
         }
         return raw;
       };
+      const monthFmt = (m) => `${m.slice(0, 4)}.${m.slice(4)}`;
+      const todayISO = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
 
       function priceBand(price) {
         if (price <= 50000) return 'low';
@@ -3574,45 +3676,237 @@
         return 'high';
       }
 
-      function buildDistrictOptions() {
-        const sel = document.getElementById('map-district');
-        if (!sel) return;
-        const all = (meta.districts && meta.districts.length) ? meta.districts : SEOUL_NAMES;
-        const groups = {};
-        REGION_ORDER.forEach((r) => { groups[r] = (regions[r] || []).filter((n) => all.indexOf(n) !== -1); });
-        const rest = all.filter((n) => !REGION_ORDER.some((r) => groups[r].indexOf(n) !== -1));
-        if (rest.length) groups['기타'] = rest;
+      /* ---------- 지역 선택 (커스텀 버튼 + 모달) ---------- */
 
-        const keep = sel.value;
-        sel.innerHTML = '';
-        const top = [
-          ['all', '수도권 전체'],
-          ['region:서울', '서울 전체'],
-          ['region:경기·인천', '경기·인천 전체'],
-        ];
-        top.forEach(([v, label]) => {
-          const o = document.createElement('option');
-          o.value = v; o.textContent = label; o.className = 'text-slate-900';
-          sel.appendChild(o);
-        });
-        Object.keys(groups).forEach((r) => {
-          if (!groups[r].length) return;
-          const g = document.createElement('optgroup');
-          g.label = r;
-          groups[r].forEach((n) => {
-            const o = document.createElement('option');
-            o.value = n; o.textContent = n; o.className = 'text-slate-900';
-            g.appendChild(o);
+      function districtLabel() {
+        if (state.district === 'all') return '수도권 전체';
+        if (state.district === 'region:서울') return '서울 전체';
+        if (state.district === 'region:경기·인천') return '경기·인천 전체';
+        return state.district;
+      }
+
+      function regionNames(tab) {
+        const list = (regions[tab] || []).filter((n) => n);
+        return list.slice().sort((a, b) => a.localeCompare(b, 'ko'));
+      }
+
+      function regionOfDistrict(name) {
+        for (const r of REGION_ORDER) {
+          if ((regions[r] || []).indexOf(name) !== -1) return r;
+        }
+        return '서울';
+      }
+
+      function buildRegionUI() {
+        const quickBox = document.getElementById('map-region-quick');
+        if (quickBox) {
+          quickBox.innerHTML = QUICK.map(([v, label]) => (
+            `<button type="button" data-region-value="${v}" class="region-quick${state.district === v ? ' is-on' : ''}">${label}</button>`
+          )).join('');
+        }
+        const tabBox = document.getElementById('map-region-tabs');
+        if (tabBox) {
+          tabBox.innerHTML = REGION_ORDER.map((r) => {
+            const n = regionNames(r).length;
+            const unit = r === '서울' ? '구' : '곳';
+            return `<button type="button" data-region-tab="${r}" class="region-tab${regionTab === r ? ' is-on' : ''}">${r} ${n}${unit}</button>`;
+          }).join('');
+        }
+        renderRegionGrid();
+        const label = document.getElementById('map-region-label');
+        if (label) label.textContent = districtLabel();
+      }
+
+      function renderRegionGrid() {
+        const grid = document.getElementById('map-region-grid');
+        if (!grid) return;
+        const names = regionNames(regionTab);
+        if (!names.length) {
+          grid.innerHTML = '<p class="col-span-3 py-6 text-center text-[12px] font-semibold text-slate-400 sm:col-span-4">이 권역의 시·구 정보가 없습니다.</p>';
+          return;
+        }
+        grid.innerHTML = names.map((n) => (
+          `<button type="button" data-region-value="${esc(n)}" class="region-chip${state.district === n ? ' is-on' : ''}">${esc(n)}</button>`
+        )).join('');
+      }
+
+      function openRegion() {
+        const modal = document.getElementById('map-region-modal');
+        const btn = document.getElementById('map-region-btn');
+        if (!modal) return;
+        if (state.district !== 'all' && state.district.indexOf('region:') !== 0) {
+          regionTab = regionOfDistrict(state.district);
+        }
+        buildRegionUI();
+        modal.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      function closeRegion() {
+        const modal = document.getElementById('map-region-modal');
+        const btn = document.getElementById('map-region-btn');
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        document.documentElement.style.overflow = '';
+      }
+
+      function setDistrict(v) {
+        state.district = v || 'all';
+        const label = document.getElementById('map-region-label');
+        if (label) label.textContent = districtLabel();
+        closeRegion();
+        if (loaded) render(true);
+      }
+
+      /* ---------- 기간 ---------- */
+
+      function periodMonths(mode) {
+        if (!availableMonths.length) return [];
+        if (mode === 'custom') {
+          const from = (state.from || '').slice(0, 7).replace('-', '');
+          const to = (state.to || '').slice(0, 7).replace('-', '');
+          if (!from || !to) return availableMonths.slice(0, 2);
+          return availableMonths.filter((m) => m >= from && m <= to);
+        }
+        const cfg = PERIODS.find((p) => p.key === mode) || PERIODS[0];
+        return availableMonths.slice(0, cfg.months);
+      }
+
+      function periodLabel() {
+        if (state.period === 'custom' && state.from && state.to) {
+          return `${state.from} ~ ${state.to}`;
+        }
+        if (!monthsShown.length) return '';
+        const a = monthsShown[monthsShown.length - 1], b = monthsShown[0];
+        return `${monthFmt(a)}~${monthFmt(b)} · ${monthsShown.length}개월`;
+      }
+
+      function updateMetaLine() {
+        const el = document.getElementById('map-meta');
+        if (!el) return;
+        const dcount = (meta.districts || []).length;
+        if (legacyMode) {
+          el.textContent = `서울·수도권 ${dcount}개 시·구 · ${trades.length.toLocaleString('ko-KR')}건 · 최근 2개월 통합`;
+          return;
+        }
+        const total = meta.totalCount != null ? meta.totalCount : trades.length;
+        let range = '';
+        if (availableMonths.length) {
+          range = `${monthFmt(availableMonths[availableMonths.length - 1])}~${monthFmt(availableMonths[0])}`;
+        }
+        el.textContent = `서울·수도권 ${dcount}개 시·구 · 전체 ${availableMonths.length}개월 ${Number(total).toLocaleString('ko-KR')}건${range ? ' · ' + range : ''}`;
+      }
+
+      function loadMonth(m) {
+        if (monthCache.has(m)) return Promise.resolve();
+        if (inflight.has(m)) return inflight.get(m);
+        const p = fetch(MONTH_URL(m))
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((d) => {
+            monthCache.set(m, Array.isArray(d.trades) ? d.trades : []);
+            inflight.delete(m);
+          })
+          .catch((e) => {
+            inflight.delete(m);
+            throw e;
           });
-          sel.appendChild(g);
-        });
-        sel.value = keep && sel.querySelector(`option[value="${keep}"]`) ? keep : 'all';
-        state.district = sel.value;
+        inflight.set(m, p);
+        return p;
+      }
+
+      function applyPeriod(mode, fit) {
+        state.period = mode;
+        document.querySelectorAll('[data-mapperiod]').forEach((b) => b.classList.toggle('is-on', b.dataset.mapperiod === mode));
+        const box = document.getElementById('map-date-range');
+        const showDate = mode === 'custom' && !legacyMode;
+        if (box) {
+          box.classList.toggle('hidden', !showDate);
+          box.classList.toggle('flex', showDate);
+        }
+        if (legacyMode) { render(fit); return; }
+
+        const months = periodMonths(mode);
+        const token = ++loadToken;
+        const need = months.filter((m) => !monthCache.has(m));
+        if (!months.length) {
+          trades = [];
+          monthsShown = [];
+          setStatus('선택한 기간에 해당하는 실거래 데이터가 없습니다. 다른 기간을 선택해 주세요.', true);
+          render(false);
+          return;
+        }
+        if (need.length) {
+          setStatus(`${months.length}개월 중 ${need.length}개 파일을 불러오는 중입니다…`);
+        }
+        Promise.all(need.map((m) => loadMonth(m)))
+          .then(() => {
+            if (token !== loadToken) return;
+            const merged = [];
+            months.forEach((m) => {
+              const rows = monthCache.get(m);
+              if (rows && rows.length) merged.push.apply(merged, rows);
+            });
+            merged.sort((a, b) => (a[6] < b[6] ? 1 : a[6] > b[6] ? -1 : 0));
+            trades = merged;
+            monthsShown = months;
+            if (!loaded) {
+              loaded = true;
+              loading = false;
+              buildRegionUI();
+            }
+            updateMetaLine();
+            render(fit);
+            firstFit = false;
+          })
+          .catch((e) => {
+            if (token !== loadToken) return;
+            setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
+          });
+      }
+
+      function customDefaults() {
+        const fromEl = document.getElementById('map-date-from');
+        const toEl = document.getElementById('map-date-to');
+        if (!fromEl || !toEl || legacyMode) return;
+        const last = availableMonths[0];
+        const prev = availableMonths[1] || last;
+        if (last) {
+          fromEl.max = todayISO();
+          toEl.max = todayISO();
+        }
+        if (!state.from) {
+          state.from = prev ? `${prev.slice(0, 4)}-${prev.slice(4)}-01` : '';
+          fromEl.value = state.from;
+        }
+        if (!state.to) {
+          state.to = todayISO();
+          toEl.value = state.to;
+        }
+        fromEl.min = availableMonths.length ? `${availableMonths[availableMonths.length - 1].slice(0, 4)}-${availableMonths[availableMonths.length - 1].slice(4)}-01` : '';
+      }
+
+      function readCustomDates() {
+        const fromEl = document.getElementById('map-date-from');
+        const toEl = document.getElementById('map-date-to');
+        const from = fromEl ? fromEl.value : '';
+        const to = toEl ? toEl.value : '';
+        if (!from || !to) { showToast('시작일과 종료일을 모두 골라 주세요.'); return false; }
+        if (from > to) { showToast('시작일이 종료일보다 늦습니다. 날짜를 바꿔 주세요.'); return false; }
+        state.from = from;
+        state.to = to;
+        return true;
       }
 
       function manageSize() {
         if (map) setTimeout(() => map.invalidateSize(), 60);
       }
+
+      /* ---------- 지도 ---------- */
 
       function ensure() {
         if (loaded) { manageSize(); return; }
@@ -3657,27 +3951,47 @@
 
       function load(force) {
         setStatus('실거래가 데이터를 불러오는 중입니다…');
-        fetch(DATA_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
+        if (force) { monthCache.clear(); inflight.clear(); markerCache.clear(); }
+        fetch(INDEX_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
           .then((r) => {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.json();
           })
           .then((d) => {
-            meta = d || {};
-            trades = Array.isArray(d.trades) ? d.trades : [];
+            if (!d || !Array.isArray(d.months)) throw new Error('index 형식 오류');
+            legacyMode = false;
+            meta = d;
             regions = (d.regions && typeof d.regions === 'object') ? d.regions : { '서울': SEOUL_NAMES.slice() };
-            loaded = true; loading = false;
-            buildDistrictOptions();
-            const months = (d.months || []).slice().sort();
-            const range = months.length ? months[0].slice(0, 4) + '.' + months[0].slice(4) + '~' + months[months.length - 1].slice(4) : '';
-            const metaEl = document.getElementById('map-meta');
-            if (metaEl) metaEl.textContent = `서울·수도권 ${(d.districts || []).length}개 시·구 · ${trades.length.toLocaleString('ko-KR')}건${range ? ' · ' + range : ''} · ${d.generated || ''}`;
-            render(firstFit);
-            firstFit = false;
+            availableMonths = d.months.map((m) => m.month).filter((m) => /^\d{6}$/.test(m));
+            monthInfo = new Map(d.months.map((m) => [m.month, m]));
+            customDefaults();
+            applyPeriod(state.period, firstFit);
           })
-          .catch((e) => {
-            loading = false;
-            setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
+          .catch(() => {
+            // 인덱스가 없으면 예전 통합 파일로 되돌아간다
+            fetch(FALLBACK_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
+              .then((r) => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              })
+              .then((d) => {
+                legacyMode = true;
+                meta = d || {};
+                trades = Array.isArray(d.trades) ? d.trades : [];
+                regions = (d.regions && typeof d.regions === 'object') ? d.regions : { '서울': SEOUL_NAMES.slice() };
+                availableMonths = [];
+                monthsShown = [];
+                loaded = true; loading = false;
+                buildRegionUI();
+                updateMetaLine();
+                document.querySelectorAll('[data-mapperiod]').forEach((b) => { b.disabled = true; b.classList.add('opacity-40'); });
+                render(firstFit);
+                firstFit = false;
+              })
+              .catch((e) => {
+                loading = false;
+                setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
+              });
           });
       }
 
@@ -3690,18 +4004,15 @@
         return district === state.district;
       }
 
-      function scopeLabel() {
-        if (state.district === 'all') return '수도권 전체';
-        if (state.district === 'region:서울') return '서울 전체';
-        if (state.district === 'region:경기·인천') return '경기·인천 전체';
-        return state.district;
-      }
-
       function matchTrade(t) {
         if (!inScope(t[1])) return false;
         if (state.type === 'apt' && t[11] !== 0) return false;
         if (state.type === 'villa' && t[11] !== 1) return false;
         if (state.price !== 'all' && priceBand(t[7]) !== state.price) return false;
+        if (state.period === 'custom') {
+          if (state.from && t[6] < state.from) return false;
+          if (state.to && t[6] > state.to) return false;
+        }
         return true;
       }
 
@@ -3738,6 +4049,7 @@
           maxClusterRadius: 58,
           disableClusteringAtZoom: 17,
           chunkedLoading: true,
+          removeOutsideVisibleBounds: true,
           iconCreateFunction: clusterIcon,
         });
         const layer = [];
@@ -3753,8 +4065,13 @@
 
         const countEl = document.getElementById('map-count');
         if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건';
-        setStatus(`${scopeLabel()} · 실거래 ${t.length.toLocaleString('ko-KR')}건 · 지도를 확대하면 개별 거래가 보입니다.`);
+        const pl = periodLabel();
+        setStatus(`${scopeLabel()} · ${pl ? pl + ' ·' : ''} 실거래 ${t.length.toLocaleString('ko-KR')}건 · 지도를 확대하면 개별 거래가 보입니다.`);
         renderRecent(t);
+      }
+
+      function scopeLabel() {
+        return districtLabel();
       }
 
       function navBtn(href, label, cls) {
@@ -3839,11 +4156,48 @@
       }
 
       function bindFilters() {
-        const sel = document.getElementById('map-district');
-        if (sel) sel.addEventListener('change', () => {
-          state.district = sel.value;
-          if (loaded) render(true);
+        const regionBtn = document.getElementById('map-region-btn');
+        if (regionBtn) regionBtn.addEventListener('click', openRegion);
+
+        const modal = document.getElementById('map-region-modal');
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target.closest('[data-region-close]')) { closeRegion(); return; }
+            const tabBtn = e.target.closest('[data-region-tab]');
+            if (tabBtn) {
+              regionTab = tabBtn.dataset.regionTab;
+              buildRegionUI();
+              return;
+            }
+            const pick = e.target.closest('[data-region-value]');
+            if (pick) setDistrict(pick.dataset.regionValue);
+          });
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRegion(); });
+
+        document.querySelectorAll('[data-mapperiod]').forEach((b) => b.addEventListener('click', () => {
+          const mode = b.dataset.mapperiod;
+          if (mode === 'custom') {
+            customDefaults();
+            if (!readCustomDates()) return;
+          }
+          if (loaded) applyPeriod(mode, true);
+          else state.period = mode;
+        }));
+
+        ['map-date-from', 'map-date-to'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('change', () => {
+            if (!loaded) return;
+            if (readCustomDates()) applyPeriod('custom', true);
+          });
         });
+        const applyBtn = document.getElementById('map-date-apply');
+        if (applyBtn) applyBtn.addEventListener('click', () => {
+          if (!loaded) return;
+          if (readCustomDates()) applyPeriod('custom', true);
+        });
+
         document.querySelectorAll('[data-maptype]').forEach((b) => b.addEventListener('click', () => {
           state.type = b.dataset.maptype;
           document.querySelectorAll('[data-maptype]').forEach((x) => x.classList.toggle('is-on', x === b));
@@ -3873,7 +4227,7 @@
 
       function init() {
         bindFilters();
-        buildDistrictOptions();
+        buildRegionUI();
       }
 
       return { init, ensure };
