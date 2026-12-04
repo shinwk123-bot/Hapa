@@ -3717,7 +3717,7 @@
         });
       }
 
-      function render() {
+      function render(fit) {
         if (!map) return;
         const t = trades.filter(matchTrade);
         const a = auctions.filter(matchAuction);
@@ -3734,6 +3734,12 @@
         for (let i = 0; i < a.length; i += 1) layer.push(auctionMarker(a[i]));
         cluster.addLayers(layer);
         map.addLayer(cluster);
+        if (fit && layer.length) {
+          try {
+            const b = cluster.getBounds();
+            if (b.isValid()) map.fitBounds(b.pad(0.12), { maxZoom: 14, animate: true });
+          } catch (e) { /* ignore */ }
+        }
 
         const countEl = document.getElementById('map-count');
         if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건' + (a.length ? ' +경매' + a.length : '');
@@ -3866,7 +3872,7 @@
         const sel = document.getElementById('map-district');
         if (sel) sel.addEventListener('change', () => {
           state.district = sel.value;
-          if (loaded) render();
+          if (loaded) render(true);
         });
         document.querySelectorAll('[data-maptype]').forEach((b) => b.addEventListener('click', () => {
           state.type = b.dataset.maptype;
