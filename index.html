@@ -100,7 +100,6 @@
         <button type="button" data-calctab="search" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">검색</button>
         <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">사이트</button>
         <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">계산기</button>
-        <button type="button" data-calctab="vat" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">부가세</button>
         <button type="button" data-calctab="check" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">체크리스트</button>
       </div>
     </div>
@@ -450,7 +449,6 @@
               <div>
                 <div class="mb-1.5 flex items-center justify-between">
                   <label for="inp-sell-vat" class="text-xs font-semibold text-slate-600">매도 부가세 (건물분)</label>
-                  <button id="btn-pull-vat" type="button" class="text-[11px] font-bold text-blue-600 hover:underline">부가세 탭 결과 가져오기</button>
                 </div>
                 <input id="inp-sell-vat" type="number" inputmode="numeric" step="10000" min="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2 text-right text-sm font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
                 <p id="hint-sell-vat" class="mt-1 text-[11px] text-slate-500">국민주택규모(85㎡ 이하) 주택은 면세</p>
@@ -770,57 +768,7 @@
       <!-- /경락잔금·실투자금 모드 -->
     </section>
 
-    <!-- SUBTAB B: 부가세 계산기 -->
-    <section id="subtab-vat" class="hidden grid-cols-1 gap-5 lg:grid-cols-12">
-      <div class="card-soft rounded-2xl p-5 lg:col-span-7 space-y-4">
-        <div class="flex items-center gap-2">
-          <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
-          <h2 class="text-base font-extrabold text-slate-900">매도 부가세 (건물분) 계산기</h2>
-        </div>
-        <p class="text-xs text-slate-500">토지·건물 시가표준액(공시지가·기준시가) 비율로 건물분 공급가액과 매도 부가세 10%를 안분 계산합니다.</p>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="vat-sell-price" class="block text-xs font-semibold text-slate-600 mb-1.5">매도가액 (부가세 포함, 원)</label>
-            <input id="vat-sell-price" type="number" inputmode="numeric" step="1000000" value="270000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="vat-exempt" class="block text-xs font-semibold text-slate-600 mb-1.5">부가세 과세 구분</label>
-            <select id="vat-exempt" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900">
-              <option value="taxable">과세 (상가 · 오피스텔 · 85㎡ 초과 주택)</option>
-              <option value="exempt">면세 (전용 85㎡ 이하 국민주택규모)</option>
-            </select>
-          </div>
-          <div>
-            <label for="vat-land-std" class="block text-xs font-semibold text-slate-600 mb-1.5">토지 시가표준액 (원)</label>
-            <input id="vat-land-std" type="number" inputmode="numeric" step="1000000" value="95000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-          <div>
-            <label for="vat-bldg-std" class="block text-xs font-semibold text-slate-600 mb-1.5">건물 시가표준액 (원)</label>
-            <input id="vat-bldg-std" type="number" inputmode="numeric" step="1000000" value="105000000" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold text-slate-900 tabular-nums" />
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-6 text-white shadow-2xl lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">산출된 매도 부가세 (건물분 10%)</p>
-          <p id="vat-out-amount" class="mt-1 text-4xl font-extrabold text-amber-400 tabular-nums">0원</p>
-          <div class="mt-5 space-y-2.5 border-t border-slate-800 pt-4 text-xs">
-            <div class="flex justify-between"><span class="text-slate-400">건물분 비율</span><span id="vat-out-ratio" class="font-bold tabular-nums">0%</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">건물분 매도가액</span><span id="vat-out-bldg-price" class="font-bold tabular-nums">0원</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">공급가액 (부가세 제외)</span><span id="vat-out-supply" class="font-bold tabular-nums">0원</span></div>
-          </div>
-        </div>
-        <div class="mt-6 space-y-3">
-          <button id="btn-apply-vat" type="button" class="w-full rounded-xl bg-amber-500 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400">
-            수익률 계산기 탭에 부가세 적용하기 →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUBTAB D: 임장 · 권리분석 체크리스트 (이 기기 localStorage에만 저장) -->
+    <!-- SUBTAB B: 임장 · 권리분석 체크리스트 (이 기기 localStorage에만 저장) -->
     <section id="subtab-check" class="hidden space-y-4">
       <!-- 진행률 · 물건 선택 -->
       <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-5 text-white shadow-xl">
@@ -837,7 +785,7 @@
           </div>
           <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400/15 px-3 py-1.5 text-sm font-extrabold tabular-nums text-amber-300 ring-1 ring-inset ring-amber-400/30">
             <i data-lucide="check-check" class="h-4 w-4"></i>
-            <span id="chk-progress-badge">0 / 10 완료</span>
+            <span id="chk-progress-badge">0 / 13 완료</span>
           </span>
         </div>
         <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-700/70">
@@ -868,18 +816,31 @@
       <!-- 현장 임장 체크 -->
       <div id="chk-group-field" class="card-soft rounded-2xl p-4 sm:p-5"></div>
 
-      <!-- 현장 메모 -->
-      <div class="card-soft rounded-2xl p-4 sm:p-5">
-        <div class="mb-3 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-amber-500 to-orange-500"></span>
-            <h2 class="text-sm font-extrabold text-slate-900">현장 메모</h2>
+      <!-- 특이사항 · 현장 메모 (전체 메모) -->
+      <div class="card-soft rounded-2xl border-2 border-amber-200/70 p-4 sm:p-5">
+        <div class="mb-2 flex items-start justify-between gap-2">
+          <div class="flex min-w-0 items-start gap-2">
+            <span class="mt-0.5 h-4 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-amber-500 to-orange-500"></span>
+            <div class="min-w-0">
+              <h2 class="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+                <i data-lucide="notebook-pen" class="h-4 w-4 text-amber-600"></i>
+                특이사항 · 현장 메모
+              </h2>
+              <p class="mt-0.5 text-[11px] leading-snug text-slate-500">위반건축물 내용, 점유자 연락처·태도, 예상 수리비, 관리사무소 답변처럼 꼭 남겨야 할 특이사항을 길게 적어두세요.</p>
+            </div>
           </div>
           <button type="button" id="chk-reset" class="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 active:scale-95">이 물건 초기화</button>
         </div>
-        <label for="chk-memo" class="sr-only">현장 메모</label>
-        <textarea id="chk-memo" rows="4" maxlength="2000" placeholder="임장 다녀와서 느낀 점, 점유자·집주인 태도, 낙찰가 판단 근거, 관리사무소 답변 등을 자유롭게 적어두세요." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none"></textarea>
-        <p id="chk-saved" class="mt-2 text-[11px] font-semibold text-slate-400">입력하면 자동 저장됩니다 · 이 기기 브라우저에만</p>
+        <label for="chk-memo" class="sr-only">특이사항 · 현장 메모</label>
+        <textarea id="chk-memo" rows="6" maxlength="4000" placeholder="예) 3층 세대 점유자 60대 남성, 연락 두절·명도 어려움 / 위반건축물 표기(베란다 확장) → 이행강제금 승계 확인 필요 / 관리비 320만원 체납 / 누수·곰팡이 보수 견적 450만원 예상" class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none"></textarea>
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+          <p id="chk-saved" class="text-[11px] font-semibold text-slate-400">입력하면 자동 저장됩니다 · 이 기기 브라우저에만</p>
+          <span class="flex items-center gap-2 text-[11px] font-bold tabular-nums text-slate-500">
+            <span id="chk-memo-stat">항목 메모 0</span>
+            <span class="text-slate-300">|</span>
+            <span id="chk-memo-count">0 / 4000</span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -1677,13 +1638,7 @@
 
     function saveStateToStorage() {
       try {
-        const rentVat = {
-          vatSell: document.getElementById('vat-sell-price').value,
-          vatExempt: document.getElementById('vat-exempt').value,
-          vatLand: document.getElementById('vat-land-std').value,
-          vatBldg: document.getElementById('vat-bldg-std').value
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ scenarios, activeScenarioId, rentVat }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ scenarios, activeScenarioId }));
       } catch (_) {}
     }
 
@@ -1696,13 +1651,6 @@
           scenarios = parsed.scenarios.map((sc) => ({ ...createDefaultScenario(sc.name), ...sc }));
           activeScenarioId = parsed.activeScenarioId || scenarios[0].id;
           if (!scenarios.some((x) => x.id === activeScenarioId)) activeScenarioId = scenarios[0].id;
-        }
-        if (parsed && parsed.rentVat) {
-          const rv = parsed.rentVat;
-          if (rv.vatSell !== undefined) document.getElementById('vat-sell-price').value = rv.vatSell;
-          if (rv.vatExempt !== undefined) document.getElementById('vat-exempt').value = rv.vatExempt;
-          if (rv.vatLand !== undefined) document.getElementById('vat-land-std').value = rv.vatLand;
-          if (rv.vatBldg !== undefined) document.getElementById('vat-bldg-std').value = rv.vatBldg;
         }
       } catch (_) {}
     }
@@ -2148,52 +2096,11 @@
       }).catch(() => showToast('PNG 저장 중 오류가 발생했습니다.'));
     });
 
-    function calcVatTab() {
-      const sell = Number(document.getElementById('vat-sell-price').value) || 0;
-      const exempt = document.getElementById('vat-exempt').value === 'exempt';
-      const land = Number(document.getElementById('vat-land-std').value) || 0;
-      const bldg = Number(document.getElementById('vat-bldg-std').value) || 0;
-      const totalStd = land + bldg;
-      const ratio = totalStd > 0 ? bldg / totalStd : 0;
-      const bldgPrice = Math.round(sell * ratio);
-      const vat = exempt ? 0 : Math.round(bldgPrice / 11);
-      const supply = bldgPrice - vat;
-
-      document.getElementById('vat-out-amount').textContent = fmtWon(vat);
-      document.getElementById('vat-out-ratio').textContent = `${(ratio * 100).toFixed(1)}%`;
-      document.getElementById('vat-out-bldg-price').textContent = fmtWon(bldgPrice);
-      document.getElementById('vat-out-supply').textContent = fmtWon(supply);
-      return vat;
-    }
-    ['vat-sell-price', 'vat-exempt', 'vat-land-std', 'vat-bldg-std'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', calcVatTab);
-      document.getElementById(id).addEventListener('change', calcVatTab);
-    });
-    document.getElementById('btn-apply-vat').addEventListener('click', () => {
-      const vat = calcVatTab();
-      getCurrentScenario().sellVat = vat;
-      switchCalcSubtab('short');
-      shortMode = 'sell';
-      applyShortMode();
-      syncInputsFromScenario();
-      calculateAndRender();
-      showToast(`매도 부가세 ${fmtWon(vat)}이 적용되었습니다.`);
-    });
-    document.getElementById('btn-pull-vat').addEventListener('click', () => {
-      const vat = calcVatTab();
-      getCurrentScenario().sellVat = vat;
-      syncInputsFromScenario();
-      calculateAndRender();
-      showToast(`부가세 탭 결과(${fmtWon(vat)})를 가져왔습니다.`);
-    });
-
     function switchCalcSubtab(tab) {
-      ['short', 'vat', 'check', 'search', 'sites', 'news'].forEach((t) => {
+      ['short', 'check', 'search', 'sites', 'news'].forEach((t) => {
         const el = document.getElementById(`subtab-${t}`);
         if (!el) return;
-        const active = t === tab;
-        el.classList.toggle('hidden', !active);
-        if (t === 'vat') el.classList.toggle('grid', active);
+        el.classList.toggle('hidden', t !== tab);
       });
       const strip = document.getElementById('quick-strip');
       if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search');
@@ -3100,6 +3007,8 @@
 
     /* ══════════ 임장 · 권리분석 체크리스트 (기기 localStorage) ══════════ */
     const CHK_KEY = 'hapa_auction_checklist_v1';
+    const CHK_MEMO_MAX = 300;   // 항목별 특이사항 1줄 메모
+    const CHK_NOTE_MAX = 4000;  // 전체 특이사항 · 현장 메모
     const CHK_GROUPS = [
       {
         key: 'rights',
@@ -3107,12 +3016,14 @@
         desc: '등기부·매각물건명세서·전입세대열람원으로 인수 위험 확인',
         mount: 'chk-group-rights',
         items: [
-          { id: 'r1', label: '말소기준권리 확인', hint: '등기부등본에서 말소기준권리(근저당·가압류 등)와 그 이후 권리관계 확인' },
-          { id: 'r2', label: '선순위 임차인 · 대항력 · 확정일자', hint: '대항력 있는 임차인의 보증금 인수 여부와 확정일자 순위 확인' },
-          { id: 'r3', label: '전입세대열람원 확인', hint: '주민센터·정부24에서 전입세대열람원으로 실제 점유 세대 확인' },
-          { id: 'r4', label: '매각물건명세서 비고', hint: '비고란의 특별매각조건(인수 조건·지분 매각·법정지상권 등) 확인' },
-          { id: 'r5', label: '체납 관리비', hint: '관리사무소에 관리비 체납액과 매수인 인수 여부 문의' },
-          { id: 'r6', label: '유치권 · 법정지상권 여부', hint: '공사업자 유치권 신고, 토지·건물 소유자 분리로 인한 법정지상권 성립 여부 확인' }
+          { id: 'r1', label: '말소기준권리 확인', hint: '등기부등본에서 근저당·가압류·압류 등 최선순위(말소기준) 권리와 그 뒤 권리관계 확인' },
+          { id: 'r2', label: '선순위 임차인 · 대항력 · 확정일자 · 배당요구', hint: '배당요구 없는 선순위 보증금은 낙찰자가 인수 — 임차인·확정일자·배당요구 여부 확인' },
+          { id: 'r3', label: '전입세대열람원 · 상가임대차현황서', hint: '전입세대열람원으로 실제 점유 세대, 상가는 상가임대차현황서로 임차인·보증금 확인' },
+          { id: 'r4', label: '매각물건명세서 비고 · 특별매각조건', hint: '지분매각·토지별도등기·대지권 미등기 등 특별매각조건과 인수 조건 확인' },
+          { id: 'r5', label: '선순위 가등기 · 가처분 · 신탁등기', hint: '말소되지 않고 남는 가등기·가처분·신탁등기가 낙찰 후 인수되는지 확인' },
+          { id: 'r6', label: '건축물대장 위반건축물 여부', hint: '위반건축물 표기 시 이행강제금 승계·대출 제한 가능성 확인' },
+          { id: 'r7', label: '체납 관리비 · 공과금', hint: '관리사무소에서 체납 관리비(공용부분 인수액)와 수도·전기 등 공과금 확인' },
+          { id: 'r8', label: '유치권 · 법정지상권 · 분묘기지권', hint: '공사업자 유치권 신고, 토지·건물 소유자 분리로 인한 법정지상권, 분묘기지권 성립 여부' }
         ]
       },
       {
@@ -3121,20 +3032,33 @@
         desc: '직접 가서 눈으로 확인해야 하는 항목',
         mount: 'chk-group-field',
         items: [
-          { id: 'f1', label: '외관 · 누수 · 결로', hint: '벽체 균열·곰팡이, 창호 상태, 화장실·주방 누수 흔적 확인' },
-          { id: 'f2', label: '실제 점유자 · 우편함 확인', hint: '점유자 유무, 우편함·전기계량기로 실제 거주 여부 확인' },
-          { id: 'f3', label: '주변 시세 · 급매 호가', hint: '인근 공인중개사 2~3곳에서 시세와 급매 호가 확인' },
-          { id: 'f4', label: '학군 · 교통 · 주차', hint: '도보 통학 거리, 역·버스 접근성, 주차 가능 대수 확인' }
+          { id: 'f1', label: '외관 · 누수 · 결로 · 곰팡이 · 배관', hint: '벽체 균열·곰팡이, 창호 상태, 화장실·주방 누수 흔적과 배관 상태 확인' },
+          { id: 'f2', label: '점유자 · 우편함 · 계량기 · 관리사무소 탐문', hint: '실제 점유자와 태도, 우편함·계량기로 거주 여부, 관리사무소에 명도 난이도 탐문' },
+          { id: 'f3', label: '인근 시세 · 급매 호가 · 전월세 수요', hint: '공인중개사 2~3곳에서 시세·급매 호가와 전월세 수요 확인' },
+          { id: 'f4', label: '실내 구조 · 채광(향) · 소음 · 수리/명도 비용', hint: '구조·향·소음 확인 후 예상 수리비와 명도 비용을 숫자로 산정' },
+          { id: 'f5', label: '학군(초품아·통학로) · 교통 · 주차', hint: '도보 통학 거리와 통학로 안전, 역·버스 접근성, 주차 가능 대수 확인' }
         ]
       }
     ];
     const CHK_TOTAL = CHK_GROUPS.reduce((n, g) => n + g.items.length, 0);
     let chkState = { activeId: '', items: [] };
+    const chkOpenMemos = new Set();   // 메모 입력칸이 펼쳐진 항목(세션 동안만 유지)
 
     function chkId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-    function chkNewItem(name) { return { id: chkId(), name: name || '', memo: '', checks: {}, at: Date.now() }; }
+    function chkNewItem(name) { return { id: chkId(), name: name || '', memo: '', notes: {}, checks: {}, at: Date.now() }; }
     function chkEscape(s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function chkNotes(item) {
+      if (!item.notes || typeof item.notes !== 'object') item.notes = {};
+      return item.notes;
+    }
+    function chkMemoOf(item, key) {
+      const t = chkNotes(item)[key];
+      return typeof t === 'string' ? t : '';
+    }
+    function chkMemoCount(item) {
+      return CHK_GROUPS.reduce((n, g) => n + g.items.filter((x) => chkMemoOf(item, x.id).trim()).length, 0);
     }
     function chkLoad() {
       try {
@@ -3145,7 +3069,8 @@
             chkState.items = p.items.filter((x) => x && x.id).map((x) => ({
               id: x.id,
               name: typeof x.name === 'string' ? x.name : '',
-              memo: typeof x.memo === 'string' ? x.memo : '',
+              memo: typeof x.memo === 'string' ? x.memo.slice(0, CHK_NOTE_MAX) : '',
+              notes: x.notes && typeof x.notes === 'object' ? { ...x.notes } : {},
               checks: x.checks && typeof x.checks === 'object' ? x.checks : {},
               at: x.at || 0
             }));
@@ -3186,6 +3111,7 @@
         const mount = document.getElementById(g.mount);
         if (!mount) return;
         const done = g.items.filter((x) => item.checks[x.id]).length;
+        const memos = g.items.filter((x) => chkMemoOf(item, x.id).trim()).length;
         mount.innerHTML = `
           <div class="mb-3 flex items-start justify-between gap-2">
             <div class="flex min-w-0 items-start gap-2">
@@ -3195,18 +3121,46 @@
                 <p class="mt-0.5 text-[11px] leading-snug text-slate-500">${g.desc}</p>
               </div>
             </div>
-            <span class="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-extrabold tabular-nums text-slate-600">${done} / ${g.items.length}</span>
+            <span class="flex shrink-0 items-center gap-1">
+              ${memos ? `<span class="rounded-lg bg-amber-50 px-1.5 py-1 text-[11px] font-extrabold tabular-nums text-amber-700 ring-1 ring-inset ring-amber-200">메모 ${memos}</span>` : ''}
+              <span class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-extrabold tabular-nums text-slate-600">${done} / ${g.items.length}</span>
+            </span>
           </div>
           <div class="space-y-0.5">
             ${g.items.map((it) => {
               const on = !!item.checks[it.id];
-              return `<label class="flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-2 transition hover:bg-slate-50">
-                <input type="checkbox" data-chk="${it.id}" ${on ? 'checked' : ''} class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-slate-900" />
-                <span class="min-w-0">
-                  <span class="block text-[13px] font-bold leading-snug ${on ? 'text-slate-400 line-through' : 'text-slate-800'}">${it.label}</span>
-                  <span class="mt-0.5 block text-[11px] leading-snug text-slate-500">${it.hint}</span>
-                </span>
-              </label>`;
+              const memo = chkMemoOf(item, it.id);
+              const has = !!memo.trim();
+              const open = chkOpenMemos.has(it.id);
+              return `<div data-chk-item="${it.id}" class="rounded-xl px-2 py-2 transition ${on ? 'bg-slate-50' : ''}">
+                <div class="flex items-start gap-2">
+                  <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-2.5">
+                    <input type="checkbox" data-chk="${it.id}" ${on ? 'checked' : ''} class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-slate-900" />
+                    <span class="min-w-0">
+                      <span class="block text-[13px] font-bold leading-snug ${on ? 'text-slate-400 line-through' : 'text-slate-800'}">${it.label}</span>
+                      <span class="mt-0.5 block text-[11px] leading-snug text-slate-500">${it.hint}</span>
+                    </span>
+                  </label>
+                  <button type="button" data-memo-toggle="${it.id}" aria-expanded="${open ? 'true' : 'false'}" aria-label="${it.label} 특이사항 메모 ${open ? '접기' : '쓰기'}"
+                    class="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-extrabold transition active:scale-95 ${has ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50 hover:text-slate-700'}">
+                    <i data-lucide="sticky-note" class="h-3 w-3"></i>
+                    <span>메모</span>
+                    <span data-memo-dot class="${has ? '' : 'hidden'} h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div data-memo-preview class="${has && !open ? 'flex' : 'hidden'} mt-1 items-start gap-1 pl-6">
+                  <i data-lucide="corner-down-right" class="mt-[3px] h-3 w-3 shrink-0 text-amber-500"></i>
+                  <button type="button" data-memo-toggle="${it.id}" class="min-w-0 flex-1 truncate text-left text-[11px] font-bold text-amber-800 hover:underline">
+                    <span data-memo-preview-text>${chkEscape(memo)}</span>
+                  </button>
+                </div>
+                <div data-memo-edit class="${open ? '' : 'hidden'} mt-1.5 pl-6">
+                  <textarea data-memo-input="${it.id}" rows="2" maxlength="${CHK_MEMO_MAX}"
+                    placeholder="이 항목 특이사항 한 줄 메모 (예: 임차인 연락 두절 · 관리비 320만원 체납)"
+                    class="w-full resize-y rounded-lg border border-amber-200 bg-amber-50/50 px-2.5 py-1.5 text-[12px] leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-amber-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-100">${chkEscape(memo)}</textarea>
+                  <p class="mt-1 text-right text-[10px] font-semibold tabular-nums text-slate-400"><span data-memo-count>${memo.length}</span> / ${CHK_MEMO_MAX}</p>
+                </div>
+              </div>`;
             }).join('')}
           </div>`;
       });
@@ -3223,6 +3177,13 @@
         bar.classList.toggle('w-0', done === 0);
       }
     }
+    function chkUpdateMemoStat() {
+      const item = chkActive();
+      const stat = document.getElementById('chk-memo-stat');
+      const count = document.getElementById('chk-memo-count');
+      if (stat) stat.textContent = `항목 메모 ${item ? chkMemoCount(item) : 0}`;
+      if (count) count.textContent = `${item ? (item.memo || '').length : 0} / ${CHK_NOTE_MAX}`;
+    }
     function chkRenderAll() {
       chkRenderSelect();
       chkRenderGroups();
@@ -3234,6 +3195,7 @@
       const saved = document.getElementById('chk-saved');
       if (saved && (!item || !item.memo)) saved.textContent = '입력하면 자동 저장됩니다 · 이 기기 브라우저에만';
       chkUpdateProgress();
+      chkUpdateMemoStat();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -3246,6 +3208,7 @@
 
       sel.addEventListener('change', () => {
         chkState.activeId = sel.value;
+        chkOpenMemos.clear();
         chkSave();
         chkRenderAll();
       });
@@ -3255,6 +3218,7 @@
         const it = chkNewItem('');
         chkState.items.push(it);
         chkState.activeId = it.id;
+        chkOpenMemos.clear();
         chkSave();
         chkRenderAll();
         nameEl.focus();
@@ -3271,6 +3235,7 @@
         chkState.items.splice(idx, 1);
         if (!chkState.items.length) chkState.items.push(chkNewItem(''));
         chkState.activeId = chkState.items[Math.max(0, idx - 1) > chkState.items.length - 1 ? chkState.items.length - 1 : Math.max(0, idx - 1)].id;
+        chkOpenMemos.clear();
         chkSave();
         chkRenderAll();
         showToast('삭제했습니다.', 1600);
@@ -3288,9 +3253,10 @@
       memoEl.addEventListener('input', () => {
         const item = chkActive();
         if (!item) return;
-        item.memo = memoEl.value.slice(0, 2000);
+        item.memo = memoEl.value.slice(0, CHK_NOTE_MAX);
         item.at = Date.now();
         chkSave();
+        chkUpdateMemoStat();
         const saved = document.getElementById('chk-saved');
         if (saved) {
           const t = new Date();
@@ -3303,6 +3269,8 @@
       CHK_GROUPS.forEach((g) => {
         const mount = document.getElementById(g.mount);
         if (!mount) return;
+
+        // 체크박스
         mount.addEventListener('change', (e) => {
           const cb = e.target.closest('input[data-chk]');
           if (!cb) return;
@@ -3315,6 +3283,55 @@
           chkRenderGroups();
           chkRenderSelect();
           chkUpdateProgress();
+          if (window.lucide) lucide.createIcons();
+        });
+
+        // 항목별 메모 펼치기 / 접기
+        mount.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-memo-toggle]');
+          if (!btn) return;
+          e.preventDefault();
+          const key = btn.getAttribute('data-memo-toggle');
+          if (chkOpenMemos.has(key)) chkOpenMemos.delete(key); else chkOpenMemos.add(key);
+          chkRenderGroups();
+          if (window.lucide) lucide.createIcons();
+          if (chkOpenMemos.has(key)) {
+            const ta = mount.querySelector(`textarea[data-memo-input="${key}"]`);
+            if (ta) {
+              ta.focus();
+              ta.setSelectionRange(ta.value.length, ta.value.length);
+            }
+          }
+        });
+
+        // 항목별 메모 입력 → 즉시 저장 + 미리보기 갱신
+        mount.addEventListener('input', (e) => {
+          const ta = e.target.closest('textarea[data-memo-input]');
+          if (!ta) return;
+          const item = chkActive();
+          if (!item) return;
+          const key = ta.getAttribute('data-memo-input');
+          const val = ta.value.slice(0, CHK_MEMO_MAX);
+          const notes = chkNotes(item);
+          if (val.trim()) notes[key] = val; else delete notes[key];
+          item.at = Date.now();
+          chkSave();
+          chkUpdateMemoStat();
+          const box = ta.closest('[data-chk-item]');
+          if (box) {
+            const dot = box.querySelector('[data-memo-dot]');
+            if (dot) dot.classList.toggle('hidden', !val.trim());
+            const cnt = box.querySelector('[data-memo-count]');
+            if (cnt) cnt.textContent = String(val.length);
+            const prev = box.querySelector('[data-memo-preview]');
+            const prevText = box.querySelector('[data-memo-preview-text]');
+            if (prevText) prevText.textContent = val;
+            if (prev) {
+              const show = !!val.trim() && !chkOpenMemos.has(key);
+              prev.classList.toggle('hidden', !show);
+              prev.classList.toggle('flex', show);
+            }
+          }
         });
       });
 
@@ -3323,11 +3340,13 @@
         const item = chkActive();
         if (!item) return;
         const label = (item.name || '').trim() || '이 물건';
-        if (!window.confirm(`"${label}"의 체크와 메모를 모두 지울까요?`)) return;
+        if (!window.confirm(`"${label}"의 체크·항목 메모·특이사항 메모를 모두 지울까요?`)) return;
         item.checks = {};
+        item.notes = {};
         item.memo = '';
         item.at = Date.now();
         memoEl.value = '';
+        chkOpenMemos.clear();
         chkSave();
         chkRenderAll();
         showToast('이 물건의 체크·메모를 초기화했습니다.', 1800);
@@ -3344,7 +3363,6 @@
       loadStateFromStorage();
       syncInputsFromScenario();
       calculateAndRender();
-      calcVatTab();
       initSettleCalc();
       initChecklist();
       initShortMode();
