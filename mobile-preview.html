@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모바일 미리보기</title>
+<style>
+  html, body { margin: 0; background: #0f172a; }
+  body { display: flex; justify-content: center; }
+  iframe { border: 0; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<iframe id="pv" src="./" title="모바일 미리보기"></iframe>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = Math.max(280, Math.min(600, Number(q.get('w')) || 375));
+  const h = Math.max(400, Math.min(4000, Number(q.get('h')) || 1400));
+  const f = document.getElementById('pv');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+</script>
+</body>
+</html>
