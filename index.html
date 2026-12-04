@@ -3231,6 +3231,8 @@
       const memoEl = document.getElementById('chk-memo');
       if (item && nameEl && nameEl.value !== item.name) nameEl.value = item.name || '';
       if (item && memoEl && memoEl.value !== item.memo) memoEl.value = item.memo || '';
+      const saved = document.getElementById('chk-saved');
+      if (saved && (!item || !item.memo)) saved.textContent = '입력하면 자동 저장됩니다 · 이 기기 브라우저에만';
       chkUpdateProgress();
       if (window.lucide) lucide.createIcons();
     }
