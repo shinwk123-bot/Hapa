@@ -1233,6 +1233,25 @@
     </section>
     <!-- SUBTAB E: 부동산·경제 뉴스 (3시간마다 자동 업데이트) -->
     <section id="subtab-news" class="space-y-4">
+      <!-- 오늘의 명언 (KST 날짜 시드로 매일 1개 자동 선택) -->
+      <div id="daily-quote-card" class="card-soft relative overflow-hidden rounded-2xl border-l-4 border-l-indigo-500 px-4 py-3 sm:px-5 sm:py-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-0.5 text-[10px] font-extrabold text-indigo-700">💬 오늘의 명언</span>
+              <span id="quote-date" class="text-[10px] font-semibold text-slate-400 tabular-nums"></span>
+            </div>
+            <p id="quote-text" class="mt-1.5 text-[13px] font-bold leading-snug text-slate-800 sm:text-sm"></p>
+            <p id="quote-author" class="mt-1 text-[11px] font-semibold text-slate-500"></p>
+          </div>
+          <button id="btn-next-quote" type="button" title="다른 명언 보기" aria-label="다른 명언 보기"
+            class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-50 active:scale-95">
+            <i data-lucide="refresh-cw" class="h-3 w-3"></i>
+            <span class="hidden sm:inline">다른 명언</span>
+          </button>
+        </div>
+      </div>
+
       <div class="card-soft rounded-2xl p-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -2211,6 +2230,121 @@
       syncInputsFromScenario();
       calculateAndRender();
       showToast('모든 입력 내역이 기본값으로 초기화되었습니다.');
+    });
+
+    /* ── 오늘의 명언: KST 날짜를 시드로 하루 1개 고정, 버튼으로 넘겨보기 ── */
+    const QUOTE_LIST = [
+      { t: '가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워지라.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '주식시장은 인내심 없는 사람의 돈을 인내심 있는 사람에게 옮기는 장치다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '20년을 보유할 생각이 아니라면, 20분도 보유하지 마라.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '규칙 1: 절대 돈을 잃지 마라. 규칙 2: 규칙 1을 잊지 마라.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '명성을 쌓는 데는 20년이 걸리지만, 무너뜨리는 데는 5분이면 충분하다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '지금까지 할 수 있는 최고의 투자는 자기 자신에 대한 투자다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '주식을 산다는 것은 그 회사의 한 조각을 사는 것이다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '위험은 주가가 오르내리는 데서 오지 않는다. 자신이 무엇을 하는지 모르는 데서 온다.', a: '워런 버핏 (Warren Buffett)' },
+      { t: '복리를 이해하는 사람은 이자를 받고, 이해하지 못하는 사람은 이자를 낸다.', a: '찰리 멍거 (Charlie Munger)' },
+      { t: '위대한 기업을 적당한 가격에 사는 것이, 적당한 기업을 위대한 가격에 사는 것보다 훨씬 낫다.', a: '찰리 멍거 (Charlie Munger)' },
+      { t: '거꾸로 생각하라. 항상 거꾸로 생각하라.', a: '찰리 멍거 (Charlie Munger)' },
+      { t: '단기적으로 시장은 투표기계지만, 장기적으로는 무게를 재는 저울이다.', a: '벤저민 그레이엄 (Benjamin Graham)' },
+      { t: '투자자의 가장 큰 문제이자 최악의 적은 자기 자신이다.', a: '벤저민 그레이엄 (Benjamin Graham)' },
+      { t: '투자의 핵심은 안전마진, 곧 한눈에 봐도 싸다는 확신이다.', a: '벤저민 그레이엄 (Benjamin Graham)' },
+      { t: '주식시장에서는 2+2가 4가 아니라 5가 되기도 하고 3이 되기도 한다.', a: '앙드레 코스톨라니 (André Kostolany)' },
+      { t: '대중은 언제나 틀린다. 모두가 사면 팔고, 모두가 팔면 사라.', a: '앙드레 코스톨라니 (André Kostolany)' },
+      { t: '당신이 아는 것에 투자하라.', a: '피터 린치 (Peter Lynch)' },
+      { t: '조정을 예상하려다 잃는 돈이, 조정으로 잃는 돈보다 훨씬 많다.', a: '피터 린치 (Peter Lynch)' },
+      { t: '“이번에는 다르다”는 말은 영어에서 가장 값비싼 네 단어다.', a: '존 템플턴 (John Templeton)' },
+      { t: '시장은 당신이 버틸 수 있는 기간보다 더 오래 비이성적일 수 있다.', a: '존 메이너드 케인스 (John Maynard Keynes)' },
+      { t: '새로운 아이디어를 만드는 것보다, 낡은 아이디어에서 벗어나는 것이 더 어렵다.', a: '존 메이너드 케인스 (J. M. Keynes)' },
+      { t: '장기적으로 우리는 모두 죽는다.', a: '존 메이너드 케인스 (J. M. Keynes)' },
+      { t: '고통 + 성찰 = 진전.', a: '레이 달리오 (Ray Dalio)' },
+      { t: '돈은 앉아서 버는 것이다. 끊임없이 사고파는 것이 아니다.', a: '제시 리버모어 (Jesse Livermore)' },
+      { t: '맞았을 때 얼마나 버는지가, 틀렸을 때 얼마나 잃는지보다 중요하다.', a: '조지 소로스 (George Soros)' },
+      { t: '위험은 변동성이 아니라, 영구적으로 돈을 잃을 가능성이다.', a: '하워드 막스 (Howard Marks)' },
+      { t: '부동산의 가치는 위치, 위치, 그리고 또 위치다.', a: '해럴드 새뮤얼 경 (Lord Harold Samuel)' },
+      { t: '우리가 저녁을 먹을 수 있는 것은 정육점 주인과 빵집 주인의 자비심이 아니라, 그들의 이기심 덕분이다.', a: '애덤 스미스 (Adam Smith)' },
+      { t: '세상에 공짜 점심은 없다.', a: '밀턴 프리드먼 (Milton Friedman)' },
+      { t: '운명은 용감한 사람을 이끌고, 겁쟁이를 끌고 간다.', a: '세네카 (Seneca)' },
+      { t: '인생이 짧은 것이 아니라, 우리가 인생을 짧게 만드는 것이다.', a: '세네카 (Seneca)' },
+      { t: '우리는 반복하는 행동이 곧 우리 자신이다. 탁월함은 행동이 아니라 습관이다.', a: '아리스토텔레스 (Aristoteles)' },
+      { t: '아는 것을 안다 하고, 모르는 것을 모른다 하는 것이 곧 앎이다.', a: '공자 (孔子)' },
+      { t: '세 사람이 길을 가면 그중에 반드시 나의 스승이 있다.', a: '공자 (孔子)' },
+      { t: '배우고 때때로 익히면 어찌 기쁘지 않으랴.', a: '공자 (孔子)' },
+      { t: '천 리 길도 발밑에서 시작된다.', a: '노자 (老子)' },
+      { t: '남을 아는 사람은 지혜롭고, 자신을 아는 사람은 밝다.', a: '노자 (老子)' },
+      { t: '적을 알고 나를 알면 백 번 싸워도 위태롭지 않다.', a: '손자 (孫子)' },
+      { t: '싸우지 않고 이기는 것이 가장 잘 이기는 것이다.', a: '손자 (孫子)' },
+      { t: '필사즉생 필생즉사. 죽으려 하면 살고, 살려 하면 죽는다.', a: '이순신' },
+      { t: '하루라도 책을 읽지 않으면 입에 가시가 돋는다.', a: '안중근' },
+      { t: '나는 우리나라가 세계에서 가장 아름다운 나라가 되었으면 한다.', a: '김구' },
+      { t: '시련은 있어도 실패는 없다.', a: '정주영' },
+      { t: '세계는 넓고 할 일은 많다.', a: '김우중' },
+      { t: '절대로, 절대로, 절대로 포기하지 마라.', a: '윈스턴 처칠 (Winston Churchill)' },
+      { t: '천재는 1퍼센트의 영감과 99퍼센트의 노력이다.', a: '토머스 에디슨 (Thomas Edison)' },
+      { t: '실패한 것이 아니다. 작동하지 않는 방법을 1만 가지 발견했을 뿐이다.', a: '토머스 에디슨 (Thomas Edison)' },
+      { t: '상상력은 지식보다 중요하다.', a: '알베르트 아인슈타인 (Albert Einstein)' },
+      { t: '내가 더 멀리 보았다면, 거인의 어깨 위에 서 있었기 때문이다.', a: '아이작 뉴턴 (Isaac Newton)' },
+      { t: '당신의 시간은 한정되어 있다. 다른 사람의 인생을 사는 데 낭비하지 마라.', a: '스티브 잡스 (Steve Jobs)' },
+      { t: '나는 9000개의 슛을 놓쳤고 300경기를 졌다. 그런데도 나는 성공했다.', a: '마이클 조던 (Michael Jordan)' },
+      { t: '퍽이 있는 곳이 아니라, 퍽이 갈 곳으로 스케이트를 타라.', a: '웨인 그레츠키 (Wayne Gretzky)' },
+      { t: '일이 다 끝나기 전까지는 항상 불가능해 보인다.', a: '넬슨 만델라 (Nelson Mandela)' },
+      { t: '시간은 돈이다.', a: '벤저민 프랭클린 (Benjamin Franklin)' },
+      { t: '준비하지 않는 것은 실패를 준비하는 것이다.', a: '벤저민 프랭클린 (Benjamin Franklin)' },
+      { t: '1페니를 아끼는 것이 1페니를 버는 것이다.', a: '벤저민 프랭클린 (Benjamin Franklin)' },
+      { t: '측정할 수 없으면 관리할 수 없다.', a: '피터 드러커 (Peter Drucker)' },
+      { t: '하지 않아도 될 일을 효율적으로 하는 것만큼 쓸모없는 일은 없다.', a: '피터 드러커 (Peter Drucker)' },
+      { t: '가장 먼저 해야 할 일을 가장 먼저 하라.', a: '스티븐 코비 (Stephen Covey)' },
+      { t: '작은 일들이 큰 일을 만든다.', a: '존 우든 (John Wooden)' },
+      { t: '길이 있는 곳으로 가지 말고, 길이 없는 곳으로 가서 흔적을 남겨라.', a: '랄프 왈도 에머슨 (R. W. Emerson)' },
+      { t: '혼자서는 할 수 있는 일이 적지만, 함께하면 많은 일을 할 수 있다.', a: '헬렌 켈러 (Helen Keller)' },
+      { t: '배우기를 멈추는 사람은 늙은 것이다. 스무 살이든 여든 살이든.', a: '헨리 포드 (Henry Ford)' }
+    ];
+
+    function kstDateKey() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (_) {
+        const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        const p = (n) => String(n).padStart(2, '0');
+        return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
+      }
+    }
+    function quoteHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    const QUOTE_DATE_KEY = kstDateKey();
+    const QUOTE_BASE_INDEX = quoteHash(QUOTE_DATE_KEY) % QUOTE_LIST.length;
+    let quoteOffset = 0;
+
+    function renderQuote() {
+      const q = QUOTE_LIST[(QUOTE_BASE_INDEX + quoteOffset) % QUOTE_LIST.length];
+      const textEl = document.getElementById('quote-text');
+      const authorEl = document.getElementById('quote-author');
+      const dateEl = document.getElementById('quote-date');
+      if (!textEl || !q) return;
+      textEl.style.transition = 'opacity .18s ease';
+      textEl.style.opacity = '0';
+      setTimeout(() => {
+        textEl.textContent = q.t;
+        authorEl.textContent = '— ' + q.a;
+        textEl.style.opacity = '1';
+      }, 120);
+      if (dateEl && !dateEl.textContent) {
+        const [yy, mm, dd] = QUOTE_DATE_KEY.split('-').map(Number);
+        const wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay()];
+        dateEl.textContent = `${mm}월 ${dd}일 (${wd})`;
+      }
+    }
+
+    document.getElementById('btn-next-quote').addEventListener('click', () => {
+      quoteOffset = (quoteOffset + 1) % QUOTE_LIST.length;
+      renderQuote();
     });
 
     const DEFAULT_NEWS = [
@@ -3374,6 +3508,7 @@
       initSettleCalc();
       initChecklist();
       initShortMode();
+      renderQuote();
       renderNews();
       tryLoadDailyNews(false);
     });
