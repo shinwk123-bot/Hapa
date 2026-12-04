@@ -1,7 +1,184 @@
 {
-  "updated_at": "2026.12.04 21:57 KST",
+  "updated_at": "2026.12.04 23:53 KST",
   "count": 40,
+  "digest": {
+    "generated_at": "2026.12.04 23:53 KST",
+    "total": 40,
+    "keywords": [
+      {
+        "word": "재건축",
+        "count": 8
+      },
+      {
+        "word": "분양",
+        "count": 7
+      },
+      {
+        "word": "아파트",
+        "count": 6
+      },
+      {
+        "word": "전월세",
+        "count": 6
+      },
+      {
+        "word": "금리",
+        "count": 5
+      }
+    ],
+    "sections": [
+      {
+        "key": "market",
+        "label": "매매·시세",
+        "title": "경기도 전월세 매물 1년 새 급감 전셋값·월셋값 동반 상승 세입자 부담...",
+        "summary": "보고서에 따르면 도내 아파트 전세 매물은 1년 전보다 33% 감소했으며, 월세 매물도 올해 초보다 43% 줄었다…",
+        "url": "https://www.ekn.kr/web/view.php?key=20261204020028971",
+        "source": "네이버 뉴스",
+        "count": 6
+      },
+      {
+        "key": "supply",
+        "label": "정비·청약",
+        "title": "올 재건축 최대어 '반포124' … 분양가 평당 9768만원 확정",
+        "summary": "재건축 최대어로 꼽히는 서울 서초구 '디에이치반포124'의 분양가가 3.3㎡당 9768만원으로 책정됐다.",
+        "url": "https://n.news.naver.com/mnews/article/009/0005773636?sid=101",
+        "source": "네이버 뉴스",
+        "count": 14
+      },
+      {
+        "key": "rent",
+        "label": "전월세",
+        "title": "경기도, 전세 매물 1년 새 33% 감소…전월세 가격 동반 상승",
+        "summary": "경기도 내 아파트 전세 매물이 1년 전보다 33% 줄고 월세 매물도 연초 대비 43% 감소한 것으로 나타났다…",
+        "url": "https://www.newstnt.com/news/articleView.html?idxno=732385",
+        "source": "네이버 뉴스",
+        "count": 7
+      },
+      {
+        "key": "auction",
+        "label": "경매·투자",
+        "title": "한우 부분육 온라인 경매 시작…품질정보 보고 필요한 부위만 입찰",
+        "summary": "한우를 부분육 단위로 나눠 등급판정·이력·영상정보를 확인한 뒤 온라인으로 입찰하는 경매 가 시작됐다.",
+        "url": "https://www.youngnong.co.kr/news/articleView.html?idxno=72408",
+        "source": "네이버 뉴스",
+        "count": 2
+      },
+      {
+        "key": "rate",
+        "label": "금리·대출",
+        "title": "시장 금리 뛰자 리츠도 '긴장'…내년 대출 갈아타기 '비상'",
+        "summary": "특히 기존 대출금리 보다 높은 수준에 자금을 다시 조달해야 하는 리츠는 이자비용 증가와 배당 여력 위축을 피하기 어려울 전망이다.",
+        "url": "https://n.news.naver.com/mnews/article/018/0006420534?sid=101",
+        "source": "네이버 뉴스",
+        "count": 7
+      }
+    ]
+  },
   "articles": [
+    {
+      "title": "한우 부분육 온라인 경매 시작…품질정보 보고 필요한 부위만 입찰",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "한우를 부분육 단위로 나눠 등급판정·이력·영상정보를 확인한 뒤 온라인으로 입찰하는 경매 가 시작됐다. 구매자가 경매 장을 방문하거나 축산물을 경매 장으로 옮길 필요 없이 거래하고, 낙찰된 부분육은 구매처로 직접...",
+      "url": "https://www.youngnong.co.kr/news/articleView.html?idxno=72408"
+    },
+    {
+      "title": "미 11월 일자리 6000명 줄었다…고용 둔화에도 금리 인상 전망 유지",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "다만 예상 밖의 고용 감소에도 이달 기준금리 인상 전망은 유지됐다.미 노동부 노동통계국(BLS)은 4일(현지시간) 11월 비농업 부문 고용이 전월 대비 6000명 감소했다고 밝혔다. 이는 로이터통신이 집계한 시장...",
+      "url": "https://news.mtn.co.kr/article/2026120423221375024"
+    },
+    {
+      "title": "경기도 전월세 매물 1년 새 급감 전셋값·월셋값 동반 상승 세입자 부담...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "보고서에 따르면 도내 아파트 전세 매물은 1년 전보다 33% 감소했으며, 월세 매물도 올해 초보다 43% 줄었다.... 특히 아파트 전셋값은 평균 7.6% 올랐다. 지역별로는 광명 16.9%, 하남 14.7%, 화성 12.8%, 구리 12.1% 등 서",
+      "url": "https://www.ekn.kr/web/view.php?key=20261204020028971"
+    },
+    {
+      "title": "한국 부동산 마케팅협회ㆍ 부동산 분석학회, ‘사랑의 연탄’ 3000장 나눔",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "한국 부동산 마케팅협회는 한국 부동산 분석학회와 함께 지난 1일 서울 노원구 상계동 일대에서 ‘2026 사랑의 연탄 나눔’ 봉사활동을 했다고 4일밝혔다. 두 단체가 공동 주최한 이번 나눔에는 연탄 3000장이 쓰였다....",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612042256313500083"
+    },
+    {
+      "title": "부동산 ·상속 분야 옆집이 내 땅을 침범했다면?",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "그렇게 돌고 돌아 결국 타이틀과 부동산 을 전문으로 하는 필자에게까지 오게 된 것이다. 그런데 이야기를... 타이틀 보험은 부동산 의 소유권과 관련된 위험으로부터 소유주를 보호하는 보험이다. 자동차 보험이나 주택...",
+      "url": "https://www.koreatimes.com/article/11633980?utm_source=naver"
+    },
+    {
+      "title": "美 11월 고용 '깜짝 감소'…8~9일 연준 금리 인상 경로 안갯속",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "오는 8~9일(현지시간) 열리는 연방준비제도(Fed·연준)의 12월 연방공개시장위원회(FOMC) 정례회의를 코앞에 두고 '고용 충격'이 발생하면서, 기준금리 인상을 유력하게 점치던 시장의 통화정책 시나리오에 중대한...",
+      "url": "https://n.news.naver.com/mnews/article/469/0000969627?sid=104"
+    },
+    {
+      "title": "진성 “아내 처음엔 마음에 안 들었다”…별장에 아파트 ·현금까지? ('전...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "처음 만났을 때는 아내가 마음에 들지 않았지만 친구를 통해 별장과 아파트 는 물론 현금도 있다는 이야기를... 별장과 아파트 이야기로 웃음을 안겼던 진성의 결혼 비화는 결국 돈으로는 살 수 없는 부부의 정을 보여줬다.",
+      "url": "https://m.entertain.naver.com/article/445/0000495990"
+    },
+    {
+      "title": "[속보] 미국 11월 실업률 4.0%·비농업 고용 6000명 감소… 금리 전망 변...",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "시장의 관심은 이번 고용지표 발표 이후 연준의 기준금리 경로를 둘러싼 기대감이 어떻게 변화할지에 모아진다. 특히 주말을 앞두고 발표된 이번 고용지표가 뉴욕증시뿐 아니라 다음 주 국내 증시와 외환시장...",
+      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=633449"
+    },
+    {
+      "title": "압구정 재건축 10조 시대 연 현대건설, '압구정 현대' 부활 본격화",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "현대건설은 압구정 아파트 지구 특별계획구역3 재건축정비사업조합과 공사도급계약을 체결했다고 4일... 압구정3구역 재건축사업은 서울 강남구 압구정동 일대 현대 아파트 1~7차와 10·13·14차, 대림빌라트 등을 새로 짓는...",
+      "url": "http://www.00news.co.kr/news/articleView.html?idxno=108649"
+    },
+    {
+      "title": "아파트 관리비 33조 원 시대…추적60분, 관리비 횡령·입찰 담합 실태 추...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "매달 입주민들이 납부하는 아파트 관리비가 불투명한 회계 처리와 각종 비리 의혹으로 논란이 되고 있다. 전국 아파트 관리비 규모가 33조 원에 이르는 가운데, 관리비 사용을 둘러싼 입주민과 관리사무소 간 갈등은...",
+      "url": "https://www.lecturernews.com/news/articleView.html?idxno=214954"
+    },
+    {
+      "title": "아파트 입주민 권익 향상 결의대회 열려",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "울산시 아파트 입주자대표회의연합회는 오늘(4일) 남구청 대강당에서 아파트 입주자 대표와 주민 등 500여 명이 참석한 가운데 정기총회와 결의대회를 열었습니다.",
+      "url": "https://n.news.naver.com/mnews/article/056/0012307349?sid=102"
+    },
+    {
+      "title": "[데일리 Talk] 대규모 단지 아파트 , 계속 프리미엄일까",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "김선민기자(smkim@skyedaily.com) 기사입력 2026-12-04 22:08:48 ▲ 김선민 정치경제부 기자 아파트 를 고를 때 ‘몇... 반대로, 가구 수가 적은 ‘나홀로 아파트 ’는 상대적 선호도가 낮다. 최근에도 대단지 선호가 뚜렷하다",
+      "url": "https://m.skyedaily.com/news_view.html?ID=315534"
+    },
+    {
+      "title": "현대건설, 5조5462억원 규모 압구정3구역 재건축 본격화 ... 5,175세대 규...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "현대건설은 4일 압구정 아파트 지구 특별계획구역3 재건축정비사업조합과 공사도급계약을 체결했다고... 압구정3구역 재건축은 서울 강남구 압구정동 일대 현대 아파트 1~7차와 10·13·14차, 대림빌라트 등을 대상으로...",
+      "url": "http://www.worktoday.co.kr/news/articleView.html?idxno=93224"
+    },
     {
       "title": "[Editorial-우리 생각엔…] 카운트다운 시작된 주택 양도세 시한폭탄",
       "source": "네이버 뉴스",
@@ -87,39 +264,15 @@
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Fri, 04 Dec 2026",
-      "summary": "압구정 현대 아파트 를 처음 지었던 시공사로서 반세기 만에 핵심 구역의 재건축을 맡아 역사와 상징성을 계승한 대규모 브랜드타운을 조성한다는 구상이다. 현대건설은 압구정 아파트 지구 특별계획구역3...",
+      "summary": "압구정3구역 재건축 정비사업조합장이 4일 공사도급계약을 체결한 뒤 기념촬영을 하고 있다. [사진 = 현대건설] 현대건설이 국내 도시정비사업 사상 최대 규모인 압구정3구역 재건축 사업의 공사도급계약을 체결했다....",
       "url": "https://www.apnews.kr/news/articleView.html?idxno=3053836"
-    },
-    {
-      "title": "7조8천억원 규모 美 은행 파산...고금리· 아파트 대출 부실 직격탄",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "따른 아파트 담보대출 부실이 자리하고 있다는 분석이 나왔다. 하나증권은 4일 보고서를 통해 유나이티드 피델리티은행의 폐쇄 원인으로 아파트 담보대출 부실을 지목했다. 하민호 하나증권 연구원에 따르면 지난...",
-      "url": "https://www.ppss.kr/news/articleView.html?idxno=324783"
-    },
-    {
-      "title": "배달 오토바이 못 들어오게 한 강남 아파트 … 배달노조, 결국 다음 주부...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "서울 강남구의 한 아파트 에서 불거진 배달 오토바이 출입 제한 논란이 배달노조의 단체행동으로 이어지게 됐다. 배달 기사들이 주문받은 음식을 아파트 입구까지 가져간 뒤 배달 플랫폼에 공식적인 조치를 요구하는...",
-      "url": "https://www.wikitree.co.kr/articles/1180499"
-    },
-    {
-      "title": "마트 쇼핑카트 끌고와 아파트 단지에 줄줄이…“이래도 되나”",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "서울 영등포구의 한 아파트 단지에 주민들이 무단으로 반출한 대형마트 쇼핑카트 여러 대가 방치돼 있는 모습이 포착돼 비판이 나오고 있다. 지난 3일 온라인 커뮤니티 보배드림에는 아파트 단지 내부에 놓인 쇼핑카트...",
-      "url": "https://n.news.naver.com/mnews/article/020/0003767538?sid=102"
     },
     {
       "title": "현대건설, 5조 5462억 압구정3구역 재건축 계약",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Fri, 04 Dec 2026",
-      "summary": "현대건설은 4일 압구정 아파트 지구 특별계획구역3 재건축정비사업조합과 공사도급계약을 체결했다고... 압구정3구역 재건축은 압구정동 현대 아파트 1~7차와 10·13·14차, 대림빌라트 등 기존 3934가구를 지하 7층~지상...",
+      "summary": "현대건설이 서울 강남구 압구정3구역 재건축 조합과 5조 5462억원 규모의 공사도급계약을 맺었다. 국내 단일 도시정비사업 기준 역대 최대 공사비다. 현대건설은 4일 압구정아파트지구 특별계획구역3 재건축 정비사업조...",
       "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55560"
     },
     {
@@ -131,28 +284,12 @@
       "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/04/2026120450318.html"
     },
     {
-      "title": "롯데건설, '서초 롯데캐슬 아트팰리스' 분양 개시…146세대 일반분양",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "롯데건설이 서울 서초동에 준공을 마친 아파트 '서초 롯데캐슬 아트팰리스'의 분양을 시작했다.... 롯데건설 관계자는 이 단지가 분양가상한제를 적용받는 소형 신축 아파트 이며 계약 후 두 달 안에 입주할 수...",
-      "url": "https://www.tournews21.com/news/articleView.html?idxno=149903"
-    },
-    {
       "title": "‘디에이치 반포124’ 일반분양가 평당 9768만 원 확정…분상제 역대 최...",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Fri, 04 Dec 2026",
       "summary": "현대건설 제공 서울 서초구 반포주공1단지 1·2·4주구를 재건축 하는 ‘디에이치 반포124’의 일반분양가가 3.3㎡당 9768만 원으로 확정됐다. 이는 분양가상한제 적용 단지 가운데 역대 최고 수준이다. 4일 건설업계에...",
       "url": "https://n.news.naver.com/mnews/article/022/0004180584?sid=101"
-    },
-    {
-      "title": "정주리, 다둥이 청약으로 마련한 43평 집 공개",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "개그우먼 정주리가 다자녀 특별공급 청약에 당첨돼 마련한 43평형 아파트 를 공개하며 다섯 아들과 함께... 이에 정주리는 \"이거 하나 때문에 청약을 썼다\"라며 해당 아파트 에 청약을 신청하게 된 이유를 밝혔다....",
-      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16293583"
     },
     {
       "title": "[이슈체크] 서울 집값 95주 만에 하락... 李 대통령 부동산 정책 통했나...",
@@ -163,11 +300,11 @@
       "url": "https://n.news.naver.com/mnews/article/374/0000547747?sid=101"
     },
     {
-      "title": "신협, 신용도·소득별 맞춤 신용대출 3종 출시",
+      "title": "신협, 신용도·소득별 맞춤 신용 대출 3종 출시",
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Fri, 04 Dec 2026",
-      "summary": "출시 시점 기준 금리 는 일반 신용대출이 최저 연 4.95%, 마이너스대출이 최저 연 5.15%다. 모든 취급 조합이 같은 금리 산정 기준을 적용하며, 심사와 승인은 비대면으로 자동 처리한다. 온채움과 라이트온은 신협 모바일 앱...",
+      "summary": "대출금리 는 2026년 하반기 중금리 대출 금리 상한인 연 8.97% 이내다. 대출한도는 최대 3천만원이며, 대출기간은 기한 연장을 포함해 최대 5년이다. 신협 영업점에서 신청할 수 있다. ◆ 온채움, 저소득·중신용 근로자에...",
       "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55558"
     },
     {
@@ -187,22 +324,6 @@
       "url": "https://www.onews.tv/news/articleView.html?idxno=293258"
     },
     {
-      "title": "블랙아웃 기간인데…트럼프, 워시 통화 공개하며 금리 인하 압박",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "최근 미국에서 성장과 고용 등 경기지표가 호조를 나타내면서 이달 미 연방준비제도(Fed·연준)의 기준금리 인상 가능성을 더욱 높이고 있다. 그러나 도널드 트럼프 미국 대통령은 경제가 좋을 때 금리를 높이는 것은...",
-      "url": "https://n.news.naver.com/mnews/article/011/0004689620?sid=104"
-    },
-    {
-      "title": "잠재성장률 2.3%로 상향…OECD “돈 더 풀면 물가· 금리 부담” 경고",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "OECD는 한국은행이 2026년 11월 기준 3.25%인 기준금리 를 2027년 말까지 0.25%포인트 더 높일 것으로 예상했는데 물가가 오르면 여기서 추가 인상이 예상된다고 지적했다. 성장세가 강해지는 가운데 물가도 목표 수준을...",
-      "url": "https://n.news.naver.com/mnews/article/011/0004689618?sid=101"
-    },
-    {
       "title": "AI 부정시험자 발각으로 불신의 골만 깊어진 공인중개사 시험…' 전세 사...",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -215,16 +336,8 @@
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Fri, 04 Dec 2026",
-      "summary": "최근 시장금리 상승세는 기준금리 인상 폭을 웃돌고 있다. 국고채 3년물 금리는 작년에 최저 약 2.3%였는데 이날 오전 약 3.8%로 1.5%포인트(p) 올랐다. 국고채 5년물 금리는 작년에 최저 2.5%였는데 이날 오전 약 3.9...",
+      "summary": "특히 기존 대출금리 보다 높은 수준에 자금을 다시 조달해야 하는 리츠는 이자비용 증가와 배당 여력 위축을 피하기 어려울 전망이다. 코람코라이프인프라리츠, 내년 만기 대출 비중 67% 4일 NH투자증권 리서치본부에...",
       "url": "https://n.news.naver.com/mnews/article/018/0006420534?sid=101"
-    },
-    {
-      "title": "[매일 금리 ·환율 브리핑] 12월 4일, 콜 금리 (1일) 금리 상승",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "0원) 콜금리(1일) 금리 상승은 단기 기준 금리 에 오름세 신호로 작용할 수 있다. 다만 실제 반영까지는 시차가 있어 은행별 공시 금리를 함께 확인할 필요가 있다. (자료=한국은행 ECOS · 12월 4일...",
-      "url": "http://www.dailypop.kr/news/articleView.html?idxno=105425"
     },
     {
       "title": "HUG, 부산 강서구 미분양관리지역 유지…경남 거제시 신규 지정",
@@ -239,7 +352,7 @@
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Fri, 04 Dec 2026",
-      "summary": "■ 설홍기 교수 (이하 설홍기) : 네, 안녕하세요 ◆ 최정민 : 한국은행이 지난달 26일 기준금리 를 연 3%에서 3.25%로 올렸습니다. 7월, 8월에 이어 올해 들어 세 번째 인상인데요. 10월 동결 때 교수님께서 마침표가 아니라...",
+      "summary": "변동형 주택담보 대출 금리 는 올랐는데, 고정형 금리는 은행채 5년물 금리가 떨어지면서 10월 초보다 0.6% 정도 내려왔습니다. 물론 이 계산이 늘 맞는 건 아닙니다. 물가가 끝내 안 잡히면 짧은 금리와 긴 금리가 같이...",
       "url": "https://n.news.naver.com/mnews/article/056/0012307144?sid=101"
     },
     {
@@ -267,14 +380,6 @@
       "url": "https://www.cctoday.co.kr/news/articleView.html?idxno=2241563"
     },
     {
-      "title": "‘비트코인=디지털 금’ 신뢰 흔들...美 금리 인상 땐 약세 길어질 듯",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "시장에서는 미국 연방준비제도(Fed·연준)가 8~9일(현지 시간) 열리는 올해 마지막 연방공개시장위원회(FOMC)에서 기준금리 를 추가로 인상할 가능성이 높다고 보고 있다. 시카고상품거래소(CME) 페드워치에 따르면 이달...",
-      "url": "https://n.news.naver.com/mnews/article/011/0004689606?sid=101"
-    },
-    {
       "title": "건설경기 침체에도 공사비 4.5% 상승…주택 착공·분양 부담 커져",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -289,111 +394,6 @@
       "date": "Fri, 04 Dec 2026",
       "summary": "경기도 아파트 전세 매물이 1년 새 33% 줄고 전셋값과 월셋값이 함께 오르면서 세입자 부담이 커지고 있는 것으로 나타났습니다. 경기도와 경기연구원 보고서에 따르면 지난 1년간 도내 주택 전셋값은 5.7% 올랐고...",
       "url": "https://www.obsnews.co.kr/news/articleView.html?idxno=1546021"
-    },
-    {
-      "title": "野 \"임웅순, 잠실 장모집 공짜 거주…고덕아파트는 임대\"",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "임웅순 외교부 장관 후보자가 서울 잠실의 장모 집에 월세 를 내지 않고 거주하며, 배우자 명의 아파트는 임대를 주고 있다는 의혹이 제기됐습니다. 국회 외통위 소속 국민의힘 김대식 의원은 오늘(4일) \"임 후보자 부부가...",
-      "url": "https://n.news.naver.com/mnews/article/422/0000933085?sid=100"
-    },
-    {
-      "title": "경기도 아파트 전세 매물 지난해보다 33% 감소...서울 대비 2배",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "경기도 내 아파트 전세 매물이 줄고 전셋값이 집값보다 오르면서 세입자들의 주거비 압박이 커지고... [기자] 경기연구원이 발간한 '2026 경기 주택정책 브리프' 제2호에 따르면, 도내 아파트 전세 매물은 1년 전보다 33...",
-      "url": "https://news.ifm.kr/news/articleView.html?idxno=486430"
-    },
-    {
-      "title": "공공임대 예산 30조 원 시대, 증가분 70%는 보편형에 : 참여연대 \"취약계...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "그러나 내년도 예산에는 건설형 4조7천억 원, 매입형 5천4백억 원, 전세 형 9천억 원 등 총 6조2천억 원가량이 편성됐다. 참여연대는 기존 공공임대주택의 소득 기준을 초과하는 계층의 입주 수요가 불분명한 데다가 별도의...",
-      "url": "https://www.huffingtonpost.kr/article/262695"
-    },
-    {
-      "title": "[부동산 책임론] 정부-오세훈, 네 탓 공방",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "대한 전세 대출 제한 조치를 두고 \"투기 억제라는 정책 목적이 정당하더라도 국민의 기본권 제한은 최소한에 그쳐야 한다\"며 전면 철회를 촉구했다. 김 부대표가 우려한 것은 해당 규제가 전세 시장에 미칠 부작용이다....",
-      "url": "https://www.sisaweek.com/news/articleView.html?idxno=239367"
     }
-  ],
-  "digest": {
-    "generated_at": "2026.12.04 21:57 KST",
-    "total": 40,
-    "keywords": [
-      {
-        "word": "분양",
-        "count": 8
-      },
-      {
-        "word": "아파트",
-        "count": 7
-      },
-      {
-        "word": "금리",
-        "count": 7
-      },
-      {
-        "word": "재건축",
-        "count": 6
-      },
-      {
-        "word": "전월세",
-        "count": 6
-      }
-    ],
-    "sections": [
-      {
-        "key": "market",
-        "label": "매매·시세",
-        "title": "대구 아파트 전세가격 20주 연속 상승",
-        "summary": "한국 부동산 원에 따르면 지난달(11월) 30일 기준 대구의 아파트 전세가격은 한 주 전보다 0.06% 올랐지만 매매가격은 0.01% 내렸습니다.",
-        "url": "https://www.tbc.co.kr/news/view?pno=20261204084353AE09605&id=214178",
-        "source": "네이버 뉴스",
-        "count": 6
-      },
-      {
-        "key": "supply",
-        "label": "정비·청약",
-        "title": "올 재건축 최대어 '반포124' … 분양가 평당 9768만원 확정",
-        "summary": "재건축 최대어로 꼽히는 서울 서초구 '디에이치반포124'의 분양가가 3.3㎡당 9768만원으로 책정됐다.",
-        "url": "https://n.news.naver.com/mnews/article/009/0005773636?sid=101",
-        "source": "네이버 뉴스",
-        "count": 14
-      },
-      {
-        "key": "rent",
-        "label": "전월세",
-        "title": "경기도, 전세 매물 1년 새 33% 감소…전월세 가격 동반 상승",
-        "summary": "경기도 내 아파트 전세 매물이 1년 전보다 33% 줄고 월세 매물도 연초 대비 43% 감소한 것으로 나타났다…",
-        "url": "https://www.newstnt.com/news/articleView.html?idxno=732385",
-        "source": "네이버 뉴스",
-        "count": 9
-      },
-      {
-        "key": "rate",
-        "label": "금리·대출",
-        "title": "시장 금리 뛰자 리츠도 '긴장'…내년 대출 갈아타기 '비상'",
-        "summary": "최근 시장금리 상승세는 기준금리 인상 폭을 웃돌고 있다.",
-        "url": "https://n.news.naver.com/mnews/article/018/0006420534?sid=101",
-        "source": "네이버 뉴스",
-        "count": 9
-      },
-      {
-        "key": "policy",
-        "label": "정책·세제",
-        "title": "[Editorial-우리 생각엔…] 카운트다운 시작된 주택 양도세 시한폭탄",
-        "summary": "특히 서울의 중대형 아파트 가 기천만원 수준이던 시절 집을 구입해 보유해온 1가구 1주택 고령자들은 집을 팔 때 발생하는 양도차액이 매매가와 거의 같아지게…",
-        "url": "https://www.niceeconomy.co.kr/news/articleView.html?idxno=92184",
-        "source": "네이버 뉴스",
-        "count": 2
-      }
-    ]
-  }
+  ]
 }
