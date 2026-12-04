@@ -275,8 +275,7 @@
               <div>
                 <label for="inp-type" class="block text-xs font-semibold text-slate-600 mb-1.5">물건 유형</label>
                 <select id="inp-type" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
-                  <option value="villa">빌라·다세대</option>
-                  <option value="apt">아파트</option>
+                  <option value="house">주택 (아파트·빌라·다세대)</option>
                   <option value="officetel">오피스텔</option>
                   <option value="commercial">상가·근린시설</option>
                 </select>
@@ -716,8 +715,7 @@
                   <div class="min-w-0 flex-1">
                     <label for="stl-type" class="mb-1 block text-[11px] font-bold text-amber-900">취득세율 자동 계산</label>
                     <select id="stl-type" class="w-full rounded-lg border border-amber-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900">
-                      <option value="villa">빌라·다세대</option>
-                      <option value="apt">아파트</option>
+                      <option value="house">주택 (아파트·빌라·다세대)</option>
                       <option value="officetel">오피스텔</option>
                       <option value="commercial">상가·근린시설</option>
                     </select>
@@ -1599,11 +1597,18 @@
 
     const STORAGE_KEY = 'hapa_auction_calc_v1';
 
+    // 물건 유형은 주택(house)·오피스텔·상가 3종. 예전 저장값 'villa'/'apt'는 'house'로 승계합니다.
+    const PROP_TYPES = ['house', 'officetel', 'commercial'];
+    function normalizePropType(type) {
+      if (type === 'villa' || type === 'apt') return 'house';
+      return PROP_TYPES.indexOf(type) >= 0 ? type : 'house';
+    }
+
     function createDefaultScenario(name = '기본 사례') {
       return {
         id: Date.now() + Math.random(),
         name,
-        type: 'villa',
+        type: 'house',
         bidPrice: 120000000,
         sellPrice: 270000000,
         assumedDeposit: 0,
@@ -1648,7 +1653,7 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.scenarios) && parsed.scenarios.length > 0) {
-          scenarios = parsed.scenarios.map((sc) => ({ ...createDefaultScenario(sc.name), ...sc }));
+          scenarios = parsed.scenarios.map((sc) => ({ ...createDefaultScenario(sc.name), ...sc, type: normalizePropType(sc.type) }));
           activeScenarioId = parsed.activeScenarioId || scenarios[0].id;
           if (!scenarios.some((x) => x.id === activeScenarioId)) activeScenarioId = scenarios[0].id;
         }
@@ -1661,6 +1666,7 @@
 
     // 취득세율 자동 계산 — 과세표준(taxBase) = 낙찰가 + 인수 보증금(0보다 클 때)
     function calcAcqRateAuto(type, taxBase, over85, acqTier = 'h1') {
+      type = normalizePropType(type);
       if (type === 'officetel' || type === 'commercial') {
         return { total: 4.6, desc: '취득세 4% + 농특세 0.2% + 교육세 0.4%' };
       }
@@ -1686,6 +1692,7 @@
     }
 
     function calcBrokerAuto(type, sellPrice, includeVat, over85) {
+      type = normalizePropType(type);
       let rate = 0.4;
       let cap = Infinity;
       let label = '주택';
@@ -1759,7 +1766,7 @@
 
       let taxBase = 0;
       let incomeTax = 0;
-      const isHousing = sc.type === 'villa' || sc.type === 'apt';
+      const isHousing = normalizePropType(sc.type) === 'house';
 
       if (sc.taxMode === 'biz') {
         taxBase = Math.max(0, grossGain - expNoTax);
@@ -1829,7 +1836,7 @@
 
     function syncInputsFromScenario() {
       const sc = getCurrentScenario();
-      document.getElementById('inp-type').value = sc.type;
+      document.getElementById('inp-type').value = normalizePropType(sc.type);
       document.getElementById('inp-bid').value = sc.bidPrice;
       document.getElementById('inp-sell').value = sc.sellPrice;
       document.getElementById('inp-assumed').value = sc.assumedDeposit || 0;
@@ -1896,13 +1903,13 @@
       const assumed = r.assumed;
 
       const typeHints = {
-        villa: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
-        apt: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
+        house: '주택 취득세: 6억 이하 1% · 6~9억 구간 비례 · 9억 초과 3%',
         officetel: '오피스텔 취득세: 단일 4.6% (취득세 4% + 농특세 0.2% + 교육세 0.4%)',
         commercial: '상가·근린시설 취득세: 단일 4.6% (중개보수 상한 0.9%)'
       };
-      document.getElementById('type-tax-hint').textContent = typeHints[sc.type];
-      document.getElementById('personal-tax-desc').textContent = (sc.type === 'villa' || sc.type === 'apt')
+      const propType = normalizePropType(sc.type);
+      document.getElementById('type-tax-hint').textContent = typeHints[propType];
+      document.getElementById('personal-tax-desc').textContent = (propType === 'house')
         ? '주택 1년 미만 70%·1~2년 60% / 2년↑ 기본세율 (대출이자 경비 제외)'
         : '비주택 1년 미만 50%·1~2년 40% / 2년↑ 기본세율 (대출이자 경비 제외)';
 
@@ -2780,7 +2787,7 @@
 
     /* ══════════ 경락잔금 · 실투자금 계산기 ═════════════════════ */
     const STL_KEY = 'hapa_auction_settle_v1';
-    const settleState = { depRatio: 10, loanMode: 'bid', type: 'villa', over85: false };
+    const settleState = { depRatio: 10, loanMode: 'bid', type: 'house', over85: false };
     let stlAcqDesc = '';
     const STL_NUM_FIELDS = ['stl-appraisal', 'stl-min', 'stl-bid', 'stl-loan-pct', 'stl-loan-amt', 'stl-senior', 'stl-unpaid', 'stl-acq-tax', 'stl-legal', 'stl-eviction', 'stl-repair', 'stl-rate', 'stl-term'];
     const STL_HINTS = [
@@ -2938,7 +2945,7 @@
         if (p.state) {
           if (p.state.depRatio === 20 || p.state.depRatio === 10) settleState.depRatio = p.state.depRatio;
           if (['bid', 'appraisal', 'manual'].indexOf(p.state.loanMode) >= 0) settleState.loanMode = p.state.loanMode;
-          if (p.state.type) settleState.type = p.state.type;
+          if (p.state.type) settleState.type = normalizePropType(p.state.type);
           settleState.over85 = !!p.state.over85;
           if (p.state.acqDesc) stlAcqDesc = p.state.acqDesc;
         }
@@ -2966,7 +2973,8 @@
 
       const typeEl = document.getElementById('stl-type');
       if (typeEl) typeEl.addEventListener('change', () => {
-        settleState.type = typeEl.value;
+        settleState.type = normalizePropType(typeEl.value);
+        typeEl.value = settleState.type;
         stlAcqDesc = '';
         stlSyncHints(); calcSettle(); stlSave();
       });
