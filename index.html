@@ -1278,6 +1278,11 @@
                 <input id="cmp-area" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 84.9" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
                 <span id="cmp-fmt-area" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
               </label>
+              <label class="block" for="cmp-landArea">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">대지면적 (㎡)</span>
+                <input id="cmp-landArea" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 42.5" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <span id="cmp-fmt-landArea" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
               <label class="block" for="cmp-floor">
                 <span class="mb-1 block text-[11px] font-extrabold text-slate-600">층 / 총층</span>
                 <input id="cmp-floor" type="text" maxlength="12" placeholder="예: 3 / 15" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
@@ -3811,6 +3816,7 @@
       return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%';
     }
     const cmpDate = (iso) => (iso ? String(iso).replace(/-/g, '.') : '-');
+    const cmpAreaText = (v) => (v > 0 ? `${(Math.round(v * 10) / 10).toLocaleString('ko-KR')}㎡ (${(v / 3.3058).toFixed(1)}평)` : '-');
     const cmpId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
     /* --- 계산: 실투자금 / 월 이자 / 할인율 / 예상 차익 --- */
@@ -3829,7 +3835,7 @@
     }
 
     /* --- 저장 / 불러오기 --- */
-    const CMP_NUM_FIELDS = ['market', 'buy', 'bid', 'deposit', 'repair', 'loan', 'rate', 'area', 'year', 'walk'];
+    const CMP_NUM_FIELDS = ['market', 'buy', 'bid', 'deposit', 'repair', 'loan', 'rate', 'area', 'landArea', 'year', 'walk'];
     const CMP_STR_FIELDS = ['name', 'region', 'date', 'floor', 'school', 'memo'];
     const CMP_ENUM_FIELDS = {
       type: ['auction', 'trade', 'public'],
@@ -3911,6 +3917,7 @@
                 ? { t: `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡`, full: `${(it.area / 3.3058).toFixed(1)}평` }
                 : { t: '-' })
             },
+            { label: '대지면적', cell: (it) => ({ t: cmpAreaText(it.landArea) }) },
             { label: '층/총층', cell: (it) => ({ t: it.floor || '-' }) },
             {
               label: '준공', cell: (it) => {
@@ -4012,6 +4019,7 @@
       if (it.repair > 0) add('수리·명도비', cmpShort(it.repair));
       if (it.loan > 0) add('대출', cmpShort(it.loan) + (it.rate > 0 ? ` · ${cmpPct(it.rate)}` : ''));
       if (it.area > 0) add('전용', `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡ (${(it.area / 3.3058).toFixed(1)}평)`);
+      if (it.landArea > 0) add('대지면적', cmpAreaText(it.landArea));
       if (it.floor) add('층', it.floor);
       if (it.year > 1900) add('준공', `${it.year}년`);
       if (it.walk > 0) add('역세권', `도보 ${it.walk}분`);
@@ -4160,6 +4168,7 @@
         loan: cmpNum(val('loan')),
         rate: Math.min(cmpNum(val('rate')), 30),
         area: cmpNum(val('area')),
+        landArea: cmpNum(val('landArea')),
         floor: String(val('floor')).trim().slice(0, 12),
         year: cmpNum(val('year')),
         walk: cmpNum(val('walk')),
@@ -4184,6 +4193,8 @@
       moneyHint('loan', it.loan);
       const areaEl = document.getElementById('cmp-fmt-area');
       if (areaEl) areaEl.textContent = it.area > 0 ? `${(it.area / 3.3058).toFixed(1)}평` : '';
+      const landAreaEl = document.getElementById('cmp-fmt-landArea');
+      if (landAreaEl) landAreaEl.textContent = it.landArea > 0 ? `${(it.landArea / 3.3058).toFixed(1)}평` : '';
       const yearEl = document.getElementById('cmp-fmt-year');
       if (yearEl) yearEl.textContent = it.year > 1900 ? `${new Date().getFullYear() - it.year}년차` : '';
       const bidEl = document.getElementById('cmp-fmt-bid');
