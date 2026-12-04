@@ -258,31 +258,47 @@ DIGEST_TAG_GROUPS = [
     ("임대주택", ["임대주택", "공공임대", "행복주택"]),
 ]
 
+# 요약에 넣을 기사는 부동산·주택·금리와 직접 연결된 제목만 쓴다(한우·미술품 경매 같은 비부동산 기사 제거).
+DIGEST_CONTEXT_WORDS = [
+    "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물", "빌딩",
+    "전세", "월세", "재개발", "재건축", "정비사업", "분양", "청약", "집값", "시세",
+    "매매", "임대", "금리", "대출", "공급", "세제", "규제", "국토부", "리츠",
+]
+
 # 분야별 핵심 요약 줄. 앞에서부터 우선순위대로 5개까지 싣는다.
+# anti: 제목에 있으면 이 분야 답이 아닌 단어, strong: anti가 있어도 이 단어가 같이 있으면 인정.
 DIGEST_SECTIONS = [
     {
         "key": "market", "label": "매매·시세",
         "words": ["아파트값", "집값", "시세", "매매가", "매매", "거래", "상승", "하락", "보합", "부동산원"],
+        "core": ["아파트값", "집값", "시세", "매매가", "매매", "부동산원"],
+        "anti": ["전세", "월세", "보증금"],
+        "strong": ["아파트값", "집값", "매매가", "매매", "시세"],
     },
     {
         "key": "supply", "label": "정비·청약",
         "words": ["재건축", "재개발", "정비사업", "리모델링", "안전진단", "분양가", "분양", "청약", "입주권", "조합", "공급"],
+        "core": ["재건축", "재개발", "정비사업", "분양", "청약", "입주권", "안전진단", "리모델링"],
     },
     {
         "key": "rent", "label": "전월세",
         "words": ["전월세", "전셋값", "전세", "월세", "보증금", "반전세", "임대", "계약갱신"],
+        "core": ["전월세", "전셋값", "전세", "월세", "보증금", "임대"],
     },
     {
         "key": "auction", "label": "경매·투자",
-        "words": ["경매", "공매", "낙찰", "감정가", "입찰", "유찰", "법원"],
+        "words": ["경매", "공매", "낙찰", "감정가", "유찰"],
+        "core": ["경매", "공매", "낙찰", "감정가"],
     },
     {
         "key": "rate", "label": "금리·대출",
         "words": ["기준금리", "금리", "대출", "주담대", "DSR", "LTV", "한국은행", "한은"],
+        "core": ["금리", "대출", "주담대"],
     },
     {
         "key": "policy", "label": "정책·세제",
         "words": ["양도세", "종부세", "취득세", "세제", "세금", "국토부", "정부", "대책", "규제"],
+        "core": ["양도세", "종부세", "취득세", "세제", "국토부", "규제", "대책"],
     },
 ]
 
@@ -312,10 +328,31 @@ def digest_sentence(raw: str, limit: int = DIGEST_SENTENCE_LIMIT) -> str:
     return text
 
 
+def digest_usable(article: dict) -> bool:
+    """요약에 실을 수 있는 기사인지(비부동산 기사 · 분야가 다른 기사 걷러내기)."""
+    title = article.get("title", "") or ""
+    return any(w in title for w in DIGEST_CONTEXT_WORDS)
+
+
+def digest_section_match(article: dict, sec: dict) -> bool:
+    title = article.get("title", "") or ""
+    if not any(w in title for w in sec["words"]):
+        return False
+    core = sec.get("core") or []
+    if core and not any(w in title for w in core):
+        return False
+    anti = sec.get("anti") or []
+    if anti and any(w in title for w in anti):
+        strong = sec.get("strong") or []
+        return any(w in title for w in strong)
+    return True
+
+
 def digest_tags(articles: list, limit: int = DIGEST_TAG_LIMIT) -> list:
     """오늘 기사 제목에서 많이 다뤄진 키워드 상위 N개 + 기사 수."""
     counts = {tag: 0 for tag, _ in DIGEST_TAG_GROUPS}
-    for art in articles:
+    usable = [a for a in articles if digest_usable(a)]
+    for art in usable:
         title = art.get("title", "") or ""
         for tag, words in DIGEST_TAG_GROUPS:
             if any(w in title for w in words):
@@ -351,9 +388,10 @@ def digest_sections(articles: list, limit: int = DIGEST_SECTION_LIMIT) -> list:
     """분야별로 대표 기사 1건(제목·한 문장 요약·원문 링크)과 관련 기사 수를 뽑는다."""
     used = set()
     out = []
+    usable = [a for a in articles if digest_usable(a)]
     for sec in DIGEST_SECTIONS:
         words = sec["words"]
-        matched = [a for a in articles if any(w in (a.get("title", "") or "") for w in words)]
+        matched = [a for a in usable if digest_section_match(a, sec)]
         if not matched:
             continue
 
@@ -367,8 +405,8 @@ def digest_sections(articles: list, limit: int = DIGEST_SECTION_LIMIT) -> list:
                 "hits": len({w for w in words if w in title}),
                 "sentence": sentence if is_readable_summary(sentence) else "",
             })
-        # 말이 되는 요약이 있는 기사를 먼저, 그다음 제목이 분야에 맞는 기사를 고른다(동점이면 최신).
-        best = max(scored, key=lambda s: (1 if s["sentence"] else 0, s["hits"]))
+        # 분야에 꼭 맞는 제목을 먼저, 그다음 말이 되는 요약이 있는 기사를 고른다(동점이면 최신).
+        best = max(scored, key=lambda s: (s["hits"] + (0.9 if s["sentence"] else 0), s["hits"]))
         art = best["art"]
         used.add(art.get("url"))
         out.append({

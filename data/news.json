@@ -19,7 +19,7 @@
       },
       {
         "word": "전월세",
-        "count": 6
+        "count": 5
       },
       {
         "word": "금리",
@@ -30,11 +30,11 @@
       {
         "key": "market",
         "label": "매매·시세",
-        "title": "경기도 전월세 매물 1년 새 급감 전셋값·월셋값 동반 상승 세입자 부담...",
-        "summary": "보고서에 따르면 도내 아파트 전세 매물은 1년 전보다 33% 감소했으며, 월세 매물도 올해 초보다 43% 줄었다…",
-        "url": "https://www.ekn.kr/web/view.php?key=20261204020028971",
+        "title": "[이슈체크] 서울 집값 95주 만에 하락... 李 대통령 부동산 정책 통했나...",
+        "summary": "",
+        "url": "https://n.news.naver.com/mnews/article/374/0000547747?sid=101",
         "source": "네이버 뉴스",
-        "count": 6
+        "count": 1
       },
       {
         "key": "supply",
@@ -48,20 +48,11 @@
       {
         "key": "rent",
         "label": "전월세",
-        "title": "경기도, 전세 매물 1년 새 33% 감소…전월세 가격 동반 상승",
-        "summary": "경기도 내 아파트 전세 매물이 1년 전보다 33% 줄고 월세 매물도 연초 대비 43% 감소한 것으로 나타났다…",
-        "url": "https://www.newstnt.com/news/articleView.html?idxno=732385",
+        "title": "경기도 전월세 매물 1년 새 급감 전셋값·월셋값 동반 상승 세입자 부담...",
+        "summary": "보고서에 따르면 도내 아파트 전세 매물은 1년 전보다 33% 감소했으며, 월세 매물도 올해 초보다 43% 줄었다…",
+        "url": "https://www.ekn.kr/web/view.php?key=20261204020028971",
         "source": "네이버 뉴스",
-        "count": 7
-      },
-      {
-        "key": "auction",
-        "label": "경매·투자",
-        "title": "한우 부분육 온라인 경매 시작…품질정보 보고 필요한 부위만 입찰",
-        "summary": "한우를 부분육 단위로 나눠 등급판정·이력·영상정보를 확인한 뒤 온라인으로 입찰하는 경매 가 시작됐다.",
-        "url": "https://www.youngnong.co.kr/news/articleView.html?idxno=72408",
-        "source": "네이버 뉴스",
-        "count": 2
+        "count": 6
       },
       {
         "key": "rate",
@@ -71,6 +62,15 @@
         "url": "https://n.news.naver.com/mnews/article/018/0006420534?sid=101",
         "source": "네이버 뉴스",
         "count": 7
+      },
+      {
+        "key": "policy",
+        "label": "정책·세제",
+        "title": "[Editorial-우리 생각엔…] 카운트다운 시작된 주택 양도세 시한폭탄",
+        "summary": "특히 서울의 중대형 아파트 가 기천만원 수준이던 시절 집을 구입해 보유해온 1가구 1주택 고령자들은 집을 팔 때 발생하는 양도차액이 매매가와 거의 같아지게…",
+        "url": "https://www.niceeconomy.co.kr/news/articleView.html?idxno=92184",
+        "source": "네이버 뉴스",
+        "count": 1
       }
     ]
   },

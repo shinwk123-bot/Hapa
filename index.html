@@ -2765,13 +2765,14 @@
       ['토지', ['토지', '땅값']],
       ['임대주택', ['임대주택', '공공임대', '행복주택']]
     ];
+    const DIGEST_CONTEXT_WORDS = ['아파트', '주택', '부동산', '오피스텔', '빌라', '토지', '상가', '건물', '빌딩', '전세', '월세', '재개발', '재건축', '정비사업', '분양', '청약', '집값', '시세', '매매', '임대', '금리', '대출', '공급', '세제', '규제', '국토부', '리츠'];
     const DIGEST_SECTIONS = [
-      { key: 'market', label: '매매·시세', words: ['아파트값', '집값', '시세', '매매가', '매매', '거래', '상승', '하락', '보합', '부동산원'] },
-      { key: 'supply', label: '정비·청약', words: ['재건축', '재개발', '정비사업', '리모델링', '안전진단', '분양가', '분양', '청약', '입주권', '조합', '공급'] },
-      { key: 'rent', label: '전월세', words: ['전월세', '전셋값', '전세', '월세', '보증금', '반전세', '임대', '계약갱신'] },
-      { key: 'auction', label: '경매·투자', words: ['경매', '공매', '낙찰', '감정가', '입찰', '유찰', '법원'] },
-      { key: 'rate', label: '금리·대출', words: ['기준금리', '금리', '대출', '주담대', 'DSR', 'LTV', '한국은행', '한은'] },
-      { key: 'policy', label: '정책·세제', words: ['양도세', '종부세', '취득세', '세제', '세금', '국토부', '정부', '대책', '규제'] }
+      { key: 'market', label: '매매·시세', words: ['아파트값', '집값', '시세', '매매가', '매매', '거래', '상승', '하락', '보합', '부동산원'], core: ['아파트값', '집값', '시세', '매매가', '매매', '부동산원'], anti: ['전세', '월세', '보증금'], strong: ['아파트값', '집값', '매매가', '매매', '시세'] },
+      { key: 'supply', label: '정비·청약', words: ['재건축', '재개발', '정비사업', '리모델링', '안전진단', '분양가', '분양', '청약', '입주권', '조합', '공급'], core: ['재건축', '재개발', '정비사업', '분양', '청약', '입주권', '안전진단', '리모델링'] },
+      { key: 'rent', label: '전월세', words: ['전월세', '전셋값', '전세', '월세', '보증금', '반전세', '임대', '계약갱신'], core: ['전월세', '전셋값', '전세', '월세', '보증금', '임대'] },
+      { key: 'auction', label: '경매·투자', words: ['경매', '공매', '낙찰', '감정가', '유찰'], core: ['경매', '공매', '낙찰', '감정가'] },
+      { key: 'rate', label: '금리·대출', words: ['기준금리', '금리', '대출', '주담대', 'DSR', 'LTV', '한국은행', '한은'], core: ['금리', '대출', '주담대'] },
+      { key: 'policy', label: '정책·세제', words: ['양도세', '종부세', '취득세', '세제', '세금', '국토부', '정부', '대책', '규제'], core: ['양도세', '종부세', '취득세', '세제', '국토부', '규제', '대책'] }
     ];
     const DIGEST_BAD_STARTS = ['그런데', '그래서', '그러나', '하지만', '다만', '이에', '이어', '한편', '또한', '결국', '따른', '따라', '관련', '위해', '때문', '앞서', '이후', '현재', '▶', '◇', '[', '(', '“', "'", '"'];
 
@@ -2799,7 +2800,9 @@
     }
 
     function buildDigestFallback(articles, updatedAt) {
-      const list = Array.isArray(articles) ? articles : [];
+      const raw = Array.isArray(articles) ? articles : [];
+      const has = (title, words) => words.some((w) => title.indexOf(w) > -1);
+      const list = raw.filter((a) => has(String((a && a.title) || ''), DIGEST_CONTEXT_WORDS));
       const counts = {};
       DIGEST_TAG_GROUPS.forEach(([tag]) => { counts[tag] = 0; });
       list.forEach((a) => {
@@ -2818,16 +2821,23 @@
       const used = {};
       const sections = [];
       DIGEST_SECTIONS.forEach((sec) => {
-        const matched = list.filter((a) => sec.words.some((w) => String((a && a.title) || '').indexOf(w) > -1));
-        if (!matched.length || sections.length >= 5) return;
-        const pool = matched.filter((a) => !used[a && a.url]) .length ? matched.filter((a) => !used[a && a.url]) : matched;
+        if (sections.length >= 5) return;
+        const matched = list.filter((a) => {
+          const title = String((a && a.title) || '');
+          if (!has(title, sec.words)) return false;
+          if (sec.core && !has(title, sec.core)) return false;
+          if (sec.anti && has(title, sec.anti)) return has(title, sec.strong || []);
+          return true;
+        });
+        if (!matched.length) return;
+        const pool = matched.filter((a) => !used[a && a.url]).length ? matched.filter((a) => !used[a && a.url]) : matched;
         let best = null;
         pool.forEach((a) => {
           const title = String((a && a.title) || '');
           const hits = sec.words.filter((w) => title.indexOf(w) > -1).length;
           const sentence = digestSentence(a && a.summary);
-          const scored = { art: a, hits, sentence: digestReadable(sentence) ? sentence : '', rank: (digestReadable(sentence) ? 2e6 : 0) + hits };
-          if (!best || scored.rank > best.rank) best = scored;
+          const rank = hits + (digestReadable(sentence) ? 0.9 : 0);
+          if (!best || rank > best.rank) best = { art: a, hits, sentence: digestReadable(sentence) ? sentence : '', rank };
         });
         used[best.art && best.art.url] = 1;
         sections.push({
@@ -2840,7 +2850,7 @@
           count: matched.length
         });
       });
-      return { generated_at: updatedAt || '', total: list.length, keywords, sections };
+      return { generated_at: updatedAt || '', total: raw.length, keywords, sections };
     }
 
     function digestEsc(s) {
