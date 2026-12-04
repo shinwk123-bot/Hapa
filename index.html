@@ -3564,6 +3564,14 @@
       const pyeong = (m2) => (m2 ? (m2 / 3.3058).toFixed(1) : '-');
       const dongLabel = (t) => `${t[1]} ${t[2]}${t[3] ? ' ' + t[3] : ''}`;
       const kindLabel = (t) => (t[11] === 0 ? '아파트' : '빌라·다세대');
+      const nameOf = (t) => {
+        const raw = String(t[0] || '').trim();
+        const digits = raw.replace(/[^0-9-]/g, '');
+        if (!raw || (/^[0-9]+(-[0-9]+)?$/.test(digits) && digits.length >= 3)) {
+          return `${kindLabel(t)} ${t[3] || t[2]}`;
+        }
+        return raw;
+      };
 
       function priceBand(price) {
         if (price <= 50000) return 'low';
@@ -3601,19 +3609,19 @@
         map = L.map(host, { center: CENTER, zoom: START_ZOOM, zoomControl: true, scrollWheelZoom: false, attributionControl: true, preferCanvas: false });
         map.attributionControl.setPrefix(false);
         let tileErrors = 0;
-        const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-          subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO',
+        const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
         });
-        carto.on('tileerror', () => {
+        tiles.on('tileerror', () => {
           tileErrors += 1;
           if (tileErrors === 6) {
-            map.removeLayer(carto);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            map.removeLayer(tiles);
+            L.tileLayer('https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png', {
               maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
             }).addTo(map);
           }
         });
-        carto.addTo(map);
+        tiles.addTo(map);
         map.on('click', () => { if (!map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable(); });
         map.on('movestart', () => map.closePopup());
         setTimeout(() => map.invalidateSize(), 80);
@@ -3679,7 +3687,7 @@
           html: `<span class="map-pin-price">${shortEok(t[7])}</span>`,
           iconSize: [0, 0], iconAnchor: [0, 0],
         });
-        m = L.marker([t[4], t[5]], { icon, keyboard: false, title: t[0] + ' ' + shortEok(t[7]), riseOnHover: true });
+        m = L.marker([t[4], t[5]], { icon, keyboard: false, title: nameOf(t) + ' ' + shortEok(t[7]), riseOnHover: true });
         m.on('click', () => selectTrade(t));
         markerCache.set(t, m);
         return m;
@@ -3778,7 +3786,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-700">${kindLabel(t)}</span>
-                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(t[0])}</h3>
+                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(nameOf(t))}</h3>
               </div>
               <p class="mt-0.5 text-[11px] font-semibold text-slate-500">${esc(dongLabel(t))}${approx}</p>
             </div>
@@ -3793,7 +3801,7 @@
             ${cell('계약일', t[6])}
           </div>
           <div class="mt-2 rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] font-semibold text-slate-600">건축년도 ${t[10] || '-'}년 · ${kindLabel(t)} · ${t[7] ? shortEok(t[7]) : '-'}</div>
-          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(`${t[1]} ${t[2]} ${t[0]}`)}</div>
+          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(`${t[1]} ${t[2]} ${nameOf(t)}`)}</div>
         `);
         if (window.lucide) lucide.createIcons();
       }
@@ -3845,7 +3853,7 @@
         recentTrades.forEach((x, i) => {
           rows.push(`<button type="button" data-trade-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-blue-50/60">
             <span class="min-w-0">
-              <span class="block truncate text-[12px] font-bold text-slate-800">${esc(x[0])} <span class="text-[9px] font-bold text-slate-400">${kindLabel(x)}</span></span>
+              <span class="block truncate text-[12px] font-bold text-slate-800">${esc(nameOf(x))} <span class="text-[9px] font-bold text-slate-400">${kindLabel(x)}</span></span>
               <span class="block truncate text-[10px] font-semibold text-slate-500">${esc(x[1])} ${esc(x[2])} · ${x[6]}</span>
             </span>
             <span class="shrink-0 text-[11px] font-extrabold text-blue-700 tabular-nums">${won(x[7])}</span>
