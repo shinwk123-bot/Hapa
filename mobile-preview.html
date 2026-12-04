@@ -19,6 +19,15 @@
   const f = document.getElementById('pv');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
+  // 모바일 브라우저처럼 스크롤바가 폭을 차지하지 않게 (미리보기 전용)
+  f.addEventListener('load', () => {
+    try {
+      const d = f.contentDocument;
+      const st = d.createElement('style');
+      st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
+      d.head.appendChild(st);
+    } catch (e) { /* ignore */ }
+  });
 </script>
 </body>
 </html>
