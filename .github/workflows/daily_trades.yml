@@ -1,4 +1,4 @@
-name: Daily Seoul Real Trade Update
+name: Daily Seoul·Metro Real Trade Update
 
 on:
   schedule:
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch Seoul real trades
+      - name: Fetch Seoul·metro real trades
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: python3 scripts/fetch_real_trade.py

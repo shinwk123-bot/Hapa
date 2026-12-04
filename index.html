@@ -57,7 +57,7 @@
     }
     /* --- 실거래가 지도 핀 --- */
     .map-pin-wrap { background: transparent; border: 0; }
-    .map-pin-price, .map-pin-auction {
+    .map-pin-price {
       position: absolute; left: 0; top: 0; transform: translate(-50%, -100%);
       display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
       padding: 1px 5px; border-radius: 9999px; font-size: 10px; font-weight: 800;
@@ -68,11 +68,6 @@
     .map-pin-price::after {
       content: ''; position: absolute; left: 50%; bottom: -3.5px; width: 5px; height: 5px;
       background: #2563eb; transform: translateX(-50%) rotate(45deg); border-right: 1.5px solid rgba(255,255,255,.95); border-bottom: 1.5px solid rgba(255,255,255,.95);
-    }
-    .map-pin-auction { background: #e11d48; font-size: 9.5px; padding: 1px 5px; z-index: 900; }
-    .map-pin-auction::after {
-      content: ''; position: absolute; left: 50%; bottom: -3.5px; width: 5px; height: 5px;
-      background: #e11d48; transform: translateX(-50%) rotate(45deg); border-right: 1.5px solid rgba(255,255,255,.95); border-bottom: 1.5px solid rgba(255,255,255,.95);
     }
     .map-cluster {
       display: flex; align-items: center; justify-content: center; border-radius: 9999px;
@@ -1055,14 +1050,14 @@
         <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">복사 + 열기 버튼은 검색어를 클립보드에 복사한 뒤 사이트를 새 탭으로 열어요. 열린 창의 검색창에 붙여넣기(Ctrl+V)만 하면 됩니다.</p>
       </div>
     </section>
-    <!-- SUBTAB D: 서울 전체 실거래가 미니 지도 -->
+    <!-- SUBTAB D: 서울·수도권 실거래가 미니 지도 -->
     <section id="subtab-map" class="hidden space-y-3">
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-4 text-white shadow-xl sm:p-5">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div class="min-w-0">
             <h2 class="flex items-center gap-2 text-base font-extrabold tracking-tight sm:text-lg">
               <i data-lucide="map" class="h-5 w-5 text-amber-400"></i>
-              서울 실거래가 지도
+              서울·수도권 실거래가 지도
             </h2>
             <p id="map-meta" class="mt-0.5 text-[11px] font-semibold text-slate-400">불러오는 중…</p>
           </div>
@@ -1075,9 +1070,9 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <label for="map-district" class="sr-only">자치구 선택</label>
-          <select id="map-district" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-white/40 sm:flex-none sm:w-40">
-            <option value="all">서울 전체</option>
+          <label for="map-district" class="sr-only">지역 선택</label>
+          <select id="map-district" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-white/40 sm:flex-none sm:w-48">
+            <option value="all">수도권 전체</option>
           </select>
           <span id="map-count" class="rounded-xl bg-white/10 px-2.5 py-2 text-[11px] font-extrabold text-amber-300 tabular-nums">0건</span>
         </div>
@@ -1087,7 +1082,6 @@
           <button type="button" data-maptype="all" class="map-chip is-on">전체</button>
           <button type="button" data-maptype="apt" class="map-chip">아파트</button>
           <button type="button" data-maptype="villa" class="map-chip">빌라·다세대</button>
-          <button type="button" data-maptype="auction" class="map-chip">경매관심</button>
         </div>
         <div class="mt-1.5 flex flex-wrap items-center gap-1">
           <span class="mr-0.5 text-[10px] font-bold text-slate-400">가격</span>
@@ -1102,7 +1096,6 @@
         <div id="trade-map" class="h-[56vh] min-h-[340px] w-full bg-slate-100"></div>
         <div class="pointer-events-none absolute bottom-2 left-2 z-[800] flex flex-col gap-1 rounded-xl bg-white/90 px-2 py-1.5 text-[10px] font-extrabold text-slate-700 shadow ring-1 ring-slate-200">
           <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-blue-600"></span>실거래가</span>
-          <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-600"></span>경매 관심</span>
           <span class="flex items-center gap-1 text-slate-500"><span class="h-2 w-2 rounded-full bg-blue-900"></span>숫자 = 묶인 건수</span>
         </div>
       </div>
@@ -1119,7 +1112,7 @@
         <div id="map-recent" class="mt-2 divide-y divide-slate-100"></div>
       </div>
 
-      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 아파트·연립다세대 매매 신고분 중 최신순 발췌 · 계약 해제 건 제외. 경매 정보는 2026-12-01 기준으로 이후 변경될 수 있습니다.</p>
+      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 서울 25개 자치구와 경기·인천 주요 시·구의 아파트·연립다세대 매매 신고분 중 최신순 발췌 · 계약 해제 건 제외. 신고 지연으로 최근 거래는 일부 빠져 있을 수 있습니다.</p>
     </section>
     <!-- SUBTAB E: 경매·시세 사이트 모음 페이지 -->
     <section id="subtab-sites" class="hidden space-y-5">
@@ -3541,18 +3534,20 @@
       chkRenderAll();
     }
 
-    /* ===== 서울 전체 실거래가 미니 지도 (Leaflet + MarkerCluster) ===== */
+    /* ===== 서울·수도권 실거래가 미니 지도 (Leaflet + MarkerCluster) ===== */
     const HapaMap = (() => {
-      const CENTER = [37.5665, 126.9780];
-      const START_ZOOM = 11;
+      const CENTER = [37.55, 126.95];
+      const START_ZOOM = 10;
       const DATA_URL = 'data/real_trades.json';
-      const DISTRICT_NAMES = ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'];
+      const SEOUL_NAMES = ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'];
+      const REGION_ORDER = ['서울', '경기', '인천'];
 
-      let map = null, cluster = null, loaded = false, loading = false;
-      let trades = [], auctions = [], meta = {};
+      let map = null, cluster = null, loaded = false, loading = false, firstFit = true;
+      let trades = [], meta = {};
       let state = { district: 'all', type: 'all', price: 'all' };
-      let markerCache = new Map(), auctionMarkerCache = new Map();
-      let recentTrades = [], recentAuctions = [];
+      let markerCache = new Map();
+      let recentTrades = [];
+      let regions = { '서울': SEOUL_NAMES.slice() };
 
       const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const won = (man) => fmtKorUnit(man * 10000);
@@ -3581,15 +3576,38 @@
 
       function buildDistrictOptions() {
         const sel = document.getElementById('map-district');
-        if (!sel || sel.dataset.ready) return;
-        const names = (meta.districts && meta.districts.length ? meta.districts : DISTRICT_NAMES);
-        names.forEach((n) => {
+        if (!sel) return;
+        const all = (meta.districts && meta.districts.length) ? meta.districts : SEOUL_NAMES;
+        const groups = {};
+        REGION_ORDER.forEach((r) => { groups[r] = (regions[r] || []).filter((n) => all.indexOf(n) !== -1); });
+        const rest = all.filter((n) => !REGION_ORDER.some((r) => groups[r].indexOf(n) !== -1));
+        if (rest.length) groups['기타'] = rest;
+
+        const keep = sel.value;
+        sel.innerHTML = '';
+        const top = [
+          ['all', '수도권 전체'],
+          ['region:서울', '서울 전체'],
+          ['region:경기·인천', '경기·인천 전체'],
+        ];
+        top.forEach(([v, label]) => {
           const o = document.createElement('option');
-          o.value = n; o.textContent = n;
-          o.className = 'text-slate-900';
+          o.value = v; o.textContent = label; o.className = 'text-slate-900';
           sel.appendChild(o);
         });
-        sel.dataset.ready = '1';
+        Object.keys(groups).forEach((r) => {
+          if (!groups[r].length) return;
+          const g = document.createElement('optgroup');
+          g.label = r;
+          groups[r].forEach((n) => {
+            const o = document.createElement('option');
+            o.value = n; o.textContent = n; o.className = 'text-slate-900';
+            g.appendChild(o);
+          });
+          sel.appendChild(g);
+        });
+        sel.value = keep && sel.querySelector(`option[value="${keep}"]`) ? keep : 'all';
+        state.district = sel.value;
       }
 
       function manageSize() {
@@ -3647,14 +3665,15 @@
           .then((d) => {
             meta = d || {};
             trades = Array.isArray(d.trades) ? d.trades : [];
-            auctions = Array.isArray(d.auctions) ? d.auctions : [];
+            regions = (d.regions && typeof d.regions === 'object') ? d.regions : { '서울': SEOUL_NAMES.slice() };
             loaded = true; loading = false;
             buildDistrictOptions();
             const months = (d.months || []).slice().sort();
             const range = months.length ? months[0].slice(0, 4) + '.' + months[0].slice(4) + '~' + months[months.length - 1].slice(4) : '';
             const metaEl = document.getElementById('map-meta');
-            if (metaEl) metaEl.textContent = `서울 25개구 · ${trades.length.toLocaleString('ko-KR')}건${range ? ' · ' + range : ''} · ${d.generated || ''}`;
-            render();
+            if (metaEl) metaEl.textContent = `서울·수도권 ${(d.districts || []).length}개 시·구 · ${trades.length.toLocaleString('ko-KR')}건${range ? ' · ' + range : ''} · ${d.generated || ''}`;
+            render(firstFit);
+            firstFit = false;
           })
           .catch((e) => {
             loading = false;
@@ -3662,20 +3681,27 @@
           });
       }
 
+      function inScope(district) {
+        if (state.district === 'all') return true;
+        if (state.district === 'region:서울') return (regions['서울'] || []).indexOf(district) !== -1;
+        if (state.district === 'region:경기·인천') {
+          return ['경기', '인천'].some((r) => (regions[r] || []).indexOf(district) !== -1);
+        }
+        return district === state.district;
+      }
+
+      function scopeLabel() {
+        if (state.district === 'all') return '수도권 전체';
+        if (state.district === 'region:서울') return '서울 전체';
+        if (state.district === 'region:경기·인천') return '경기·인천 전체';
+        return state.district;
+      }
+
       function matchTrade(t) {
-        if (state.district !== 'all' && t[1] !== state.district) return false;
-        if (state.type === 'auction') return false;
+        if (!inScope(t[1])) return false;
         if (state.type === 'apt' && t[11] !== 0) return false;
         if (state.type === 'villa' && t[11] !== 1) return false;
         if (state.price !== 'all' && priceBand(t[7]) !== state.price) return false;
-        return true;
-      }
-
-      function matchAuction(a) {
-        if (state.district !== 'all' && String(a.addr || '').indexOf(state.district) !== 0) return false;
-        if (state.type === 'apt' && a.kind !== '아파트') return false;
-        if (state.type === 'villa' && !(a.kind === '다세대' || a.kind === '연립' || a.kind === '단독주택')) return false;
-        if (state.price !== 'all' && priceBand(a.minPrice || 0) !== state.price) return false;
         return true;
       }
 
@@ -3693,20 +3719,6 @@
         return m;
       }
 
-      function auctionMarker(a) {
-        let m = auctionMarkerCache.get(a);
-        if (m) return m;
-        const icon = L.divIcon({
-          className: 'map-pin-wrap',
-          html: `<span class="map-pin-auction">경매</span>`,
-          iconSize: [0, 0], iconAnchor: [0, 0],
-        });
-        m = L.marker([a.lat, a.lng], { icon, keyboard: false, title: a.case + ' ' + a.addr, zIndexOffset: 1000 });
-        m.on('click', () => selectAuction(a));
-        auctionMarkerCache.set(a, m);
-        return m;
-      }
-
       function clusterIcon(c) {
         const n = c.getAllChildMarkers().length;
         const size = n < 10 ? 26 : n < 60 ? 32 : n < 300 ? 38 : 44;
@@ -3720,7 +3732,6 @@
       function render(fit) {
         if (!map) return;
         const t = trades.filter(matchTrade);
-        const a = auctions.filter(matchAuction);
         if (cluster) { map.removeLayer(cluster); cluster = null; }
         cluster = L.markerClusterGroup({
           showCoverageOnHover: false,
@@ -3731,21 +3742,19 @@
         });
         const layer = [];
         for (let i = 0; i < t.length; i += 1) layer.push(tradeMarker(t[i]));
-        for (let i = 0; i < a.length; i += 1) layer.push(auctionMarker(a[i]));
         cluster.addLayers(layer);
         map.addLayer(cluster);
         if (fit && layer.length) {
           try {
             const b = cluster.getBounds();
-            if (b.isValid()) map.fitBounds(b.pad(0.12), { maxZoom: 14, animate: true });
+            if (b.isValid()) map.fitBounds(b.pad(0.12), { maxZoom: 13, animate: true });
           } catch (e) { /* ignore */ }
         }
 
         const countEl = document.getElementById('map-count');
-        if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건' + (a.length ? ' +경매' + a.length : '');
-        const scope = state.district === 'all' ? '서울 전체' : state.district;
-        setStatus(`${scope} · 실거래 ${t.length.toLocaleString('ko-KR')}건` + (a.length ? ` · 경매 관심 ${a.length}건` : '') + ` · 지도를 확대하면 개별 거래가 보입니다.`);
-        renderRecent(t, a);
+        if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건';
+        setStatus(`${scopeLabel()} · 실거래 ${t.length.toLocaleString('ko-KR')}건 · 지도를 확대하면 개별 거래가 보입니다.`);
+        renderRecent(t);
       }
 
       function navBtn(href, label, cls) {
@@ -3812,50 +3821,11 @@
         if (window.lucide) lucide.createIcons();
       }
 
-      function selectAuction(a) {
-        if (map) map.setView([a.lat, a.lng], Math.max(map.getZoom(), 16), { animate: true });
-        const precNote = a.prec ? '지번·단지 확인' : '동 위치 기준(추정)';
-        showDetail(`
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-extrabold text-rose-700">경매 ${esc(a.kind || '')}</span>
-                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(a.name)}</h3>
-              </div>
-              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">${esc(a.addr)} · ${esc(a.case)} · ${precNote}</p>
-            </div>
-            <button type="button" data-map-close class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="상세 닫기">
-              <i data-lucide="x" class="h-4 w-4"></i>
-            </button>
-          </div>
-          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            ${cell('최저가', won(a.minPrice || 0), 'text-rose-700')}
-            ${cell('감정가', won(a.appraisal || 0))}
-            ${cell('입찰일', a.bidDate || '-', 'text-slate-900')}
-            ${cell('인수 보증금', esc(a.takeover || '-'))}
-          </div>
-          ${a.note ? `<p class="mt-2 rounded-xl bg-amber-50 px-2.5 py-2 text-[11px] font-semibold leading-relaxed text-amber-900">${esc(a.note)}</p>` : ''}
-          <p class="mt-1 text-[10px] font-semibold text-slate-400">${esc(a.rounds || '')} · 2026-12-01 기준 정보로 이후 법원 결정에 따라 바뀔 수 있습니다.</p>
-          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(a.addr, navBtn('https://www.courtauction.go.kr/', '법원경매정보 ↗', 'bg-slate-100 text-slate-700 ring-1 ring-slate-200 hover:bg-slate-200'))}</div>
-        `);
-        if (window.lucide) lucide.createIcons();
-      }
-
-      function renderRecent(t, a) {
-        recentTrades = t.slice(0, 10);
-        recentAuctions = a.slice(0, 6);
+      function renderRecent(t) {
+        recentTrades = t.slice(0, 12);
         const box = document.getElementById('map-recent');
         if (!box) return;
         const rows = [];
-        recentAuctions.forEach((x, i) => {
-          rows.push(`<button type="button" data-auction-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-rose-50/60">
-            <span class="min-w-0">
-              <span class="block truncate text-[12px] font-extrabold text-slate-800"><span class="mr-1 rounded bg-rose-100 px-1 py-0.5 text-[9px] font-extrabold text-rose-700">경매</span>${esc(x.name)}</span>
-              <span class="block truncate text-[10px] font-semibold text-slate-500">${esc(x.addr)} · ${esc(x.bidDate || '')}</span>
-            </span>
-            <span class="shrink-0 text-[11px] font-extrabold text-rose-700 tabular-nums">${won(x.minPrice || 0)}</span>
-          </button>`);
-        });
         recentTrades.forEach((x, i) => {
           rows.push(`<button type="button" data-trade-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-blue-50/60">
             <span class="min-w-0">
@@ -3897,9 +3867,7 @@
         const recent = document.getElementById('map-recent');
         if (recent) recent.addEventListener('click', (e) => {
           const tb = e.target.closest('[data-trade-idx]');
-          if (tb) { const x = recentTrades[Number(tb.dataset.tradeIdx)]; if (x) selectTrade(x); return; }
-          const ab = e.target.closest('[data-auction-idx]');
-          if (ab) { const x = recentAuctions[Number(ab.dataset.auctionIdx)]; if (x) selectAuction(x); }
+          if (tb) { const x = recentTrades[Number(tb.dataset.tradeIdx)]; if (x) selectTrade(x); }
         });
       }
 
