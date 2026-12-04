@@ -436,8 +436,10 @@ def main() -> int:
 
     requested = sorted({m for m in requested if len(m) == 6 and m.isdigit()})
 
-    # 이미 있는 월은 건너뛴다 (--force / 명시 --months 는 예외)
-    explicit = bool(args.months) or args.force
+    # 과거 채우기(--backfill · --from/--to)에서만 이미 있는 월을 건너뛴다.
+    # 매일 기본 실행(이번 달·지난 달)은 신고가 계속 쌓이므로 항상 다시 받는다.
+    skip_existing = (args.backfill or args.from_month or args.to_month) and not (args.force or args.months)
+    explicit = not skip_existing
     todo = []
     skipped = []
     for m in requested:
