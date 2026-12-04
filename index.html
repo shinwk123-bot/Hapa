@@ -10,12 +10,6 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <!-- 실거래가 미니 지도: Leaflet + MarkerCluster -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
     body {
@@ -55,32 +49,6 @@
     @media (max-width: 640px) {
       input, select { font-size: 16px !important; }
     }
-    /* --- 실거래가 지도 핀 --- */
-    .map-pin-wrap { background: transparent; border: 0; }
-    .map-pin-price {
-      position: absolute; left: 0; top: 0; transform: translate(-50%, -100%);
-      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
-      padding: 1px 5px; border-radius: 9999px; font-size: 10px; font-weight: 800;
-      line-height: 15px; color: #fff; border: 1.5px solid rgba(255,255,255,.95);
-      box-shadow: 0 2px 6px rgba(15,23,42,.35); letter-spacing: -.02em;
-    }
-    .map-pin-price { background: #2563eb; }
-    .map-pin-price::after {
-      content: ''; position: absolute; left: 50%; bottom: -3.5px; width: 5px; height: 5px;
-      background: #2563eb; transform: translateX(-50%) rotate(45deg); border-right: 1.5px solid rgba(255,255,255,.95); border-bottom: 1.5px solid rgba(255,255,255,.95);
-    }
-    .map-cluster {
-      display: flex; align-items: center; justify-content: center; border-radius: 9999px;
-      background: rgba(37,99,235,.92); color: #fff; font-weight: 800; font-size: 11px;
-      border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.3);
-    }
-    .map-cluster.is-mid { background: rgba(29,78,216,.95); }
-    .map-cluster.is-big { background: rgba(30,58,138,.96); }
-    .leaflet-container { font-family: 'Noto Sans KR', sans-serif; background: #eef2f7; }
-    .leaflet-popup-content { margin: 10px 12px; font-size: 12px; }
-    .map-chip { border-radius: 9999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,.12); color: #cbd5e1; border: 1px solid rgba(255,255,255,.14); transition: .15s; }
-    .map-chip.is-on { background: #fff; color: #0f172a; border-color: #fff; }
-    .map-chip:active { transform: scale(.96); }
     .calc-subtab {
       flex: 0 0 auto; border-radius: .75rem; padding: .4rem .2rem;
       font-size: 11px; font-weight: 700; line-height: 1.1; letter-spacing: -.045em;
@@ -91,32 +59,40 @@
     @media (min-width: 640px) {
       .calc-subtab { padding: .4rem .875rem; font-size: .875rem; letter-spacing: 0; }
     }
-    .map-date {
-      border-radius: .6rem; border: 1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.1); color: #fff; color-scheme: dark;
-      padding: .28rem .4rem; font-size: 11px; font-weight: 700; outline: none;
+    /* --- 비교장: 비교표 --- */
+    .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cmp-table { border-collapse: separate; border-spacing: 0; width: 100%; }
+    .cmp-cat-tab {
+      flex: 0 0 auto; border-radius: .65rem; padding: .42rem .55rem; font-size: 11.5px;
+      font-weight: 800; color: #64748b; white-space: nowrap; transition: .15s; letter-spacing: -.03em;
     }
-    .map-date:focus { border-color: rgba(255,255,255,.45); }
-    .region-quick {
-      border-radius: .7rem; border: 1px solid #e2e8f0; background: #f8fafc;
-      color: #334155; font-size: 11.5px; font-weight: 800; padding: .5rem .25rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: .12s;
+    @media (min-width: 640px) { .cmp-cat-tab { font-size: 12.5px; padding: .45rem .8rem; } }
+    .cmp-cat-tab.is-on { background: #0f172a; color: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.25); }
+    .cmp-row-label {
+      position: sticky; left: 0; z-index: 1; background: #f8fafc;
+      font-size: 10.5px; font-weight: 800; color: #64748b; letter-spacing: -.03em;
+      white-space: nowrap; padding: .42rem .3rem .42rem .55rem; text-align: left;
+      border-bottom: 1px solid #eef2f7; width: 1%;
     }
-    .region-quick:hover { background: #f1f5f9; }
-    .region-quick.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-    .region-tab {
-      border-radius: .55rem; padding: .4rem .2rem; font-size: 11.5px; font-weight: 800;
-      color: #64748b; background: transparent; white-space: nowrap; transition: .12s;
+    @media (min-width: 640px) { .cmp-row-label { font-size: 11.5px; padding: .5rem .5rem .5rem .7rem; } }
+    .cmp-cell {
+      padding: .42rem .3rem; text-align: right; font-size: 11px; font-weight: 700;
+      color: #0f172a; border-bottom: 1px solid #eef2f7; font-variant-numeric: tabular-nums;
+      vertical-align: top; line-height: 1.35; word-break: break-all;
     }
-    .region-tab.is-on { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.14); }
-    .region-chip {
-      border-radius: .7rem; border: 1px solid #e2e8f0; background: #fff; color: #334155;
-      font-size: 11.5px; font-weight: 700; padding: .48rem .2rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: .12s;
+    @media (min-width: 640px) { .cmp-cell { font-size: 12.5px; padding: .5rem .6rem; } }
+    .cmp-cell.is-text { text-align: left; font-weight: 600; color: #334155; font-size: 10.5px; }
+    @media (min-width: 640px) { .cmp-cell.is-text { font-size: 12px; } }
+    .cmp-group-row td {
+      background: #0f172a; color: #fcd34d; font-size: 10px; font-weight: 800;
+      letter-spacing: .04em; padding: .3rem .55rem;
     }
-    .region-chip:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .region-chip.is-on { background: #1e293b; border-color: #1e293b; color: #fff; }
-    .region-chip:active, .region-quick:active { transform: scale(.97); }
+    .cmp-badge {
+      display: inline-flex; align-items: center; gap: 2px; margin-top: 2px;
+      border-radius: .4rem; padding: 0 4px; font-size: 9px; font-weight: 800; line-height: 1.5;
+      background: #fef3c7; color: #92400e;
+    }
+    .cmp-node { font-size: 9.5px; font-weight: 800; color: #94a3b8; display: block; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -167,7 +143,7 @@
         <button type="button" data-calctab="news" class="calc-subtab is-active">뉴스</button>
         <button type="button" data-calctab="search" class="calc-subtab">검색</button>
         <button type="button" data-calctab="sites" class="calc-subtab">사이트</button>
-        <button type="button" data-calctab="map" class="calc-subtab">실거래가지도</button>
+        <button type="button" data-calctab="compare" class="calc-subtab">비교장</button>
         <button type="button" data-calctab="check" class="calc-subtab">체크리스트</button>
         <button type="button" data-calctab="short" class="calc-subtab">계산기</button>
       </div>
@@ -1086,115 +1062,299 @@
         <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">복사 + 열기 버튼은 검색어를 클립보드에 복사한 뒤 사이트를 새 탭으로 열어요. 열린 창의 검색창에 붙여넣기(Ctrl+V)만 하면 됩니다.</p>
       </div>
     </section>
-    <!-- SUBTAB D: 서울·수도권 실거래가 미니 지도 -->
-    <section id="subtab-map" class="hidden space-y-3">
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-4 text-white shadow-xl sm:p-5">
-        <div class="flex flex-wrap items-start justify-between gap-2">
+    <!-- SUBTAB D: 관심물건 비교장 (이 기기 localStorage에만 저장 · 최대 3개) -->
+    <section id="subtab-compare" class="hidden space-y-4">
+      <!-- 헤더 -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-5 text-white shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="flex items-center gap-2 text-base font-extrabold tracking-tight sm:text-lg">
-              <i data-lucide="map" class="h-5 w-5 text-amber-400"></i>
-              서울·수도권 실거래가 지도
+            <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+              <i data-lucide="scale" class="h-5 w-5 text-amber-400"></i>
+              관심물건 비교장
             </h2>
-            <p id="map-meta" class="mt-0.5 text-[11px] font-semibold text-slate-400">불러오는 중…</p>
+            <p class="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-slate-400">
+              <i data-lucide="hard-drive" class="h-3 w-3"></i>
+              <span>이 기기 브라우저에만 저장됩니다 · 다른 기기·브라우저와 공유되지 않습니다</span>
+            </p>
           </div>
-          <div class="flex shrink-0 items-center gap-1.5">
-            <button id="btn-map-reload" type="button" class="inline-flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95">
-              <i data-lucide="refresh-cw" class="h-3 w-3"></i>새로고침
-            </button>
-            <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-emerald-400/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 ring-1 ring-emerald-300/30 transition hover:bg-emerald-400/25">국토부 ↗</a>
-          </div>
+          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400/15 px-3 py-1.5 text-sm font-extrabold tabular-nums text-amber-300 ring-1 ring-inset ring-amber-400/30">
+            <i data-lucide="layers" class="h-4 w-4"></i>
+            <span id="cmp-count-badge">0 / 3</span>
+          </span>
         </div>
-
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <button id="map-region-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="map-region-modal"
-            class="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-extrabold text-white outline-none transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-amber-400 sm:w-48 sm:flex-none">
-            <span class="flex min-w-0 items-center gap-1.5">
-              <span class="text-[13px] leading-none">📍</span>
-              <span id="map-region-label" class="truncate">수도권 전체</span>
-            </span>
-            <i data-lucide="chevron-down" class="h-3.5 w-3.5 shrink-0 text-slate-300"></i>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" id="cmp-add" class="inline-flex items-center gap-1 rounded-xl bg-white px-3.5 py-2.5 text-xs font-extrabold text-slate-900 transition hover:bg-amber-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            <span>물건 추가</span>
           </button>
-          <span id="map-count" class="rounded-xl bg-white/10 px-2.5 py-2 text-[11px] font-extrabold text-amber-300 tabular-nums">0건</span>
+          <button type="button" id="cmp-reset" class="inline-flex items-center gap-1 rounded-xl bg-white/10 px-3 py-2.5 text-xs font-extrabold text-slate-200 ring-1 ring-inset ring-white/15 transition hover:bg-white/20 active:scale-95">
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            <span>전체 초기화</span>
+          </button>
+          <span id="cmp-limit-note" class="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-slate-300">최대 3개까지 비교</span>
         </div>
-
-        <div class="mt-2 flex flex-wrap items-center gap-1">
-          <span class="mr-0.5 text-[10px] font-bold text-slate-400">기간</span>
-          <button type="button" data-mapperiod="2m" class="map-chip is-on">최근 2개월</button>
-          <button type="button" data-mapperiod="3m" class="map-chip">3개월</button>
-          <button type="button" data-mapperiod="6m" class="map-chip">6개월</button>
-          <button type="button" data-mapperiod="1y" class="map-chip">1년</button>
-          <button type="button" data-mapperiod="custom" class="map-chip">직접 날짜</button>
-        </div>
-        <div id="map-date-range" class="mt-2 hidden flex-wrap items-center gap-1.5">
-          <label for="map-date-from" class="sr-only">시작일</label>
-          <input type="date" id="map-date-from" class="map-date">
-          <span class="text-[11px] font-bold text-slate-400">~</span>
-          <label for="map-date-to" class="sr-only">종료일</label>
-          <input type="date" id="map-date-to" class="map-date">
-          <button type="button" id="map-date-apply" class="map-chip is-on">적용</button>
-        </div>
-
-        <div class="mt-2 flex flex-wrap items-center gap-1">
-          <span class="mr-0.5 text-[10px] font-bold text-slate-400">유형</span>
-          <button type="button" data-maptype="all" class="map-chip is-on">전체</button>
-          <button type="button" data-maptype="apt" class="map-chip">아파트</button>
-          <button type="button" data-maptype="villa" class="map-chip">빌라·다세대</button>
-        </div>
-        <div class="mt-1.5 flex flex-wrap items-center gap-1">
-          <span class="mr-0.5 text-[10px] font-bold text-slate-400">가격</span>
-          <button type="button" data-mapprice="all" class="map-chip is-on">전체</button>
-          <button type="button" data-mapprice="low" class="map-chip">5억 이하</button>
-          <button type="button" data-mapprice="mid" class="map-chip">5~9억</button>
-          <button type="button" data-mapprice="high" class="map-chip">9억+</button>
-        </div>
+        <p class="mt-3 rounded-xl bg-white/5 px-2.5 py-2 text-[10.5px] leading-relaxed text-slate-400">
+          <b class="text-slate-200">총 실투자금</b> = 입찰 예정가(없으면 최저가·매수가) + 인수 보증금 + 수리·명도비 − 예상 대출금<br />
+          <b class="text-slate-200">예상 차익</b> = 시세·감정가 − (매수 금액 + 인수 보증금 + 수리·명도비) · 세전 기준
+        </p>
       </div>
 
-      <div class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-        <div id="trade-map" class="h-[56vh] min-h-[340px] w-full bg-slate-100"></div>
-        <div class="pointer-events-none absolute bottom-2 left-2 z-[800] flex flex-col gap-1 rounded-xl bg-white/90 px-2 py-1.5 text-[10px] font-extrabold text-slate-700 shadow ring-1 ring-slate-200">
-          <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-blue-600"></span>실거래가</span>
-          <span class="flex items-center gap-1 text-slate-500"><span class="h-2 w-2 rounded-full bg-blue-900"></span>숫자 = 묶인 건수</span>
-        </div>
+      <!-- 빈 상태 -->
+      <div id="cmp-empty" class="card-soft rounded-3xl px-5 py-10 text-center">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+          <i data-lucide="scale" class="h-7 w-7"></i>
+        </span>
+        <h3 class="mt-3 text-sm font-extrabold text-slate-900">아직 등록한 물건이 없습니다</h3>
+        <p class="mx-auto mt-1.5 max-w-xs text-[11.5px] leading-relaxed text-slate-500">
+          물건명과 가격만 넣어도 저장됩니다. 실투자금·월 이자·할인율·예상 차익은 자동으로 계산되고, 2개부터는 나란히 비교표가 만들어집니다.
+        </p>
+        <button type="button" id="cmp-add-empty" class="mt-4 inline-flex items-center gap-1 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-slate-800 active:scale-95">
+          <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+          <span>첫 물건 추가</span>
+        </button>
       </div>
 
-      <div id="map-status" class="rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-semibold leading-relaxed text-slate-600">지도를 준비하고 있습니다…</div>
+      <!-- 등록된 물건 카드 -->
+      <div id="cmp-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
 
-      <div id="map-detail" class="hidden"></div>
-
-      <div class="card-soft rounded-2xl p-3 sm:p-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-[13px] font-extrabold text-slate-900">필터 결과 최근 거래</h3>
-          <span class="text-[10px] font-bold text-slate-500">핀을 누르면 지도에서 위치를 봅니다</span>
-        </div>
-        <div id="map-recent" class="mt-2 divide-y divide-slate-100"></div>
-      </div>
-
-      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 서울 25개 자치구와 경기·인천 주요 시·구의 아파트·연립다세대 매매 신고분을 월별로 나눠 최신순 발췌(월 2,200건 내외, 최근 1년) · 계약 해제 건 제외. 신고 지연으로 최근 거래는 일부 빠져 있을 수 있습니다.</p>
-
-      <!-- 지역 선택 모달 -->
-      <div id="map-region-modal" class="fixed inset-0 z-[1200] hidden" role="dialog" aria-modal="true" aria-labelledby="map-region-title">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-region-close></div>
-        <div class="absolute inset-x-0 bottom-0 mx-auto flex max-h-[84dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl ring-1 ring-slate-900/10 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:h-auto sm:max-h-[86vh] sm:rounded-3xl">
-          <div class="flex shrink-0 items-start justify-between gap-2 border-b border-slate-100 px-4 py-3">
+      <!-- 나란히 비교표 -->
+      <div id="cmp-table-wrap" class="hidden card-soft rounded-2xl p-3 sm:p-5">
+        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-2">
+          <div class="flex min-w-0 items-start gap-2">
+            <span class="mt-0.5 h-4 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-amber-500 to-orange-500"></span>
             <div class="min-w-0">
-              <h3 id="map-region-title" class="text-sm font-extrabold text-slate-900">지역 선택</h3>
-              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">서울 25구 · 경기 26곳 · 인천 7구</p>
+              <h3 class="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+                <i data-lucide="table-2" class="h-4 w-4 text-amber-600"></i>
+                나란히 비교표
+              </h3>
+              <p class="mt-0.5 text-[10.5px] leading-snug text-slate-500">노란 배지 = 이 목록에서 가장 유리한 값 (최저 실투자금 · 최고 할인율 · 최고 예상 차익)</p>
             </div>
-            <button type="button" data-region-close class="shrink-0 rounded-xl p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label="지역 선택 닫기">
-              <i data-lucide="x" class="h-4 w-4"></i>
-            </button>
           </div>
-          <div class="shrink-0 space-y-2 border-b border-slate-100 px-3 py-2.5">
-            <div id="map-region-quick" class="grid grid-cols-3 gap-1.5"></div>
-            <div id="map-region-tabs" class="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1"></div>
+          <span id="cmp-table-count" class="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-[10.5px] font-extrabold tabular-nums text-slate-600">0개 비교</span>
+        </div>
+
+        <!-- 비교 카테고리 전환 -->
+        <div id="cmp-cat-tabs" class="mb-2 flex items-center gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 no-scrollbar">
+          <button type="button" data-cmpcat="all" class="cmp-cat-tab is-on">전체 비교</button>
+          <button type="button" data-cmpcat="money" class="cmp-cat-tab">자금·수익</button>
+          <button type="button" data-cmpcat="spec" class="cmp-cat-tab">입지·스펙</button>
+          <button type="button" data-cmpcat="risk" class="cmp-cat-tab">권리·메모</button>
+        </div>
+
+        <div class="cmp-scroll -mx-1 px-1">
+          <div class="overflow-hidden rounded-xl ring-1 ring-slate-200">
+            <table id="cmp-table" class="cmp-table">
+              <thead id="cmp-thead"></thead>
+              <tbody id="cmp-tbody"></tbody>
+            </table>
           </div>
-          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
-            <div id="map-region-grid" class="grid grid-cols-3 gap-1.5 sm:grid-cols-4"></div>
-          </div>
-          <p class="shrink-0 border-t border-slate-100 px-4 py-2 text-[10px] font-semibold text-slate-400">가나다순 · 누르면 바로 지도에 적용됩니다</p>
         </div>
       </div>
     </section>
+
+    <!-- 비교장 물건 입력 · 수정 모달 -->
+    <div id="cmp-modal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title" aria-hidden="true">
+      <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-cmp-close></div>
+      <div class="absolute inset-x-0 bottom-0 mx-auto flex max-h-[92dvh] w-full max-w-lg flex-col bg-white shadow-2xl sm:bottom-auto sm:top-1/2 sm:max-h-[88vh] sm:-translate-y-1/2 sm:rounded-3xl sm:ring-1 sm:ring-slate-900/10">
+        <div class="flex shrink-0 items-center justify-between gap-2 rounded-t-3xl border-b border-slate-200 px-4 py-3">
+          <div class="flex min-w-0 items-center gap-2">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-amber-400">
+              <i data-lucide="scale" class="h-4 w-4"></i>
+            </span>
+            <div class="min-w-0">
+              <h2 id="cmp-modal-title" class="truncate text-sm font-extrabold leading-tight text-slate-900">물건 추가</h2>
+              <p class="text-[10px] font-semibold leading-tight text-slate-500">물건명과 가격만 넣어도 저장됩니다 · 나머지는 선택</p>
+            </div>
+          </div>
+          <button type="button" data-cmp-close aria-label="입력 창 닫기" class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 active:scale-95">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <form id="cmp-form" class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3.5 py-3" autocomplete="off" novalidate>
+          <!-- 기본 · 일정 -->
+          <fieldset class="rounded-2xl border border-slate-200 bg-white p-3">
+            <legend class="ml-1 px-1 text-[10.5px] font-extrabold tracking-wide text-slate-400">기본 · 일정</legend>
+            <label class="block" for="cmp-name">
+              <span class="mb-1 block text-[11px] font-extrabold text-slate-600">물건명 / 사건번호 <span class="text-rose-500">*</span></span>
+              <input id="cmp-name" type="text" maxlength="60" placeholder="예: OO아파트 101동 / 2025타경0000" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" />
+            </label>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <label class="block" for="cmp-type">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">구분</span>
+                <select id="cmp-type" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="auction">경매</option>
+                  <option value="trade">매매</option>
+                  <option value="public">공매</option>
+                </select>
+              </label>
+              <label class="block" for="cmp-rank">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">순위 / 찜</span>
+                <select id="cmp-rank" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="none">선택 안 함</option>
+                  <option value="r1">⭐ 1순위</option>
+                  <option value="r2">2순위</option>
+                  <option value="r3">3순위</option>
+                  <option value="fav">찜</option>
+                </select>
+              </label>
+              <label class="col-span-2 block" for="cmp-region">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">지역 (구·동)</span>
+                <input id="cmp-region" type="text" maxlength="40" placeholder="예: 중화동 · 면목동 · 호평동" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+              </label>
+              <label class="col-span-2 block" for="cmp-date">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">입찰일 / 일정 (선택)</span>
+                <input id="cmp-date" type="date" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 자금 · 수익 -->
+          <fieldset class="rounded-2xl border border-amber-200 bg-amber-50/40 p-3">
+            <legend class="ml-1 px-1 text-[10.5px] font-extrabold tracking-wide text-amber-700">자금 · 수익 (만원 단위)</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block" for="cmp-market">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">감정가 / 시세</span>
+                <input id="cmp-market" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 32000" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-market" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-buy">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">최저가 / 매수가</span>
+                <input id="cmp-buy" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 22400" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-buy" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-bid">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">예상 입찰가</span>
+                <input id="cmp-bid" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 24000" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-bid" class="mt-0.5 block text-[10px] font-bold text-amber-600"></span>
+              </label>
+              <label class="block" for="cmp-deposit">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">인수 보증금 (선순위)</span>
+                <input id="cmp-deposit" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 3000" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-deposit" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-repair">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">수리 · 명도비</span>
+                <input id="cmp-repair" type="number" inputmode="numeric" min="0" step="50" placeholder="예: 1500" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-repair" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-loan">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">예상 대출금</span>
+                <input id="cmp-loan" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 16000" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span id="cmp-fmt-loan" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-rate">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">대출 금리 (연 %)</span>
+                <input id="cmp-rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" placeholder="예: 4.5" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:outline-none" />
+                <span class="mt-0.5 block text-[10px] font-bold text-slate-400">월 이자 자동 계산</span>
+              </label>
+              <div class="flex flex-col justify-end rounded-xl bg-white px-2.5 py-2 ring-1 ring-amber-200">
+                <span class="text-[10px] font-extrabold text-slate-500">총 실투자금 (자동)</span>
+                <span id="cmp-live-invest" class="text-sm font-extrabold tabular-nums text-slate-900">-</span>
+                <span class="text-[10px] font-extrabold text-amber-600">월 이자 <span id="cmp-live-interest">-</span></span>
+              </div>
+            </div>
+            <div class="mt-2 grid grid-cols-2 gap-2 rounded-xl bg-white/80 px-2.5 py-2 ring-1 ring-amber-200/70">
+              <div>
+                <span class="block text-[10px] font-extrabold text-slate-500">시세 대비 할인율</span>
+                <span id="cmp-live-discount" class="text-[13px] font-extrabold tabular-nums text-emerald-600">-</span>
+              </div>
+              <div>
+                <span class="block text-[10px] font-extrabold text-slate-500">예상 차익 (세전)</span>
+                <span id="cmp-live-profit" class="text-[13px] font-extrabold tabular-nums text-slate-900">-</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 입지 · 건물 스펙 -->
+          <fieldset class="rounded-2xl border border-slate-200 bg-white p-3">
+            <legend class="ml-1 px-1 text-[10.5px] font-extrabold tracking-wide text-slate-400">입지 · 건물 스펙</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block" for="cmp-area">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">전용면적 (㎡)</span>
+                <input id="cmp-area" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 84.9" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <span id="cmp-fmt-area" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-floor">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">층 / 총층</span>
+                <input id="cmp-floor" type="text" maxlength="12" placeholder="예: 3 / 15" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+              </label>
+              <label class="block" for="cmp-year">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">준공연도 (년식)</span>
+                <input id="cmp-year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="예: 2005" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                <span id="cmp-fmt-year" class="mt-0.5 block text-[10px] font-bold text-slate-400"></span>
+              </label>
+              <label class="block" for="cmp-walk">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">역세권 도보 (분)</span>
+                <input id="cmp-walk" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="예: 7" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+              </label>
+              <label class="block" for="cmp-elevator">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">엘리베이터</span>
+                <select id="cmp-elevator" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="">미상</option>
+                  <option value="yes">있음</option>
+                  <option value="no">없음</option>
+                </select>
+              </label>
+              <label class="block" for="cmp-parking">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">주차</span>
+                <select id="cmp-parking" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="">미상</option>
+                  <option value="yes">가능</option>
+                  <option value="no">불가</option>
+                </select>
+              </label>
+              <label class="col-span-2 block" for="cmp-school">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">초등학교 · 학군 메모</span>
+                <input id="cmp-school" type="text" maxlength="60" placeholder="예: OO초 도보 5분 · 통학로 안전" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 권리 · 리스크 -->
+          <fieldset class="rounded-2xl border border-slate-200 bg-white p-3">
+            <legend class="ml-1 px-1 text-[10.5px] font-extrabold tracking-wide text-slate-400">권리 · 리스크</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block" for="cmp-rights">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">권리 상태</span>
+                <select id="cmp-rights" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="">미상</option>
+                  <option value="clean">깨끗함</option>
+                  <option value="check">확인 필요</option>
+                  <option value="caution">인수 주의</option>
+                </select>
+              </label>
+              <label class="block" for="cmp-eviction">
+                <span class="mb-1 block text-[11px] font-extrabold text-slate-600">명도 난이도</span>
+                <select id="cmp-eviction" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                  <option value="">미상</option>
+                  <option value="easy">쉬움</option>
+                  <option value="normal">보통</option>
+                  <option value="hard">까다로움</option>
+                </select>
+              </label>
+            </div>
+            <label class="mt-2 block" for="cmp-memo">
+              <span class="mb-1 block text-[11px] font-extrabold text-slate-600">장점 · 단점 · 특이사항</span>
+              <textarea id="cmp-memo" rows="3" maxlength="300" placeholder="예) 역세권·초품아 / 위반건축물 베란다 확장, 관리비 320만원 체납, 점유자 연락 두절" class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:bg-white focus:outline-none"></textarea>
+              <span id="cmp-memo-count" class="mt-0.5 block text-right text-[10px] font-bold tabular-nums text-slate-400">0 / 300</span>
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="shrink-0 border-t border-slate-200 bg-white px-3.5 py-2.5">
+          <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-extrabold">
+            <span class="text-slate-500">총 실투자금 <b id="cmp-foot-invest" class="ml-1 text-sm tabular-nums text-slate-900">-</b></span>
+            <span class="text-slate-500">할인율 <b id="cmp-foot-discount" class="ml-1 text-sm tabular-nums text-emerald-600">-</b></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmp-close class="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-extrabold text-slate-600 transition hover:bg-slate-50 active:scale-95">취소</button>
+            <button type="submit" form="cmp-form" id="cmp-save" class="flex-[1.6] rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-extrabold text-white transition hover:bg-slate-800 active:scale-95">저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- SUBTAB E: 경매·시세 사이트 모음 페이지 -->
     <section id="subtab-sites" class="hidden space-y-5">
       <div class="card-soft rounded-2xl p-5 sm:p-6">
@@ -2302,16 +2462,16 @@
     });
 
     function switchCalcSubtab(tab) {
-      ['short', 'check', 'search', 'sites', 'news', 'map'].forEach((t) => {
+      ['short', 'check', 'search', 'sites', 'compare', 'news'].forEach((t) => {
         const el = document.getElementById(`subtab-${t}`);
         if (!el) return;
         el.classList.toggle('hidden', t !== tab);
       });
       const strip = document.getElementById('quick-strip');
-      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search' || tab === 'map');
+      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search' || tab === 'compare');
       const mobBar = document.getElementById('mobile-sticky-bar');
       if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short' || shortMode === 'settle');
-      if (tab === 'map' && typeof HapaMap !== 'undefined' && HapaMap) setTimeout(() => HapaMap.ensure(), 40);
+      if (tab === 'compare') cmpRender();
       document.querySelectorAll('.calc-subtab').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.calctab === tab);
       });
@@ -3612,627 +3772,535 @@
       chkRenderAll();
     }
 
-    /* ===== 서울·수도권 실거래가 미니 지도 (Leaflet + MarkerCluster · 월별 파일) ===== */
-    const HapaMap = (() => {
-      const CENTER = [37.55, 126.95];
-      const START_ZOOM = 10;
-      const INDEX_URL = 'data/trades_index.json';
-      const FALLBACK_URL = 'data/real_trades.json';
-      const MONTH_URL = (m) => `data/trades/${m}.json`;
-      const SEOUL_NAMES = ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'];
-      const REGION_ORDER = ['서울', '경기', '인천'];
-      const PERIODS = [
-        { key: '2m', label: '최근 2개월', months: 2 },
-        { key: '3m', label: '3개월', months: 3 },
-        { key: '6m', label: '6개월', months: 6 },
-        { key: '1y', label: '1년', months: 13 },
-        { key: 'custom', label: '직접 날짜', months: 0 },
+
+    /* ══════════ 관심물건 비교장 (이 기기 localStorage 전용 · 최대 3개) ══════════ */
+    const CMP_KEY = 'hapa_property_compare_v1';
+    const CMP_MAX = 3;
+    const CMP_TYPE = { auction: '경매', trade: '매매', public: '공매' };
+    const CMP_RANK = { r1: '⭐ 1순위', r2: '2순위', r3: '3순위', fav: '찜', none: '' };
+    const CMP_RANK_ORDER = { r1: 0, r2: 1, r3: 2, fav: 3, none: 4 };
+    const CMP_RIGHTS = { clean: '깨끗함', check: '확인 필요', caution: '인수 주의' };
+    const CMP_EVICT = { easy: '쉬움', normal: '보통', hard: '까다로움' };
+    const CMP_ELEV = { yes: '있음', no: '없음' };
+    const CMP_PARK = { yes: '가능', no: '불가' };
+    const CMP_MEMO_MAX = 300;
+    let cmpItems = [];
+    let cmpCat = 'all';
+    let cmpEditing = '';
+
+    const cmpEsc = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const cmpNum = (v) => {
+      const n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    const cmpMan = (man) => (man > 0 ? fmtKorUnit(man * 10000) : '-');
+    function cmpShort(man) {
+      if (!(man > 0)) return '-';
+      if (man < 10000) return Math.round(man).toLocaleString('ko-KR') + '만원';
+      const eok = man / 10000;
+      const digits = eok < 10 ? 2 : 1;
+      return eok.toFixed(digits).replace(/\.?0+$/, '') + '억';
+    }
+    const cmpSigned = (man) => (man < 0 ? '-' + cmpMan(Math.abs(man)) : cmpMan(man));
+    function cmpPct(v) {
+      if (v == null || !Number.isFinite(v)) return '-';
+      return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%';
+    }
+    const cmpDate = (iso) => (iso ? String(iso).replace(/-/g, '.') : '-');
+    const cmpId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    /* --- 계산: 실투자금 / 월 이자 / 할인율 / 예상 차익 --- */
+    function cmpCalc(it) {
+      const base = it.bid > 0 ? it.bid : it.buy;
+      const add = it.deposit + it.repair;
+      return {
+        base,
+        add,
+        byBid: it.bid > 0,
+        invest: base > 0 ? base + add - it.loan : null,
+        monthly: it.loan > 0 && it.rate > 0 ? (it.loan * (it.rate / 100)) / 12 : null,
+        discount: it.market > 0 && base > 0 ? ((it.market - base) / it.market) * 100 : null,
+        profit: it.market > 0 && base > 0 ? it.market - base - add : null
+      };
+    }
+
+    /* --- 저장 / 불러오기 --- */
+    const CMP_NUM_FIELDS = ['market', 'buy', 'bid', 'deposit', 'repair', 'loan', 'rate', 'area', 'year', 'walk'];
+    const CMP_STR_FIELDS = ['name', 'region', 'date', 'floor', 'school', 'memo'];
+    const CMP_ENUM_FIELDS = {
+      type: ['auction', 'trade', 'public'],
+      rank: ['r1', 'r2', 'r3', 'fav', 'none'],
+      elevator: ['yes', 'no', ''],
+      parking: ['yes', 'no', ''],
+      rights: ['clean', 'check', 'caution', ''],
+      eviction: ['easy', 'normal', 'hard', '']
+    };
+    function cmpNormalize(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const it = { id: raw.id || cmpId(), at: Number(raw.at) || 0 };
+      CMP_NUM_FIELDS.forEach((k) => { it[k] = cmpNum(raw[k]); });
+      CMP_STR_FIELDS.forEach((k) => { it[k] = typeof raw[k] === 'string' ? raw[k] : ''; });
+      Object.keys(CMP_ENUM_FIELDS).forEach((k) => {
+        it[k] = CMP_ENUM_FIELDS[k].indexOf(raw[k]) !== -1 ? raw[k] : CMP_ENUM_FIELDS[k][0];
+      });
+      it.rate = Math.min(cmpNum(raw.rate), 30);
+      it.memo = it.memo.slice(0, CMP_MEMO_MAX);
+      return it;
+    }
+    function cmpLoad() {
+      try {
+        const raw = localStorage.getItem(CMP_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          const list = p && Array.isArray(p.items) ? p.items : [];
+          cmpItems = list.map(cmpNormalize).filter(Boolean).slice(0, CMP_MAX);
+        }
+      } catch (_) { cmpItems = []; }
+    }
+    function cmpSave() {
+      try { localStorage.setItem(CMP_KEY, JSON.stringify({ v: 1, items: cmpItems })); } catch (_) {}
+    }
+
+    /* --- 표시 순서: 순위 → 등록순 --- */
+    function cmpSorted() {
+      return cmpItems.slice().sort((a, b) => {
+        const ra = CMP_RANK_ORDER[a.rank] == null ? 4 : CMP_RANK_ORDER[a.rank];
+        const rb = CMP_RANK_ORDER[b.rank] == null ? 4 : CMP_RANK_ORDER[b.rank];
+        return ra !== rb ? ra - rb : (a.at || 0) - (b.at || 0);
+      });
+    }
+
+    /* --- 비교표 행 정의 --- */
+    function cmpRows() {
+      const money = (v, signed) => (v == null ? { t: '-' } : { t: signed ? cmpSigned(v) : cmpShort(v), full: signed ? cmpSigned(v) : cmpMan(v), n: v });
+      return [
+        {
+          key: 'basic', title: '기본 · 일정', cat: 'all',
+          rows: [
+            { label: '구분', cell: (it) => ({ t: CMP_TYPE[it.type] || '-' }) },
+            { label: '지역', text: true, cell: (it) => ({ t: it.region || '-' }) },
+            { label: '입찰일·일정', cell: (it) => ({ t: cmpDate(it.date) }) },
+            { label: '순위·찜', cell: (it) => ({ t: CMP_RANK[it.rank] || '-' }) }
+          ]
+        },
+        {
+          key: 'money', title: '자금 · 수익', cat: 'money',
+          rows: [
+            { label: '감정가·시세', cell: (it) => money(it.market) },
+            { label: '최저가·매수가', cell: (it) => money(it.buy) },
+            { label: '예상 입찰가', cell: (it) => money(it.bid) },
+            { label: '인수 보증금', cell: (it) => money(it.deposit) },
+            { label: '수리·명도비', cell: (it) => money(it.repair) },
+            { label: '예상 대출금', cell: (it) => money(it.loan) },
+            { label: '대출 금리', cell: (it) => ({ t: it.rate > 0 ? cmpPct(it.rate) + ' (연)' : '-', n: it.rate > 0 ? it.rate : null }) },
+            { label: '총 실투자금', badge: 'invest', cell: (it, c) => money(c.invest) },
+            { label: '예상 월 이자', cell: (it, c) => (c.monthly == null ? { t: '-' } : { t: cmpShort(c.monthly), full: cmpMan(c.monthly), n: null }) },
+            { label: '시세 대비 할인율', badge: 'discount', cell: (it, c) => ({ t: cmpPct(c.discount), n: c.discount }) },
+            { label: '예상 차익(세전)', badge: 'profit', neg: true, cell: (it, c) => (c.profit == null ? { t: '-' } : { t: cmpSigned(c.profit), full: cmpSigned(c.profit), n: c.profit }) }
+          ]
+        },
+        {
+          key: 'spec', title: '입지 · 건물 스펙', cat: 'spec',
+          rows: [
+            {
+              label: '전용면적', cell: (it) => (it.area > 0
+                ? { t: `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡`, full: `${(it.area / 3.3058).toFixed(1)}평` }
+                : { t: '-' })
+            },
+            { label: '층·총층', cell: (it) => ({ t: it.floor || '-' }) },
+            {
+              label: '준공연도', cell: (it) => {
+                if (!(it.year > 1900)) return { t: '-' };
+                const age = new Date().getFullYear() - it.year;
+                return { t: `${it.year}년`, full: `${age}년차` };
+              }
+            },
+            { label: '엘리베이터', cell: (it) => ({ t: CMP_ELEV[it.elevator] || '-' }) },
+            { label: '주차', cell: (it) => ({ t: CMP_PARK[it.parking] || '-' }) },
+            { label: '역세권 도보', cell: (it) => ({ t: it.walk > 0 ? `${it.walk}분` : '-' }) },
+            { label: '학군 메모', text: true, cell: (it) => ({ t: it.school || '-' }) }
+          ]
+        },
+        {
+          key: 'risk', title: '권리 · 메모', cat: 'risk',
+          rows: [
+            { label: '권리 상태', cell: (it) => ({ t: CMP_RIGHTS[it.rights] || '-' }) },
+            { label: '명도 난이도', cell: (it) => ({ t: CMP_EVICT[it.eviction] || '-' }) },
+            { label: '장점·단점·특이사항', text: true, cell: (it) => ({ t: it.memo || '-' }) }
+          ]
+        }
       ];
-      const QUICK = [
-        ['all', '수도권 전체'],
-        ['region:서울', '서울 전체'],
-        ['region:경기·인천', '경기·인천 전체'],
-      ];
+    }
 
-      let map = null, cluster = null, loaded = false, loading = false, firstFit = true;
-      let legacyMode = false;
-      let trades = [], meta = {}, availableMonths = [], monthInfo = new Map();
-      let state = { district: 'all', type: 'all', price: 'all', period: '2m', from: '', to: '' };
-      let monthCache = new Map(), inflight = new Map();
-      let markerCache = new Map();
-      let recentTrades = [];
-      let regions = { '서울': SEOUL_NAMES.slice() };
-      let regionTab = '서울';
-      let monthsShown = [];
-      let loadToken = 0;
+    function cmpBest(items) {
+      const best = { invest: null, discount: null, profit: null };
+      const calc = items.map((it) => cmpCalc(it));
+      const inv = calc.filter((c) => c.invest != null && c.invest > 0).map((c) => c.invest);
+      if (inv.length >= 2) best.invest = Math.min.apply(null, inv);
+      const dis = calc.filter((c) => c.discount != null).map((c) => c.discount);
+      if (dis.length >= 2) best.discount = Math.max.apply(null, dis);
+      const pro = calc.filter((c) => c.profit != null).map((c) => c.profit);
+      if (pro.length >= 2) best.profit = Math.max.apply(null, pro);
+      return best;
+    }
 
-      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const won = (man) => fmtKorUnit(man * 10000);
-      const shortEok = (man) => {
-        const e = man / 10000;
-        if (e >= 10) return (Math.round(e * 10) / 10).toFixed(1).replace(/\.0$/, '') + '억';
-        return e.toFixed(1) + '억';
-      };
-      const pyeong = (m2) => (m2 ? (m2 / 3.3058).toFixed(1) : '-');
-      const dongLabel = (t) => `${t[1]} ${t[2]}${t[3] ? ' ' + t[3] : ''}`;
-      const kindLabel = (t) => (t[11] === 0 ? '아파트' : '빌라·다세대');
-      const nameOf = (t) => {
-        const raw = String(t[0] || '').trim();
-        const digits = raw.replace(/[^0-9-]/g, '');
-        if (!raw || (/^[0-9]+(-[0-9]+)?$/.test(digits) && digits.length >= 3)) {
-          return `${kindLabel(t)} ${t[3] || t[2]}`;
+    /* --- 비교표 렌더 --- */
+    function cmpTableRender() {
+      const thead = document.getElementById('cmp-thead');
+      const tbody = document.getElementById('cmp-tbody');
+      const wrap = document.getElementById('cmp-table-wrap');
+      if (!thead || !tbody || !wrap) return;
+      const items = cmpSorted();
+      const show = items.length >= 2;
+      wrap.classList.toggle('hidden', !show);
+      document.getElementById('cmp-table-count').textContent = items.length + '개 비교';
+      if (!show) { thead.innerHTML = ''; tbody.innerHTML = ''; return; }
+
+      thead.innerHTML = `<tr>
+        <th class="cmp-row-label" style="z-index:2;background:#f1f5f9;border-bottom:1px solid #e2e8f0;vertical-align:bottom">항목</th>
+        ${items.map((it, i) => `
+          <th class="cmp-cell" style="background:#f8fafc;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:bottom">
+            <span class="cmp-node">물건 ${i + 1}</span>
+            <span style="display:block;font-size:10.5px;font-weight:800;line-height:1.25;color:#0f172a;word-break:break-all">${cmpEsc(it.name || '이름 없음')}</span>
+            ${it.rank && it.rank !== 'none' ? `<span class="cmp-badge" style="background:#0f172a;color:#fcd34d">${cmpEsc(CMP_RANK[it.rank])}</span>` : ''}
+          </th>`).join('')}
+      </tr>`;
+
+      const best = cmpBest(items);
+      const groups = cmpRows().filter((g) => cmpCat === 'all' ? true : g.key === cmpCat);
+      const badgeText = { invest: '최저', discount: '최고', profit: '최고' };
+      let html = '';
+      groups.forEach((g) => {
+        if (cmpCat === 'all') {
+          html += `<tr class="cmp-group-row"><td colspan="${items.length + 1}">${g.title}</td></tr>`;
         }
-        return raw;
-      };
-      const monthFmt = (m) => `${m.slice(0, 4)}.${m.slice(4)}`;
-      const todayISO = () => {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      };
-
-      function priceBand(price) {
-        if (price <= 50000) return 'low';
-        if (price < 90000) return 'mid';
-        return 'high';
-      }
-
-      /* ---------- 지역 선택 (커스텀 버튼 + 모달) ---------- */
-
-      function districtLabel() {
-        if (state.district === 'all') return '수도권 전체';
-        if (state.district === 'region:서울') return '서울 전체';
-        if (state.district === 'region:경기·인천') return '경기·인천 전체';
-        return state.district;
-      }
-
-      function regionNames(tab) {
-        const list = (regions[tab] || []).filter((n) => n);
-        return list.slice().sort((a, b) => a.localeCompare(b, 'ko'));
-      }
-
-      function regionOfDistrict(name) {
-        for (const r of REGION_ORDER) {
-          if ((regions[r] || []).indexOf(name) !== -1) return r;
-        }
-        return '서울';
-      }
-
-      function buildRegionUI() {
-        const quickBox = document.getElementById('map-region-quick');
-        if (quickBox) {
-          quickBox.innerHTML = QUICK.map(([v, label]) => (
-            `<button type="button" data-region-value="${v}" class="region-quick${state.district === v ? ' is-on' : ''}">${label}</button>`
-          )).join('');
-        }
-        const tabBox = document.getElementById('map-region-tabs');
-        if (tabBox) {
-          tabBox.innerHTML = REGION_ORDER.map((r) => {
-            const n = regionNames(r).length;
-            const unit = r === '경기' ? '곳' : '구';
-            return `<button type="button" data-region-tab="${r}" class="region-tab${regionTab === r ? ' is-on' : ''}">${r} ${n}${unit}</button>`;
-          }).join('');
-        }
-        renderRegionGrid();
-        const label = document.getElementById('map-region-label');
-        if (label) label.textContent = districtLabel();
-      }
-
-      function renderRegionGrid() {
-        const grid = document.getElementById('map-region-grid');
-        if (!grid) return;
-        const names = regionNames(regionTab);
-        if (!names.length) {
-          grid.innerHTML = '<p class="col-span-3 py-6 text-center text-[12px] font-semibold text-slate-400 sm:col-span-4">이 권역의 시·구 정보가 없습니다.</p>';
-          return;
-        }
-        grid.innerHTML = names.map((n) => (
-          `<button type="button" data-region-value="${esc(n)}" class="region-chip${state.district === n ? ' is-on' : ''}">${esc(n)}</button>`
-        )).join('');
-      }
-
-      function openRegion() {
-        const modal = document.getElementById('map-region-modal');
-        const btn = document.getElementById('map-region-btn');
-        if (!modal) return;
-        if (state.district !== 'all' && state.district.indexOf('region:') !== 0) {
-          regionTab = regionOfDistrict(state.district);
-        }
-        buildRegionUI();
-        modal.classList.remove('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-        document.documentElement.style.overflow = 'hidden';
-      }
-
-      function closeRegion() {
-        const modal = document.getElementById('map-region-modal');
-        const btn = document.getElementById('map-region-btn');
-        if (!modal || modal.classList.contains('hidden')) return;
-        modal.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        document.documentElement.style.overflow = '';
-      }
-
-      function setDistrict(v) {
-        state.district = v || 'all';
-        const label = document.getElementById('map-region-label');
-        if (label) label.textContent = districtLabel();
-        closeRegion();
-        if (loaded) render(true);
-      }
-
-      /* ---------- 기간 ---------- */
-
-      function periodMonths(mode) {
-        if (!availableMonths.length) return [];
-        if (mode === 'custom') {
-          const from = (state.from || '').slice(0, 7).replace('-', '');
-          const to = (state.to || '').slice(0, 7).replace('-', '');
-          if (!from || !to) return availableMonths.slice(0, 2);
-          return availableMonths.filter((m) => m >= from && m <= to);
-        }
-        const cfg = PERIODS.find((p) => p.key === mode) || PERIODS[0];
-        return availableMonths.slice(0, cfg.months);
-      }
-
-      function periodLabel() {
-        if (state.period === 'custom' && state.from && state.to) {
-          return `${state.from} ~ ${state.to}`;
-        }
-        if (!monthsShown.length) return '';
-        const a = monthsShown[monthsShown.length - 1], b = monthsShown[0];
-        return `${monthFmt(a)}~${monthFmt(b)} · ${monthsShown.length}개월`;
-      }
-
-      function updateMetaLine() {
-        const el = document.getElementById('map-meta');
-        if (!el) return;
-        const dcount = (meta.districts || []).length;
-        if (legacyMode) {
-          el.textContent = `서울·수도권 ${dcount}개 시·구 · ${trades.length.toLocaleString('ko-KR')}건 · 최근 2개월 통합`;
-          return;
-        }
-        const total = meta.totalCount != null ? meta.totalCount : trades.length;
-        let range = '';
-        if (availableMonths.length) {
-          range = `${monthFmt(availableMonths[availableMonths.length - 1])}~${monthFmt(availableMonths[0])}`;
-        }
-        el.textContent = `서울·수도권 ${dcount}개 시·구 · 전체 ${availableMonths.length}개월 ${Number(total).toLocaleString('ko-KR')}건${range ? ' · ' + range : ''}`;
-      }
-
-      function loadMonth(m) {
-        if (monthCache.has(m)) return Promise.resolve();
-        if (inflight.has(m)) return inflight.get(m);
-        const p = fetch(MONTH_URL(m))
-          .then((r) => {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-          })
-          .then((d) => {
-            monthCache.set(m, Array.isArray(d.trades) ? d.trades : []);
-            inflight.delete(m);
-          })
-          .catch((e) => {
-            inflight.delete(m);
-            throw e;
+        g.rows.forEach((row) => {
+          html += `<tr><th class="cmp-row-label" scope="row">${row.label}</th>`;
+          items.forEach((it) => {
+            const c = cmpCalc(it);
+            const out = row.cell(it, c) || {};
+            const num = typeof out.n === 'number' ? out.n : null;
+            const hit = row.badge && num != null && best[row.badge] != null && Math.abs(num - best[row.badge]) < 0.05;
+            const neg = row.neg && num != null && num < 0;
+            const cls = 'cmp-cell' + (row.text ? ' is-text' : '') + (neg ? ' text-rose-600' : '');
+            const title = out.full ? ` title="${cmpEsc(out.full)}"` : '';
+            html += `<td class="${cls}"><span${title}>${cmpEsc(out.t || '-')}</span>`
+              + (hit ? `<span class="cmp-badge">${badgeText[row.badge]}</span>` : '')
+              + `</td>`;
           });
-        inflight.set(m, p);
-        return p;
-      }
-
-      function applyPeriod(mode, fit) {
-        state.period = mode;
-        document.querySelectorAll('[data-mapperiod]').forEach((b) => b.classList.toggle('is-on', b.dataset.mapperiod === mode));
-        const box = document.getElementById('map-date-range');
-        const showDate = mode === 'custom' && !legacyMode;
-        if (box) {
-          box.classList.toggle('hidden', !showDate);
-          box.classList.toggle('flex', showDate);
-        }
-        if (legacyMode) { render(fit); return; }
-
-        const months = periodMonths(mode);
-        const token = ++loadToken;
-        const need = months.filter((m) => !monthCache.has(m));
-        if (!months.length) {
-          trades = [];
-          monthsShown = [];
-          setStatus('선택한 기간에 해당하는 실거래 데이터가 없습니다. 다른 기간을 선택해 주세요.', true);
-          render(false);
-          return;
-        }
-        if (need.length) {
-          setStatus(`${months.length}개월 중 ${need.length}개 파일을 불러오는 중입니다…`);
-        }
-        Promise.all(need.map((m) => loadMonth(m)))
-          .then(() => {
-            if (token !== loadToken) return;
-            const merged = [];
-            months.forEach((m) => {
-              const rows = monthCache.get(m);
-              if (rows && rows.length) merged.push.apply(merged, rows);
-            });
-            merged.sort((a, b) => (a[6] < b[6] ? 1 : a[6] > b[6] ? -1 : 0));
-            trades = merged;
-            monthsShown = months;
-            if (!loaded) {
-              loaded = true;
-              loading = false;
-              buildRegionUI();
-            }
-            updateMetaLine();
-            render(fit);
-            firstFit = false;
-          })
-          .catch((e) => {
-            if (token !== loadToken) return;
-            setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
-          });
-      }
-
-      function customDefaults() {
-        const fromEl = document.getElementById('map-date-from');
-        const toEl = document.getElementById('map-date-to');
-        if (!fromEl || !toEl || legacyMode) return;
-        const last = availableMonths[0];
-        const prev = availableMonths[1] || last;
-        if (last) {
-          fromEl.max = todayISO();
-          toEl.max = todayISO();
-        }
-        if (!state.from) {
-          state.from = prev ? `${prev.slice(0, 4)}-${prev.slice(4)}-01` : '';
-          fromEl.value = state.from;
-        }
-        if (!state.to) {
-          state.to = todayISO();
-          toEl.value = state.to;
-        }
-        fromEl.min = availableMonths.length ? `${availableMonths[availableMonths.length - 1].slice(0, 4)}-${availableMonths[availableMonths.length - 1].slice(4)}-01` : '';
-      }
-
-      function readCustomDates() {
-        const fromEl = document.getElementById('map-date-from');
-        const toEl = document.getElementById('map-date-to');
-        const from = fromEl ? fromEl.value : '';
-        const to = toEl ? toEl.value : '';
-        if (!from || !to) { showToast('시작일과 종료일을 모두 골라 주세요.'); return false; }
-        if (from > to) { showToast('시작일이 종료일보다 늦습니다. 날짜를 바꿔 주세요.'); return false; }
-        state.from = from;
-        state.to = to;
-        return true;
-      }
-
-      function manageSize() {
-        if (map) setTimeout(() => map.invalidateSize(), 60);
-      }
-
-      /* ---------- 지도 ---------- */
-
-      function ensure() {
-        if (loaded) { manageSize(); return; }
-        if (loading) return;
-        const host = document.getElementById('trade-map');
-        if (!host) return;
-        if (!window.L || !L.markerClusterGroup) {
-          setStatus('지도 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.', true);
-          return;
-        }
-        loading = true;
-        map = L.map(host, { center: CENTER, zoom: START_ZOOM, zoomControl: true, scrollWheelZoom: false, attributionControl: true, preferCanvas: false });
-        map.attributionControl.setPrefix(false);
-        let tileErrors = 0;
-        const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
+          html += '</tr>';
         });
-        tiles.on('tileerror', () => {
-          tileErrors += 1;
-          if (tileErrors === 6) {
-            map.removeLayer(tiles);
-            L.tileLayer('https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png', {
-              maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
-            }).addTo(map);
-          }
-        });
-        tiles.addTo(map);
-        map.on('click', () => { if (!map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable(); });
-        map.on('movestart', () => map.closePopup());
-        setTimeout(() => map.invalidateSize(), 80);
-        load(false);
-      }
+      });
+      tbody.innerHTML = html;
+    }
 
-      function setStatus(msg, isError) {
-        const el = document.getElementById('map-status');
-        if (!el) return;
-        el.textContent = msg;
-        el.className =
-          'rounded-xl px-3 py-2 text-[11px] font-semibold leading-relaxed ' +
-          (isError ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-100' : 'bg-slate-100 text-slate-600');
-      }
+    /* --- 카드 렌더 --- */
+    function cmpCardHtml(it, idx) {
+      const c = cmpCalc(it);
+      const facts = [];
+      const add = (label, val) => { if (val && val !== '-') facts.push([label, val, false]); };
+      add('감정가·시세', it.market > 0 ? cmpMan(it.market) : '');
+      add('최저가·매수가', it.buy > 0 ? cmpShort(it.buy) : '');
+      if (it.bid > 0) add('예상 입찰가', cmpShort(it.bid));
+      if (it.deposit > 0) add('인수 보증금', cmpShort(it.deposit));
+      if (it.repair > 0) add('수리·명도비', cmpShort(it.repair));
+      if (it.loan > 0) add('대출', cmpShort(it.loan) + (it.rate > 0 ? ` · ${cmpPct(it.rate)}` : ''));
+      if (it.area > 0) add('전용', `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡ (${(it.area / 3.3058).toFixed(1)}평)`);
+      if (it.floor) add('층', it.floor);
+      if (it.year > 1900) add('준공', `${it.year}년`);
+      if (it.walk > 0) add('역세권', `도보 ${it.walk}분`);
+      if (it.rights) add('권리', CMP_RIGHTS[it.rights] || '');
+      if (it.eviction) add('명도', CMP_EVICT[it.eviction] || '');
 
-      function load(force) {
-        setStatus('실거래가 데이터를 불러오는 중입니다…');
-        if (force) { monthCache.clear(); inflight.clear(); markerCache.clear(); }
-        fetch(INDEX_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
-          .then((r) => {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-          })
-          .then((d) => {
-            if (!d || !Array.isArray(d.months)) throw new Error('index 형식 오류');
-            legacyMode = false;
-            meta = d;
-            regions = (d.regions && typeof d.regions === 'object') ? d.regions : { '서울': SEOUL_NAMES.slice() };
-            availableMonths = d.months.map((m) => m.month).filter((m) => /^\d{6}$/.test(m));
-            monthInfo = new Map(d.months.map((m) => [m.month, m]));
-            customDefaults();
-            applyPeriod(state.period, firstFit);
-          })
-          .catch(() => {
-            // 인덱스가 없으면 예전 통합 파일로 되돌아간다
-            fetch(FALLBACK_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
-              .then((r) => {
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                return r.json();
-              })
-              .then((d) => {
-                legacyMode = true;
-                meta = d || {};
-                trades = Array.isArray(d.trades) ? d.trades : [];
-                regions = (d.regions && typeof d.regions === 'object') ? d.regions : { '서울': SEOUL_NAMES.slice() };
-                availableMonths = [];
-                monthsShown = [];
-                loaded = true; loading = false;
-                buildRegionUI();
-                updateMetaLine();
-                document.querySelectorAll('[data-mapperiod]').forEach((b) => { b.disabled = true; b.classList.add('opacity-40'); });
-                render(firstFit);
-                firstFit = false;
-              })
-              .catch((e) => {
-                loading = false;
-                setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
-              });
-          });
-      }
+      const sub = [CMP_TYPE[it.type] || '', cmpDate(it.date)];
+      if (it.region) sub.unshift(it.region);
 
-      function inScope(district) {
-        if (state.district === 'all') return true;
-        if (state.district === 'region:서울') return (regions['서울'] || []).indexOf(district) !== -1;
-        if (state.district === 'region:경기·인천') {
-          return ['경기', '인천'].some((r) => (regions[r] || []).indexOf(district) !== -1);
-        }
-        return district === state.district;
-      }
-
-      function matchTrade(t) {
-        if (!inScope(t[1])) return false;
-        if (state.type === 'apt' && t[11] !== 0) return false;
-        if (state.type === 'villa' && t[11] !== 1) return false;
-        if (state.price !== 'all' && priceBand(t[7]) !== state.price) return false;
-        if (state.period === 'custom') {
-          if (state.from && t[6] < state.from) return false;
-          if (state.to && t[6] > state.to) return false;
-        }
-        return true;
-      }
-
-      function tradeMarker(t) {
-        let m = markerCache.get(t);
-        if (m) return m;
-        const icon = L.divIcon({
-          className: 'map-pin-wrap',
-          html: `<span class="map-pin-price">${shortEok(t[7])}</span>`,
-          iconSize: [0, 0], iconAnchor: [0, 0],
-        });
-        m = L.marker([t[4], t[5]], { icon, keyboard: false, title: nameOf(t) + ' ' + shortEok(t[7]), riseOnHover: true });
-        m.on('click', () => selectTrade(t));
-        markerCache.set(t, m);
-        return m;
-      }
-
-      function clusterIcon(c) {
-        const n = c.getAllChildMarkers().length;
-        const size = n < 10 ? 26 : n < 60 ? 32 : n < 300 ? 38 : 44;
-        const cls = n < 60 ? '' : n < 300 ? ' is-mid' : ' is-big';
-        return L.divIcon({
-          html: `<div class="map-cluster${cls}" style="width:${size}px;height:${size}px">${n}</div>`,
-          className: 'map-pin-wrap', iconSize: [size, size],
-        });
-      }
-
-      function render(fit) {
-        if (!map) return;
-        const t = trades.filter(matchTrade);
-        if (cluster) { map.removeLayer(cluster); cluster = null; }
-        cluster = L.markerClusterGroup({
-          showCoverageOnHover: false,
-          maxClusterRadius: 58,
-          disableClusteringAtZoom: 17,
-          chunkedLoading: true,
-          removeOutsideVisibleBounds: true,
-          iconCreateFunction: clusterIcon,
-        });
-        const layer = [];
-        for (let i = 0; i < t.length; i += 1) layer.push(tradeMarker(t[i]));
-        cluster.addLayers(layer);
-        map.addLayer(cluster);
-        if (fit && layer.length) {
-          try {
-            const b = cluster.getBounds();
-            if (b.isValid()) map.fitBounds(b.pad(0.12), { maxZoom: 13, animate: true });
-          } catch (e) { /* ignore */ }
-        }
-
-        const countEl = document.getElementById('map-count');
-        if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건';
-        const pl = periodLabel();
-        setStatus(`${scopeLabel()} · ${pl ? pl + ' ·' : ''} 실거래 ${t.length.toLocaleString('ko-KR')}건 · 지도를 확대하면 개별 거래가 보입니다.`);
-        renderRecent(t);
-      }
-
-      function scopeLabel() {
-        return districtLabel();
-      }
-
-      function navBtn(href, label, cls) {
-        return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold ${cls}">${label}</a>`;
-      }
-
-      function linkButtons(query, extra) {
-        const q = encodeURIComponent(query);
-        return [
-          navBtn('https://m.land.naver.com/search/result/' + q, '네이버 부동산 ↗', 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100'),
-          navBtn('https://map.naver.com/p/search/' + q, '네이버 지도 ↗', 'bg-sky-50 text-sky-800 ring-1 ring-sky-200 hover:bg-sky-100'),
-          navBtn('https://map.kakao.com/link/search/' + q, '카카오맵 ↗', 'bg-amber-50 text-amber-800 ring-1 ring-amber-200 hover:bg-amber-100'),
-          extra || '',
-        ].join('');
-      }
-
-      function cell(label, value, accent) {
-        return `<div class="rounded-xl bg-slate-50 px-2.5 py-2">
-          <p class="text-[10px] font-bold text-slate-500">${label}</p>
-          <p class="mt-0.5 text-[13px] font-extrabold ${accent || 'text-slate-900'} tabular-nums">${value}</p>
-        </div>`;
-      }
-
-      function showDetail(html) {
-        const box = document.getElementById('map-detail');
-        if (!box) return;
-        box.className = 'card-soft rounded-2xl p-3.5 sm:p-4';
-        box.innerHTML = html;
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      function closeDetail() {
-        const box = document.getElementById('map-detail');
-        if (!box) return;
-        box.className = 'hidden';
-        box.innerHTML = '';
-      }
-
-      function selectTrade(t) {
-        if (map) map.setView([t[4], t[5]], Math.max(map.getZoom(), 16), { animate: true });
-        const approx = t[12] ? ' <span class="text-[10px] font-bold text-amber-600">(동 위치 기준)</span>' : '';
-        showDetail(`
+      return `
+        <article class="card-soft rounded-2xl p-3.5 sm:p-4">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-700">${kindLabel(t)}</span>
-                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(nameOf(t))}</h3>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="rounded-md bg-slate-900 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white">${cmpEsc(CMP_TYPE[it.type] || '물건')}</span>
+                ${it.rank && it.rank !== 'none' ? `<span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-amber-800 ring-1 ring-inset ring-amber-300">${cmpEsc(CMP_RANK[it.rank])}</span>` : ''}
+                <span class="cmp-node">물건 ${idx + 1}</span>
               </div>
-              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">${esc(dongLabel(t))}${approx}</p>
+              <h3 class="mt-1 break-all text-[13.5px] font-extrabold leading-snug text-slate-900">${cmpEsc(it.name || '이름 없음')}</h3>
+              <p class="mt-0.5 break-all text-[10.5px] font-semibold text-slate-500">${cmpEsc(sub.filter(Boolean).join(' · ') || '일정 미정')}</p>
             </div>
-            <button type="button" data-map-close class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="상세 닫기">
-              <i data-lucide="x" class="h-4 w-4"></i>
-            </button>
+            <div class="flex shrink-0 items-center gap-1">
+              <button type="button" data-cmp-edit="${cmpEsc(it.id)}" aria-label="물건 수정" class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition hover:bg-slate-200 active:scale-95">
+                <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+              </button>
+              <button type="button" data-cmp-del="${cmpEsc(it.id)}" aria-label="물건 삭제" class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-600 transition hover:bg-rose-100 active:scale-95">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
           </div>
-          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            ${cell('거래금액', won(t[7]), 'text-blue-700')}
-            ${cell('전용면적', `${t[8] ? t[8].toFixed(2) : '-'}㎡ · ${pyeong(t[8])}평`)}
-            ${cell('층', t[9] ? t[9] + '층' : '-')}
-            ${cell('계약일', t[6])}
+
+          <div class="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-50 p-2.5 ring-1 ring-inset ring-slate-200/70">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold text-slate-500">총 실투자금${c.byBid ? ' (입찰가 기준)' : ''}</span>
+              <b class="block truncate text-[13px] font-extrabold tabular-nums text-slate-900">${c.invest == null ? '-' : cmpMan(c.invest)}</b>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold text-slate-500">시세 대비 할인율</span>
+              <b class="block truncate text-[13px] font-extrabold tabular-nums ${c.discount != null && c.discount < 0 ? 'text-rose-600' : 'text-emerald-600'}">${cmpPct(c.discount)}</b>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold text-slate-500">예상 월 이자</span>
+              <b class="block truncate text-[13px] font-extrabold tabular-nums text-slate-900">${c.monthly == null ? '-' : cmpShort(c.monthly)}</b>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold text-slate-500">예상 차익 (세전)</span>
+              <b class="block truncate text-[13px] font-extrabold tabular-nums ${c.profit != null && c.profit < 0 ? 'text-rose-600' : 'text-slate-900'}">${c.profit == null ? '-' : cmpSigned(c.profit)}</b>
+            </div>
           </div>
-          <div class="mt-2 rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] font-semibold text-slate-600">건축년도 ${t[10] || '-'}년 · ${kindLabel(t)} · ${t[7] ? shortEok(t[7]) : '-'}</div>
-          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(`${t[1]} ${t[2]} ${nameOf(t)}`)}</div>
-        `);
-        if (window.lucide) lucide.createIcons();
+
+          ${facts.length ? `<dl class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10.5px] leading-snug">
+            ${facts.map(([k, v]) => `<div class="flex min-w-0 items-baseline justify-between gap-1 border-b border-dashed border-slate-100 pb-0.5">
+              <dt class="shrink-0 font-bold text-slate-400">${k}</dt>
+              <dd class="min-w-0 break-all text-right font-extrabold text-slate-700">${cmpEsc(v)}</dd>
+            </div>`).join('')}
+          </dl>` : ''}
+
+          ${it.school ? `<p class="mt-2 flex items-start gap-1 rounded-lg bg-indigo-50/70 px-2 py-1.5 text-[10.5px] font-semibold leading-snug text-indigo-900"><i data-lucide="school" class="mt-0.5 h-3 w-3 shrink-0"></i><span class="min-w-0 break-all">${cmpEsc(it.school)}</span></p>` : ''}
+          ${it.memo ? `<p class="mt-2 whitespace-pre-wrap break-words rounded-lg bg-amber-50/70 px-2 py-1.5 text-[10.5px] font-semibold leading-snug text-amber-950 ring-1 ring-inset ring-amber-100">${cmpEsc(it.memo)}</p>` : ''}
+        </article>`;
+    }
+
+    function cmpRender() {
+      const items = cmpSorted();
+      const n = items.length;
+      const badge = document.getElementById('cmp-count-badge');
+      if (badge) badge.textContent = `${n} / ${CMP_MAX}`;
+      const empty = document.getElementById('cmp-empty');
+      if (empty) empty.classList.toggle('hidden', n > 0);
+      const cards = document.getElementById('cmp-cards');
+      if (cards) {
+        const addTile = n < CMP_MAX && n > 0
+          ? `<button type="button" id="cmp-add-tile" class="flex min-h-[120px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-300 bg-white/60 px-3 py-4 text-slate-500 transition hover:border-slate-400 hover:bg-white active:scale-[.99]">
+              <i data-lucide="plus" class="h-5 w-5"></i>
+              <span class="text-[11.5px] font-extrabold">물건 추가 (${n}/${CMP_MAX})</span>
+              <span class="text-[10px] font-semibold text-slate-400">${n === 1 ? '2개부터 나란히 비교표가 만들어집니다' : '하나 더 넣고 3개까지 비교'}</span>
+            </button>`
+          : '';
+        cards.innerHTML = items.map((it, i) => cmpCardHtml(it, i)).join('') + addTile;
+        const tile = document.getElementById('cmp-add-tile');
+        if (tile) tile.addEventListener('click', () => cmpOpen(''));
       }
+      const addBtn = document.getElementById('cmp-add');
+      if (addBtn) addBtn.disabled = n >= CMP_MAX;
+      const note = document.getElementById('cmp-limit-note');
+      if (note) note.textContent = n >= CMP_MAX ? '최대 3개까지 비교 · 추가하려면 하나를 삭제하세요' : `최대 3개까지 비교 (${n}/${CMP_MAX})`;
+      const resetBtn = document.getElementById('cmp-reset');
+      if (resetBtn) resetBtn.disabled = n === 0;
+      if (resetBtn) resetBtn.classList.toggle('opacity-40', n === 0);
+      cmpTableRender();
+      if (window.lucide) lucide.createIcons();
+    }
 
-      function renderRecent(t) {
-        recentTrades = t.slice(0, 12);
-        const box = document.getElementById('map-recent');
-        if (!box) return;
-        const rows = [];
-        recentTrades.forEach((x, i) => {
-          rows.push(`<button type="button" data-trade-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-blue-50/60">
-            <span class="min-w-0">
-              <span class="block truncate text-[12px] font-bold text-slate-800">${esc(nameOf(x))} <span class="text-[9px] font-bold text-slate-400">${kindLabel(x)}</span></span>
-              <span class="block truncate text-[10px] font-semibold text-slate-500">${esc(x[1])} ${esc(x[2])} · ${x[6]}</span>
-            </span>
-            <span class="shrink-0 text-[11px] font-extrabold text-blue-700 tabular-nums">${won(x[7])}</span>
-          </button>`);
-        });
-        box.innerHTML = rows.length ? rows.join('') : '<p class="py-3 text-center text-[11px] font-semibold text-slate-400">조건에 맞는 거래가 없습니다.</p>';
+    /* --- 입력 모달 --- */
+    function cmpSetVal(id, v) {
+      const el = document.getElementById(id);
+      if (el) el.value = v == null ? '' : v;
+    }
+    function cmpOpen(id) {
+      const modal = document.getElementById('cmp-modal');
+      if (!modal) return;
+      if (!id && cmpItems.length >= CMP_MAX) { showToast(`비교장은 최대 ${CMP_MAX}개까지입니다. 하나를 삭제한 뒤 추가해 주세요.`); return; }
+      const it = id ? cmpItems.find((x) => x.id === id) : null;
+      cmpEditing = it ? it.id : '';
+      document.getElementById('cmp-modal-title').textContent = it ? '물건 수정' : '물건 추가';
+      cmpSetVal('cmp-id', cmpEditing);
+      cmpSetVal('cmp-name', it ? it.name : '');
+      cmpSetVal('cmp-type', it ? it.type : 'auction');
+      cmpSetVal('cmp-rank', it ? it.rank : 'none');
+      cmpSetVal('cmp-region', it ? it.region : '');
+      cmpSetVal('cmp-date', it ? it.date : '');
+      CMP_NUM_FIELDS.forEach((k) => cmpSetVal('cmp-' + k, it ? (it[k] > 0 ? it[k] : '') : ''));
+      ['floor', 'school', 'memo'].forEach((k) => cmpSetVal('cmp-' + k, it ? it[k] : ''));
+      ['elevator', 'parking', 'rights', 'eviction'].forEach((k) => cmpSetVal('cmp-' + k, it ? it[k] : ''));
+      cmpUpdateLive();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => { const f = document.getElementById('cmp-name'); if (f && !it) f.focus(); }, 40);
+      if (window.lucide) lucide.createIcons();
+    }
+    function cmpClose() {
+      const modal = document.getElementById('cmp-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      cmpEditing = '';
+    }
+
+    function cmpReadForm() {
+      const val = (k) => { const el = document.getElementById('cmp-' + k); return el ? el.value : ''; };
+      return {
+        name: String(val('name')).trim().slice(0, 60),
+        type: val('type') || 'auction',
+        rank: val('rank') || 'none',
+        region: String(val('region')).trim().slice(0, 40),
+        date: val('date') || '',
+        market: cmpNum(val('market')),
+        buy: cmpNum(val('buy')),
+        bid: cmpNum(val('bid')),
+        deposit: cmpNum(val('deposit')),
+        repair: cmpNum(val('repair')),
+        loan: cmpNum(val('loan')),
+        rate: Math.min(cmpNum(val('rate')), 30),
+        area: cmpNum(val('area')),
+        floor: String(val('floor')).trim().slice(0, 12),
+        year: cmpNum(val('year')),
+        walk: cmpNum(val('walk')),
+        elevator: val('elevator'),
+        parking: val('parking'),
+        school: String(val('school')).trim().slice(0, 60),
+        rights: val('rights'),
+        eviction: val('eviction'),
+        memo: String(val('memo')).trim().slice(0, CMP_MEMO_MAX)
+      };
+    }
+
+    function cmpUpdateLive() {
+      const it = cmpReadForm();
+      const c = cmpCalc(it);
+      const moneyHint = (id, v) => { const el = document.getElementById('cmp-fmt-' + id); if (el) el.textContent = v > 0 ? fmtKorUnit(v * 10000) : ''; };
+      moneyHint('market', it.market);
+      moneyHint('buy', it.buy);
+      moneyHint('bid', it.bid);
+      moneyHint('deposit', it.deposit);
+      moneyHint('repair', it.repair);
+      moneyHint('loan', it.loan);
+      const areaEl = document.getElementById('cmp-fmt-area');
+      if (areaEl) areaEl.textContent = it.area > 0 ? `${(it.area / 3.3058).toFixed(1)}평` : '';
+      const yearEl = document.getElementById('cmp-fmt-year');
+      if (yearEl) yearEl.textContent = it.year > 1900 ? `${new Date().getFullYear() - it.year}년차` : '';
+      const bidEl = document.getElementById('cmp-fmt-bid');
+      if (bidEl && it.bid > 0) bidEl.textContent += ' · 실투자금 기준';
+      const invest = document.getElementById('cmp-live-invest');
+      if (invest) invest.textContent = c.invest == null ? '-' : cmpShort(c.invest);
+      const interest = document.getElementById('cmp-live-interest');
+      if (interest) interest.textContent = c.monthly == null ? '-' : cmpShort(c.monthly);
+      const disc = document.getElementById('cmp-live-discount');
+      if (disc) disc.textContent = cmpPct(c.discount);
+      const profit = document.getElementById('cmp-live-profit');
+      if (profit) {
+        profit.textContent = c.profit == null ? '-' : cmpSigned(c.profit);
+        profit.classList.toggle('text-rose-600', c.profit != null && c.profit < 0);
+        profit.classList.toggle('text-slate-900', c.profit == null || c.profit >= 0);
       }
+      const footInvest = document.getElementById('cmp-foot-invest');
+      if (footInvest) footInvest.textContent = c.invest == null ? '-' : cmpShort(c.invest);
+      const footDisc = document.getElementById('cmp-foot-discount');
+      if (footDisc) {
+        footDisc.textContent = cmpPct(c.discount);
+        footDisc.classList.toggle('text-rose-600', c.discount != null && c.discount < 0);
+        footDisc.classList.toggle('text-emerald-600', c.discount == null || c.discount >= 0);
+      }
+      const memo = document.getElementById('cmp-memo');
+      const count = document.getElementById('cmp-memo-count');
+      if (memo && count) count.textContent = `${memo.value.length} / ${CMP_MEMO_MAX}`;
+    }
 
-      function bindFilters() {
-        const regionBtn = document.getElementById('map-region-btn');
-        if (regionBtn) regionBtn.addEventListener('click', openRegion);
-
-        const modal = document.getElementById('map-region-modal');
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target.closest('[data-region-close]')) { closeRegion(); return; }
-            const tabBtn = e.target.closest('[data-region-tab]');
-            if (tabBtn) {
-              regionTab = tabBtn.dataset.regionTab;
-              buildRegionUI();
-              return;
-            }
-            const pick = e.target.closest('[data-region-value]');
-            if (pick) setDistrict(pick.dataset.regionValue);
-          });
+    function cmpSubmit(e) {
+      if (e) e.preventDefault();
+      const isEdit = !!cmpEditing;
+      const it = cmpReadForm();
+      if (!it.name) {
+        showToast('물건명(또는 사건번호)을 입력해 주세요.');
+        const f = document.getElementById('cmp-name');
+        if (f) f.focus();
+        return;
+      }
+      if (!cmpEditing && cmpItems.length >= CMP_MAX) {
+        showToast(`비교장은 최대 ${CMP_MAX}개까지입니다.`);
+        return;
+      }
+      if (cmpEditing) {
+        const idx = cmpItems.findIndex((x) => x.id === cmpEditing);
+        if (idx === -1) {
+          cmpItems.push({ ...it, id: cmpId(), at: Date.now() });
+        } else {
+          cmpItems[idx] = { ...it, id: cmpEditing, at: cmpItems[idx].at || Date.now() };
         }
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRegion(); });
+      } else {
+        cmpItems.push({ ...it, id: cmpId(), at: Date.now() });
+      }
+      cmpSave();
+      cmpRender();
+      cmpClose();
+      showToast(isEdit ? '물건 정보를 수정했습니다.' : '비교장에 물건을 추가했습니다.');
+    }
 
-        document.querySelectorAll('[data-mapperiod]').forEach((b) => b.addEventListener('click', () => {
-          const mode = b.dataset.mapperiod;
-          if (mode === 'custom') {
-            customDefaults();
-            if (!readCustomDates()) return;
-          }
-          if (loaded) applyPeriod(mode, true);
-          else state.period = mode;
-        }));
+    function cmpDelete(id) {
+      const it = cmpItems.find((x) => x.id === id);
+      if (!it) return;
+      if (!window.confirm(`"${it.name || '이름 없음'}"을(를) 비교장에서 삭제할까요?`)) return;
+      cmpItems = cmpItems.filter((x) => x.id !== id);
+      cmpSave();
+      cmpRender();
+      showToast('삭제했습니다.', 1600);
+    }
 
-        ['map-date-from', 'map-date-to'].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.addEventListener('change', () => {
-            if (!loaded) return;
-            if (readCustomDates()) applyPeriod('custom', true);
-          });
-        });
-        const applyBtn = document.getElementById('map-date-apply');
-        if (applyBtn) applyBtn.addEventListener('click', () => {
-          if (!loaded) return;
-          if (readCustomDates()) applyPeriod('custom', true);
-        });
+    function cmpResetAll() {
+      if (!cmpItems.length) return;
+      if (!window.confirm('비교장의 물건을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+      cmpItems = [];
+      cmpSave();
+      cmpRender();
+      showToast('비교장을 비웠습니다.', 1600);
+    }
 
-        document.querySelectorAll('[data-maptype]').forEach((b) => b.addEventListener('click', () => {
-          state.type = b.dataset.maptype;
-          document.querySelectorAll('[data-maptype]').forEach((x) => x.classList.toggle('is-on', x === b));
-          if (loaded) render();
-        }));
-        document.querySelectorAll('[data-mapprice]').forEach((b) => b.addEventListener('click', () => {
-          state.price = b.dataset.mapprice;
-          document.querySelectorAll('[data-mapprice]').forEach((x) => x.classList.toggle('is-on', x === b));
-          if (loaded) render();
-        }));
-        const reload = document.getElementById('btn-map-reload');
-        if (reload) reload.addEventListener('click', () => {
-          if (!loaded) { ensure(); return; }
-          load(true);
-          showToast('실거래가 데이터를 새로 불러옵니다.');
-        });
-        const detail = document.getElementById('map-detail');
-        if (detail) detail.addEventListener('click', (e) => {
-          if (e.target.closest('[data-map-close]')) closeDetail();
-        });
-        const recent = document.getElementById('map-recent');
-        if (recent) recent.addEventListener('click', (e) => {
-          const tb = e.target.closest('[data-trade-idx]');
-          if (tb) { const x = recentTrades[Number(tb.dataset.tradeIdx)]; if (x) selectTrade(x); }
+    function cmpInit() {
+      cmpLoad();
+      const modal = document.getElementById('cmp-modal');
+      const addBtn = document.getElementById('cmp-add');
+      if (addBtn) addBtn.addEventListener('click', () => cmpOpen(''));
+      const addEmpty = document.getElementById('cmp-add-empty');
+      if (addEmpty) addEmpty.addEventListener('click', () => cmpOpen(''));
+      const resetBtn = document.getElementById('cmp-reset');
+      if (resetBtn) resetBtn.addEventListener('click', cmpResetAll);
+      const cards = document.getElementById('cmp-cards');
+      if (cards) {
+        cards.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-cmp-del]');
+          if (del) { cmpDelete(del.getAttribute('data-cmp-del')); return; }
+          const ed = e.target.closest('[data-cmp-edit]');
+          if (ed) cmpOpen(ed.getAttribute('data-cmp-edit'));
         });
       }
-
-      function init() {
-        bindFilters();
-        buildRegionUI();
+      const tabs = document.getElementById('cmp-cat-tabs');
+      if (tabs) {
+        tabs.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-cmpcat]');
+          if (!b) return;
+          cmpCat = b.getAttribute('data-cmpcat');
+          tabs.querySelectorAll('[data-cmpcat]').forEach((x) => x.classList.toggle('is-on', x === b));
+          cmpTableRender();
+        });
       }
-
-      return { init, ensure };
-    })();
-    window.HapaMap = HapaMap;
+      const form = document.getElementById('cmp-form');
+      if (form) {
+        form.addEventListener('submit', cmpSubmit);
+        form.addEventListener('input', cmpUpdateLive);
+        form.addEventListener('change', cmpUpdateLive);
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target.closest('[data-cmp-close]')) cmpClose();
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && !modal.classList.contains('hidden')) cmpClose();
+        });
+      }
+      cmpRender();
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
@@ -4248,7 +4316,7 @@
       renderQuote();
       renderNews();
       tryLoadDailyNews(false);
-      HapaMap.init();
+      cmpInit();
     });
   </script>
 </body>
