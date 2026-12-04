@@ -10,6 +10,12 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- 실거래가 미니 지도: Leaflet + MarkerCluster -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
     body {
@@ -49,6 +55,37 @@
     @media (max-width: 640px) {
       input, select { font-size: 16px !important; }
     }
+    /* --- 실거래가 지도 핀 --- */
+    .map-pin-wrap { background: transparent; border: 0; }
+    .map-pin-price, .map-pin-auction {
+      position: absolute; left: 0; top: 0; transform: translate(-50%, -100%);
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+      padding: 1px 5px; border-radius: 9999px; font-size: 10px; font-weight: 800;
+      line-height: 15px; color: #fff; border: 1.5px solid rgba(255,255,255,.95);
+      box-shadow: 0 2px 6px rgba(15,23,42,.35); letter-spacing: -.02em;
+    }
+    .map-pin-price { background: #2563eb; }
+    .map-pin-price::after {
+      content: ''; position: absolute; left: 50%; bottom: -3.5px; width: 5px; height: 5px;
+      background: #2563eb; transform: translateX(-50%) rotate(45deg); border-right: 1.5px solid rgba(255,255,255,.95); border-bottom: 1.5px solid rgba(255,255,255,.95);
+    }
+    .map-pin-auction { background: #e11d48; font-size: 9.5px; padding: 1px 5px; z-index: 900; }
+    .map-pin-auction::after {
+      content: ''; position: absolute; left: 50%; bottom: -3.5px; width: 5px; height: 5px;
+      background: #e11d48; transform: translateX(-50%) rotate(45deg); border-right: 1.5px solid rgba(255,255,255,.95); border-bottom: 1.5px solid rgba(255,255,255,.95);
+    }
+    .map-cluster {
+      display: flex; align-items: center; justify-content: center; border-radius: 9999px;
+      background: rgba(37,99,235,.92); color: #fff; font-weight: 800; font-size: 11px;
+      border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.3);
+    }
+    .map-cluster.is-mid { background: rgba(29,78,216,.95); }
+    .map-cluster.is-big { background: rgba(30,58,138,.96); }
+    .leaflet-container { font-family: 'Noto Sans KR', sans-serif; background: #eef2f7; }
+    .leaflet-popup-content { margin: 10px 12px; font-size: 12px; }
+    .map-chip { border-radius: 9999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,.12); color: #cbd5e1; border: 1px solid rgba(255,255,255,.14); transition: .15s; }
+    .map-chip.is-on { background: #fff; color: #0f172a; border-color: #fff; }
+    .map-chip:active { transform: scale(.96); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -96,11 +133,12 @@
 
       <!-- Mode Sub-tabs -->
       <div class="no-scrollbar flex w-full sm:w-auto items-center justify-between gap-0.5 overflow-x-auto whitespace-nowrap rounded-2xl bg-slate-900 p-1 text-white shadow-sm">
-        <button type="button" data-calctab="news" class="calc-subtab flex-1 rounded-xl bg-white px-1.5 py-1.5 text-[11px] font-extrabold leading-tight text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm">뉴스</button>
-        <button type="button" data-calctab="search" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">검색</button>
-        <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">사이트</button>
-        <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">계산기</button>
-        <button type="button" data-calctab="check" class="calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm">체크리스트</button>
+        <button type="button" data-calctab="news" class="calc-subtab flex-1 rounded-xl bg-white px-0.5 py-1.5 text-[10px] font-extrabold leading-tight tracking-tighter text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">뉴스</button>
+        <button type="button" data-calctab="search" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">검색</button>
+        <button type="button" data-calctab="map" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">지도</button>
+        <button type="button" data-calctab="sites" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">사이트</button>
+        <button type="button" data-calctab="short" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">계산기</button>
+        <button type="button" data-calctab="check" class="calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal">체크리스트</button>
       </div>
     </div>
   </header>
@@ -1017,7 +1055,73 @@
         <p class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">복사 + 열기 버튼은 검색어를 클립보드에 복사한 뒤 사이트를 새 탭으로 열어요. 열린 창의 검색창에 붙여넣기(Ctrl+V)만 하면 됩니다.</p>
       </div>
     </section>
-    <!-- SUBTAB D: 경매·시세 사이트 모음 페이지 -->
+    <!-- SUBTAB D: 서울 전체 실거래가 미니 지도 -->
+    <section id="subtab-map" class="hidden space-y-3">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-800 p-4 text-white shadow-xl sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="flex items-center gap-2 text-base font-extrabold tracking-tight sm:text-lg">
+              <i data-lucide="map" class="h-5 w-5 text-amber-400"></i>
+              서울 실거래가 지도
+            </h2>
+            <p id="map-meta" class="mt-0.5 text-[11px] font-semibold text-slate-400">불러오는 중…</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button id="btn-map-reload" type="button" class="inline-flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95">
+              <i data-lucide="refresh-cw" class="h-3 w-3"></i>새로고침
+            </button>
+            <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-emerald-400/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 ring-1 ring-emerald-300/30 transition hover:bg-emerald-400/25">국토부 ↗</a>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <label for="map-district" class="sr-only">자치구 선택</label>
+          <select id="map-district" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-white/40 sm:flex-none sm:w-40">
+            <option value="all">서울 전체</option>
+          </select>
+          <span id="map-count" class="rounded-xl bg-white/10 px-2.5 py-2 text-[11px] font-extrabold text-amber-300 tabular-nums">0건</span>
+        </div>
+
+        <div class="mt-2 flex flex-wrap items-center gap-1">
+          <span class="mr-0.5 text-[10px] font-bold text-slate-400">유형</span>
+          <button type="button" data-maptype="all" class="map-chip is-on">전체</button>
+          <button type="button" data-maptype="apt" class="map-chip">아파트</button>
+          <button type="button" data-maptype="villa" class="map-chip">빌라·다세대</button>
+          <button type="button" data-maptype="auction" class="map-chip">경매관심</button>
+        </div>
+        <div class="mt-1.5 flex flex-wrap items-center gap-1">
+          <span class="mr-0.5 text-[10px] font-bold text-slate-400">가격</span>
+          <button type="button" data-mapprice="all" class="map-chip is-on">전체</button>
+          <button type="button" data-mapprice="low" class="map-chip">5억 이하</button>
+          <button type="button" data-mapprice="mid" class="map-chip">5~9억</button>
+          <button type="button" data-mapprice="high" class="map-chip">9억+</button>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+        <div id="trade-map" class="h-[56vh] min-h-[340px] w-full bg-slate-100"></div>
+        <div class="pointer-events-none absolute bottom-2 left-2 z-[800] flex flex-col gap-1 rounded-xl bg-white/90 px-2 py-1.5 text-[10px] font-extrabold text-slate-700 shadow ring-1 ring-slate-200">
+          <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-blue-600"></span>실거래가</span>
+          <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-600"></span>경매 관심</span>
+          <span class="flex items-center gap-1 text-slate-500"><span class="h-2 w-2 rounded-full bg-blue-900"></span>숫자 = 묶인 건수</span>
+        </div>
+      </div>
+
+      <div id="map-status" class="rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-semibold leading-relaxed text-slate-600">지도를 준비하고 있습니다…</div>
+
+      <div id="map-detail" class="hidden"></div>
+
+      <div class="card-soft rounded-2xl p-3 sm:p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[13px] font-extrabold text-slate-900">필터 결과 최근 거래</h3>
+          <span class="text-[10px] font-bold text-slate-500">핀을 누르면 지도에서 위치를 봅니다</span>
+        </div>
+        <div id="map-recent" class="mt-2 divide-y divide-slate-100"></div>
+      </div>
+
+      <p class="px-1 text-[10px] leading-relaxed text-slate-400">출처: 국토교통부 실거래가 공개시스템(data.go.kr) · 아파트·연립다세대 매매 신고분 중 최신순 발췌 · 계약 해제 건 제외. 경매 정보는 2026-12-01 기준으로 이후 변경될 수 있습니다.</p>
+    </section>
+    <!-- SUBTAB E: 경매·시세 사이트 모음 페이지 -->
     <section id="subtab-sites" class="hidden space-y-5">
       <div class="card-soft rounded-2xl p-5 sm:p-6">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
@@ -2124,20 +2228,21 @@
     });
 
     function switchCalcSubtab(tab) {
-      ['short', 'check', 'search', 'sites', 'news'].forEach((t) => {
+      ['short', 'check', 'search', 'sites', 'news', 'map'].forEach((t) => {
         const el = document.getElementById(`subtab-${t}`);
         if (!el) return;
         el.classList.toggle('hidden', t !== tab);
       });
       const strip = document.getElementById('quick-strip');
-      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search');
+      if (strip) strip.classList.toggle('hidden', tab === 'sites' || tab === 'news' || tab === 'search' || tab === 'map');
       const mobBar = document.getElementById('mobile-sticky-bar');
       if (mobBar) mobBar.classList.toggle('hidden', tab !== 'short' || shortMode === 'settle');
+      if (tab === 'map' && typeof HapaMap !== 'undefined' && HapaMap) setTimeout(() => HapaMap.ensure(), 40);
       document.querySelectorAll('.calc-subtab').forEach((b) => {
         const active = b.dataset.calctab === tab;
         b.className = active
-          ? 'calc-subtab flex-1 rounded-xl bg-white px-1.5 py-1.5 text-[11px] font-extrabold leading-tight text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm'
-          : 'calc-subtab flex-1 rounded-xl px-1.5 py-1.5 text-[11px] font-bold leading-tight text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm';
+          ? 'calc-subtab flex-1 rounded-xl bg-white px-0.5 py-1.5 text-[10px] font-extrabold leading-tight tracking-tighter text-slate-900 transition sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal'
+          : 'calc-subtab flex-1 rounded-xl px-0.5 py-1.5 text-[10px] font-bold leading-tight tracking-tighter text-slate-300 transition hover:text-white sm:flex-none sm:px-3.5 sm:text-sm sm:tracking-normal';
       });
     }
     document.getElementById('btn-open-sites-tab').addEventListener('click', () => switchCalcSubtab('sites'));
@@ -3436,6 +3541,363 @@
       chkRenderAll();
     }
 
+    /* ===== 서울 전체 실거래가 미니 지도 (Leaflet + MarkerCluster) ===== */
+    const HapaMap = (() => {
+      const CENTER = [37.5665, 126.9780];
+      const START_ZOOM = 11;
+      const DATA_URL = 'data/real_trades.json';
+      const DISTRICT_NAMES = ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'];
+
+      let map = null, cluster = null, loaded = false, loading = false;
+      let trades = [], auctions = [], meta = {};
+      let state = { district: 'all', type: 'all', price: 'all' };
+      let markerCache = new Map(), auctionMarkerCache = new Map();
+      let recentTrades = [], recentAuctions = [];
+
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const won = (man) => fmtKorUnit(man * 10000);
+      const shortEok = (man) => {
+        const e = man / 10000;
+        if (e >= 10) return (Math.round(e * 10) / 10).toFixed(1).replace(/\.0$/, '') + '억';
+        return e.toFixed(1) + '억';
+      };
+      const pyeong = (m2) => (m2 ? (m2 / 3.3058).toFixed(1) : '-');
+      const dongLabel = (t) => `${t[1]} ${t[2]}${t[3] ? ' ' + t[3] : ''}`;
+      const kindLabel = (t) => (t[11] === 0 ? '아파트' : '빌라·다세대');
+
+      function priceBand(price) {
+        if (price <= 50000) return 'low';
+        if (price < 90000) return 'mid';
+        return 'high';
+      }
+
+      function buildDistrictOptions() {
+        const sel = document.getElementById('map-district');
+        if (!sel || sel.dataset.ready) return;
+        const names = (meta.districts && meta.districts.length ? meta.districts : DISTRICT_NAMES);
+        names.forEach((n) => {
+          const o = document.createElement('option');
+          o.value = n; o.textContent = n;
+          o.className = 'text-slate-900';
+          sel.appendChild(o);
+        });
+        sel.dataset.ready = '1';
+      }
+
+      function manageSize() {
+        if (map) setTimeout(() => map.invalidateSize(), 60);
+      }
+
+      function ensure() {
+        if (loaded) { manageSize(); return; }
+        if (loading) return;
+        const host = document.getElementById('trade-map');
+        if (!host) return;
+        if (!window.L || !L.markerClusterGroup) {
+          setStatus('지도 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.', true);
+          return;
+        }
+        loading = true;
+        map = L.map(host, { center: CENTER, zoom: START_ZOOM, zoomControl: true, scrollWheelZoom: false, attributionControl: true, preferCanvas: false });
+        map.attributionControl.setPrefix(false);
+        let tileErrors = 0;
+        const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+          subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO',
+        });
+        carto.on('tileerror', () => {
+          tileErrors += 1;
+          if (tileErrors === 6) {
+            map.removeLayer(carto);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
+            }).addTo(map);
+          }
+        });
+        carto.addTo(map);
+        map.on('click', () => { if (!map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable(); });
+        map.on('movestart', () => map.closePopup());
+        setTimeout(() => map.invalidateSize(), 80);
+        load(false);
+      }
+
+      function setStatus(msg, isError) {
+        const el = document.getElementById('map-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.className =
+          'rounded-xl px-3 py-2 text-[11px] font-semibold leading-relaxed ' +
+          (isError ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-100' : 'bg-slate-100 text-slate-600');
+      }
+
+      function load(force) {
+        setStatus('실거래가 데이터를 불러오는 중입니다…');
+        fetch(DATA_URL + (force ? '?v=' + Date.now() : ''), { cache: force ? 'no-store' : 'default' })
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((d) => {
+            meta = d || {};
+            trades = Array.isArray(d.trades) ? d.trades : [];
+            auctions = Array.isArray(d.auctions) ? d.auctions : [];
+            loaded = true; loading = false;
+            buildDistrictOptions();
+            const months = (d.months || []).slice().sort();
+            const range = months.length ? months[0].slice(0, 4) + '.' + months[0].slice(4) + '~' + months[months.length - 1].slice(4) : '';
+            const metaEl = document.getElementById('map-meta');
+            if (metaEl) metaEl.textContent = `서울 25개구 · ${trades.length.toLocaleString('ko-KR')}건${range ? ' · ' + range : ''} · ${d.generated || ''}`;
+            render();
+          })
+          .catch((e) => {
+            loading = false;
+            setStatus('실거래가 데이터를 불러오지 못했습니다(' + e.message + '). 잠시 뒤 새로고침해 주세요.', true);
+          });
+      }
+
+      function matchTrade(t) {
+        if (state.district !== 'all' && t[1] !== state.district) return false;
+        if (state.type === 'auction') return false;
+        if (state.type === 'apt' && t[11] !== 0) return false;
+        if (state.type === 'villa' && t[11] !== 1) return false;
+        if (state.price !== 'all' && priceBand(t[7]) !== state.price) return false;
+        return true;
+      }
+
+      function matchAuction(a) {
+        if (state.district !== 'all' && String(a.addr || '').indexOf(state.district) !== 0) return false;
+        if (state.type === 'apt' && a.kind !== '아파트') return false;
+        if (state.type === 'villa' && !(a.kind === '다세대' || a.kind === '연립' || a.kind === '단독주택')) return false;
+        if (state.price !== 'all' && priceBand(a.minPrice || 0) !== state.price) return false;
+        return true;
+      }
+
+      function tradeMarker(t) {
+        let m = markerCache.get(t);
+        if (m) return m;
+        const icon = L.divIcon({
+          className: 'map-pin-wrap',
+          html: `<span class="map-pin-price">${shortEok(t[7])}</span>`,
+          iconSize: [0, 0], iconAnchor: [0, 0],
+        });
+        m = L.marker([t[4], t[5]], { icon, keyboard: false, title: t[0] + ' ' + shortEok(t[7]), riseOnHover: true });
+        m.on('click', () => selectTrade(t));
+        markerCache.set(t, m);
+        return m;
+      }
+
+      function auctionMarker(a) {
+        let m = auctionMarkerCache.get(a);
+        if (m) return m;
+        const icon = L.divIcon({
+          className: 'map-pin-wrap',
+          html: `<span class="map-pin-auction">경매</span>`,
+          iconSize: [0, 0], iconAnchor: [0, 0],
+        });
+        m = L.marker([a.lat, a.lng], { icon, keyboard: false, title: a.case + ' ' + a.addr, zIndexOffset: 1000 });
+        m.on('click', () => selectAuction(a));
+        auctionMarkerCache.set(a, m);
+        return m;
+      }
+
+      function clusterIcon(c) {
+        const n = c.getAllChildMarkers().length;
+        const size = n < 10 ? 26 : n < 60 ? 32 : n < 300 ? 38 : 44;
+        const cls = n < 60 ? '' : n < 300 ? ' is-mid' : ' is-big';
+        return L.divIcon({
+          html: `<div class="map-cluster${cls}" style="width:${size}px;height:${size}px">${n}</div>`,
+          className: 'map-pin-wrap', iconSize: [size, size],
+        });
+      }
+
+      function render() {
+        if (!map) return;
+        const t = trades.filter(matchTrade);
+        const a = auctions.filter(matchAuction);
+        if (cluster) { map.removeLayer(cluster); cluster = null; }
+        cluster = L.markerClusterGroup({
+          showCoverageOnHover: false,
+          maxClusterRadius: 58,
+          disableClusteringAtZoom: 17,
+          chunkedLoading: true,
+          iconCreateFunction: clusterIcon,
+        });
+        const layer = [];
+        for (let i = 0; i < t.length; i += 1) layer.push(tradeMarker(t[i]));
+        for (let i = 0; i < a.length; i += 1) layer.push(auctionMarker(a[i]));
+        cluster.addLayers(layer);
+        map.addLayer(cluster);
+
+        const countEl = document.getElementById('map-count');
+        if (countEl) countEl.textContent = t.length.toLocaleString('ko-KR') + '건' + (a.length ? ' +경매' + a.length : '');
+        const scope = state.district === 'all' ? '서울 전체' : state.district;
+        setStatus(`${scope} · 실거래 ${t.length.toLocaleString('ko-KR')}건` + (a.length ? ` · 경매 관심 ${a.length}건` : '') + ` · 지도를 확대하면 개별 거래가 보입니다.`);
+        renderRecent(t, a);
+      }
+
+      function navBtn(href, label, cls) {
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold ${cls}">${label}</a>`;
+      }
+
+      function linkButtons(query, extra) {
+        const q = encodeURIComponent(query);
+        return [
+          navBtn('https://m.land.naver.com/search/result/' + q, '네이버 부동산 ↗', 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100'),
+          navBtn('https://map.naver.com/p/search/' + q, '네이버 지도 ↗', 'bg-sky-50 text-sky-800 ring-1 ring-sky-200 hover:bg-sky-100'),
+          navBtn('https://map.kakao.com/link/search/' + q, '카카오맵 ↗', 'bg-amber-50 text-amber-800 ring-1 ring-amber-200 hover:bg-amber-100'),
+          extra || '',
+        ].join('');
+      }
+
+      function cell(label, value, accent) {
+        return `<div class="rounded-xl bg-slate-50 px-2.5 py-2">
+          <p class="text-[10px] font-bold text-slate-500">${label}</p>
+          <p class="mt-0.5 text-[13px] font-extrabold ${accent || 'text-slate-900'} tabular-nums">${value}</p>
+        </div>`;
+      }
+
+      function showDetail(html) {
+        const box = document.getElementById('map-detail');
+        if (!box) return;
+        box.className = 'card-soft rounded-2xl p-3.5 sm:p-4';
+        box.innerHTML = html;
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function closeDetail() {
+        const box = document.getElementById('map-detail');
+        if (!box) return;
+        box.className = 'hidden';
+        box.innerHTML = '';
+      }
+
+      function selectTrade(t) {
+        if (map) map.setView([t[4], t[5]], Math.max(map.getZoom(), 16), { animate: true });
+        const approx = t[12] ? ' <span class="text-[10px] font-bold text-amber-600">(동 위치 기준)</span>' : '';
+        showDetail(`
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-700">${kindLabel(t)}</span>
+                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(t[0])}</h3>
+              </div>
+              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">${esc(dongLabel(t))}${approx}</p>
+            </div>
+            <button type="button" data-map-close class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="상세 닫기">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            ${cell('거래금액', won(t[7]), 'text-blue-700')}
+            ${cell('전용면적', `${t[8] ? t[8].toFixed(2) : '-'}㎡ · ${pyeong(t[8])}평`)}
+            ${cell('층', t[9] ? t[9] + '층' : '-')}
+            ${cell('계약일', t[6])}
+          </div>
+          <div class="mt-2 rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] font-semibold text-slate-600">건축년도 ${t[10] || '-'}년 · ${kindLabel(t)} · ${t[7] ? shortEok(t[7]) : '-'}</div>
+          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(`${t[1]} ${t[2]} ${t[0]}`)}</div>
+        `);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function selectAuction(a) {
+        if (map) map.setView([a.lat, a.lng], Math.max(map.getZoom(), 16), { animate: true });
+        const precNote = a.prec ? '지번·단지 확인' : '동 위치 기준(추정)';
+        showDetail(`
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-extrabold text-rose-700">경매 ${esc(a.kind || '')}</span>
+                <h3 class="truncate text-[15px] font-extrabold text-slate-900">${esc(a.name)}</h3>
+              </div>
+              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">${esc(a.addr)} · ${esc(a.case)} · ${precNote}</p>
+            </div>
+            <button type="button" data-map-close class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="상세 닫기">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            ${cell('최저가', won(a.minPrice || 0), 'text-rose-700')}
+            ${cell('감정가', won(a.appraisal || 0))}
+            ${cell('입찰일', a.bidDate || '-', 'text-slate-900')}
+            ${cell('인수 보증금', esc(a.takeover || '-'))}
+          </div>
+          ${a.note ? `<p class="mt-2 rounded-xl bg-amber-50 px-2.5 py-2 text-[11px] font-semibold leading-relaxed text-amber-900">${esc(a.note)}</p>` : ''}
+          <p class="mt-1 text-[10px] font-semibold text-slate-400">${esc(a.rounds || '')} · 2026-12-01 기준 정보로 이후 법원 결정에 따라 바뀔 수 있습니다.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">${linkButtons(a.addr, navBtn('https://www.courtauction.go.kr/', '법원경매정보 ↗', 'bg-slate-100 text-slate-700 ring-1 ring-slate-200 hover:bg-slate-200'))}</div>
+        `);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderRecent(t, a) {
+        recentTrades = t.slice(0, 10);
+        recentAuctions = a.slice(0, 6);
+        const box = document.getElementById('map-recent');
+        if (!box) return;
+        const rows = [];
+        recentAuctions.forEach((x, i) => {
+          rows.push(`<button type="button" data-auction-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-rose-50/60">
+            <span class="min-w-0">
+              <span class="block truncate text-[12px] font-extrabold text-slate-800"><span class="mr-1 rounded bg-rose-100 px-1 py-0.5 text-[9px] font-extrabold text-rose-700">경매</span>${esc(x.name)}</span>
+              <span class="block truncate text-[10px] font-semibold text-slate-500">${esc(x.addr)} · ${esc(x.bidDate || '')}</span>
+            </span>
+            <span class="shrink-0 text-[11px] font-extrabold text-rose-700 tabular-nums">${won(x.minPrice || 0)}</span>
+          </button>`);
+        });
+        recentTrades.forEach((x, i) => {
+          rows.push(`<button type="button" data-trade-idx="${i}" class="flex w-full items-center justify-between gap-2 py-1.5 text-left hover:bg-blue-50/60">
+            <span class="min-w-0">
+              <span class="block truncate text-[12px] font-bold text-slate-800">${esc(x[0])} <span class="text-[9px] font-bold text-slate-400">${kindLabel(x)}</span></span>
+              <span class="block truncate text-[10px] font-semibold text-slate-500">${esc(x[1])} ${esc(x[2])} · ${x[6]}</span>
+            </span>
+            <span class="shrink-0 text-[11px] font-extrabold text-blue-700 tabular-nums">${won(x[7])}</span>
+          </button>`);
+        });
+        box.innerHTML = rows.length ? rows.join('') : '<p class="py-3 text-center text-[11px] font-semibold text-slate-400">조건에 맞는 거래가 없습니다.</p>';
+      }
+
+      function bindFilters() {
+        const sel = document.getElementById('map-district');
+        if (sel) sel.addEventListener('change', () => {
+          state.district = sel.value;
+          if (loaded) render();
+        });
+        document.querySelectorAll('[data-maptype]').forEach((b) => b.addEventListener('click', () => {
+          state.type = b.dataset.maptype;
+          document.querySelectorAll('[data-maptype]').forEach((x) => x.classList.toggle('is-on', x === b));
+          if (loaded) render();
+        }));
+        document.querySelectorAll('[data-mapprice]').forEach((b) => b.addEventListener('click', () => {
+          state.price = b.dataset.mapprice;
+          document.querySelectorAll('[data-mapprice]').forEach((x) => x.classList.toggle('is-on', x === b));
+          if (loaded) render();
+        }));
+        const reload = document.getElementById('btn-map-reload');
+        if (reload) reload.addEventListener('click', () => {
+          if (!loaded) { ensure(); return; }
+          load(true);
+          showToast('실거래가 데이터를 새로 불러옵니다.');
+        });
+        const detail = document.getElementById('map-detail');
+        if (detail) detail.addEventListener('click', (e) => {
+          if (e.target.closest('[data-map-close]')) closeDetail();
+        });
+        const recent = document.getElementById('map-recent');
+        if (recent) recent.addEventListener('click', (e) => {
+          const tb = e.target.closest('[data-trade-idx]');
+          if (tb) { const x = recentTrades[Number(tb.dataset.tradeIdx)]; if (x) selectTrade(x); return; }
+          const ab = e.target.closest('[data-auction-idx]');
+          if (ab) { const x = recentAuctions[Number(ab.dataset.auctionIdx)]; if (x) selectAuction(x); }
+        });
+      }
+
+      function init() {
+        bindFilters();
+        buildDistrictOptions();
+      }
+
+      return { init, ensure };
+    })();
+    window.HapaMap = HapaMap;
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
       initHeaderWidget();
@@ -3450,6 +3912,7 @@
       renderQuote();
       renderNews();
       tryLoadDailyNews(false);
+      HapaMap.init();
     });
   </script>
 </body>

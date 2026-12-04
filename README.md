@@ -1,6 +1,11 @@
-# 경매 수익률 계산기 & 네이버 뉴스 3시간 브리핑
+# 경매 수익률 계산기 · 뉴스 브리핑 · 서울 실거래가 지도
 
-단일 페이지 경매 수익률 계산기(`index.html`)와 3시간마다 자동으로 네이버 뉴스에서 부동산·경제 기사를 필터링해 `data/news.json`을 갱신하는 GitHub Pages 배포 패키지입니다.
+단일 페이지 부동산 도구(`index.html`)와 GitHub Pages 배포 패키지입니다.
+
+- **뉴스**: 3시간마다 네이버 뉴스에서 부동산·경제 기사를 모아 `data/news.json`을 갱신
+- **검색**: 사건번호·지역·단지명을 여러 경매·시세 사이트로 바로 넘김
+- **지도**: 서울 25개 자치구 아파트·연립다세대 실거래가를 지도에 표시 (`data/real_trades.json`)
+- **사이트 / 계산기 / 체크리스트**: 경매 사이트 모음, 세후 수익률 계산, 권리분석·임장 체크
 
 ## 3시간마다 자동 뉴스 업데이트 설정 방법
 
@@ -10,3 +15,32 @@
 4. **Settings > Pages**에서 Branch를 `main` / `/ (root)`로 켜두면 3시간마다 자동으로 업데이트됩니다.
 
 참고: 수집 스크립트는 `https://naverapihub.apigw.ntruss.com/search/v1/news`를 호출하고, 헤더에는 `X-NCP-APIGW-API-KEY-ID`(Client ID)와 `X-NCP-APIGW-API-KEY`(Client Secret)를 넣습니다. API HUB 호출이 실패하면 기존 개발자 센터 규격을 한 번 더 시도한 뒤 RSS 수집으로 넘어갑니다.
+
+## 지도 탭 · 서울 실거래가 데이터
+
+`지도` 탭은 `data/real_trades.json` 하나만 읽습니다(약 250KB). 그래서 초기 화면 로딩에는 영향이 없고,
+탭을 처음 열 때 지도(Leaflet + MarkerCluster, CartoDB Positron 타일)를 만듭니다.
+
+### 수집
+
+```bash
+DATA_GO_KR_API_KEY=<공공데이터포털 인증키> python3 scripts/fetch_real_trade.py
+```
+
+- 국토교통부 실거래가 OpenAPI: 아파트 매매(`RTMSDataSvcAptTrade`), 연립다세대 매매(`RTMSDataSvcRHTrade2`)
+- 서울 25개 자치구(`11110`~`11740`) × 이번 달·지난 달, 계약 해제(`cdealType`) 건 제외
+- 구별 최신순 88건씩 고른 뒤 전체 2,200건으로 맞춥니다. 파일이 커지면 모바일에서 느려지기 때문입니다.
+- 인증키는 환경변수로만 읽습니다. 저장소에는 키를 두지 않습니다.
+
+### 갱신 자동화
+
+`.github/workflows/daily_trades.yml`을 추가하고 저장소 시크릿에 `DATA_GO_KR_API_KEY`를 넣으면
+매일 오전 6시 10분(KST)에 `data/real_trades.json`을 새로 커밋합니다. 워크플로 원본은 `docs/daily_trades.yml`에 있습니다.
+
+### 좌표
+
+- `data/dong_coords.json` — 구·법정동 중심 좌표(자치구 코드|법정동)
+- `data/geocode_cache.json` — 단지·지번(구|동|지번) 단위 좌표. 여기에 있으면 건물 위치에 정확히 찍고,
+  없으면 법정동 중심 + 단지명 기준 고정 지터로 찍습니다(같은 단지는 늘 같은 자리).
+- 캐시를 늘리려면 지번 주소를 지오코딩해 `data/geocode_cache.json`에 추가하면 됩니다.
+- `data/auctions.json` — 경매 관심 물건(빨간 핀). 최저가·기일은 사람이 확인해 고칩니다.
