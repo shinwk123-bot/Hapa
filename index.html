@@ -1617,7 +1617,7 @@
         </div>
         <div id="news-digest-body" class="mt-2.5 border-t border-slate-100 pt-2.5">
           <div id="news-digest-tags" class="flex flex-wrap items-center gap-1.5"></div>
-          <ul id="news-digest-lines" class="mt-2 space-y-1.5"></ul>
+          <ul id="news-digest-lines" class="mt-2 space-y-1"></ul>
         </div>
       </div>
 
@@ -2876,11 +2876,11 @@
       linesBox.innerHTML = sections.map((s) => {
         const meta = [s.source, (s.count ? `관련 ${s.count}건` : '')].filter(Boolean).map(digestEsc).join(' · ');
         const body = s.summary
-          ? `<p class="mt-0.5 line-clamp-2 text-[11px] font-semibold leading-snug text-slate-500">${digestEsc(s.summary)}</p>`
+          ? `<p class="mt-0.5 line-clamp-1 text-[11px] font-semibold leading-snug text-slate-500 sm:line-clamp-2">${digestEsc(s.summary)}</p>`
           : '';
         return `<li>
           ${s.url
-            ? `<a href="${digestEsc(s.url)}" target="_blank" rel="noopener noreferrer" class="group block rounded-lg px-1.5 py-1 transition hover:bg-slate-50">
+            ? `<a href="${digestEsc(s.url)}" target="_blank" rel="noopener noreferrer" class="group block rounded-lg px-1.5 py-0.5 transition hover:bg-slate-50">
                 <div class="flex items-start gap-1.5">
                   <span class="mt-0.5 shrink-0 rounded-md bg-blue-50 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-700">${digestEsc(s.label)}</span>
                   <div class="min-w-0">
@@ -2890,7 +2890,7 @@
                   </div>
                 </div>
               </a>`
-            : `<div class="px-1.5 py-1">
+            : `<div class="px-1.5 py-0.5">
                 <div class="flex items-start gap-1.5">
                   <span class="mt-0.5 shrink-0 rounded-md bg-blue-50 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-700">${digestEsc(s.label)}</span>
                   <div class="min-w-0"><p class="text-[12px] font-extrabold leading-snug text-slate-900">${digestEsc(s.title)}</p>${body}</div>
