@@ -62,7 +62,7 @@
     /* --- 비교장: 비교표 --- */
     .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .cmp-table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
-    .cmp-table col.cmp-col-label { width: 72px; }
+    .cmp-table col.cmp-col-label { width: 80px; }
     @media (min-width: 640px) { .cmp-table col.cmp-col-label { width: 104px; } }
     .cmp-cat-tab {
       flex: 0 0 auto; border-radius: .65rem; padding: .42rem .55rem; font-size: 11.5px;
@@ -3883,24 +3883,24 @@
           rows: [
             { label: '구분', cell: (it) => ({ t: CMP_TYPE[it.type] || '-' }) },
             { label: '지역', text: true, cell: (it) => ({ t: it.region || '-' }) },
-            { label: '입찰일·일정', cell: (it) => ({ t: cmpDate(it.date) }) },
+            { label: '입찰일', cell: (it) => ({ t: cmpDate(it.date) }) },
             { label: '순위·찜', cell: (it) => ({ t: CMP_RANK[it.rank] || '-' }) }
           ]
         },
         {
           key: 'money', title: '자금 · 수익', cat: 'money',
           rows: [
-            { label: '감정가·시세', cell: (it) => money(it.market) },
-            { label: '최저가·매수가', cell: (it) => money(it.buy) },
+            { label: '감정가/시세', cell: (it) => money(it.market) },
+            { label: '최저가/매수', cell: (it) => money(it.buy) },
             { label: '예상 입찰가', cell: (it) => money(it.bid) },
-            { label: '인수 보증금', cell: (it) => money(it.deposit) },
-            { label: '수리·명도비', cell: (it) => money(it.repair) },
-            { label: '예상 대출금', cell: (it) => money(it.loan) },
-            { label: '대출 금리', cell: (it) => ({ t: it.rate > 0 ? cmpPct(it.rate) + ' (연)' : '-', n: it.rate > 0 ? it.rate : null }) },
-            { label: '총 실투자금', badge: 'invest', cell: (it, c) => money(c.invest) },
-            { label: '예상 월 이자', cell: (it, c) => (c.monthly == null ? { t: '-' } : { t: cmpShort(c.monthly), full: cmpMan(c.monthly), n: null }) },
-            { label: '시세 대비 할인율', badge: 'discount', cell: (it, c) => ({ t: cmpPct(c.discount), n: c.discount }) },
-            { label: '예상 차익(세전)', badge: 'profit', neg: true, cell: (it, c) => (c.profit == null ? { t: '-' } : { t: cmpSigned(c.profit), full: cmpSigned(c.profit), n: c.profit }) }
+            { label: '인수보증금', cell: (it) => money(it.deposit) },
+            { label: '수리·명도', cell: (it) => money(it.repair) },
+            { label: '대출금', cell: (it) => money(it.loan) },
+            { label: '금리(연)', cell: (it) => ({ t: it.rate > 0 ? cmpPct(it.rate) + ' (연)' : '-', n: it.rate > 0 ? it.rate : null }) },
+            { label: '실투자금', badge: 'invest', cell: (it, c) => money(c.invest) },
+            { label: '월 이자', cell: (it, c) => (c.monthly == null ? { t: '-' } : { t: cmpShort(c.monthly), full: cmpMan(c.monthly), n: null }) },
+            { label: '할인율', badge: 'discount', cell: (it, c) => ({ t: cmpPct(c.discount), n: c.discount }) },
+            { label: '예상 차익', badge: 'profit', neg: true, cell: (it, c) => (c.profit == null ? { t: '-' } : { t: cmpSigned(c.profit), full: cmpSigned(c.profit), n: c.profit }) }
           ]
         },
         {
@@ -3911,9 +3911,9 @@
                 ? { t: `${(Math.round(it.area * 10) / 10).toLocaleString('ko-KR')}㎡`, full: `${(it.area / 3.3058).toFixed(1)}평` }
                 : { t: '-' })
             },
-            { label: '층·총층', cell: (it) => ({ t: it.floor || '-' }) },
+            { label: '층/총층', cell: (it) => ({ t: it.floor || '-' }) },
             {
-              label: '준공연도', cell: (it) => {
+              label: '준공', cell: (it) => {
                 if (!(it.year > 1900)) return { t: '-' };
                 const age = new Date().getFullYear() - it.year;
                 return { t: `${it.year}년`, full: `${age}년차` };
@@ -3921,16 +3921,16 @@
             },
             { label: '엘리베이터', cell: (it) => ({ t: CMP_ELEV[it.elevator] || '-' }) },
             { label: '주차', cell: (it) => ({ t: CMP_PARK[it.parking] || '-' }) },
-            { label: '역세권 도보', cell: (it) => ({ t: it.walk > 0 ? `${it.walk}분` : '-' }) },
-            { label: '학군 메모', text: true, cell: (it) => ({ t: it.school || '-' }) }
+            { label: '역세권(분)', cell: (it) => ({ t: it.walk > 0 ? `${it.walk}분` : '-' }) },
+            { label: '학군', text: true, cell: (it) => ({ t: it.school || '-' }) }
           ]
         },
         {
           key: 'risk', title: '권리 · 메모', cat: 'risk',
           rows: [
-            { label: '권리 상태', cell: (it) => ({ t: CMP_RIGHTS[it.rights] || '-' }) },
-            { label: '명도 난이도', cell: (it) => ({ t: CMP_EVICT[it.eviction] || '-' }) },
-            { label: '장점·단점·특이사항', text: true, cell: (it) => ({ t: it.memo || '-' }) }
+            { label: '권리', cell: (it) => ({ t: CMP_RIGHTS[it.rights] || '-' }) },
+            { label: '명도', cell: (it) => ({ t: CMP_EVICT[it.eviction] || '-' }) },
+            { label: '메모', text: true, cell: (it) => ({ t: it.memo || '-' }) }
           ]
         }
       ];
