@@ -1418,7 +1418,7 @@
                 <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-amber-700"></i>
               </a>
 
-              <a href="https://www.ggi.co.kr/" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-white p-4 transition">
+              <a href="https://www.ggi.co.kr/" target="_blank" rel="noopener noreferrer" data-fav-key="ggi" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-white p-4 transition">
                 <div>
                   <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">법원 경매</span>
                   <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">지지옥션</h4>
@@ -1779,7 +1779,8 @@
       myauction: { url: 'https://m.my-auction.co.kr/main/main.php', copy: true, note: '마이옥션은 로그인 후 검색창에 붙여넣어 주세요' },
       onbid: { url: 'https://www.onbid.co.kr/', copy: true },
       // 지지옥션: 홈페이지 검색 폼에 action·GET 파라미터가 없는 스크립트 제출 방식이라 URL로 검색어를 넘길 수 없습니다(2026-12-05 홈페이지 HTML 확인) → 검색어 복사 후 열기
-      ggi: { url: 'https://www.ggi.co.kr/', copy: true },
+      // 접속 기기에 따라 모바일웹(m.ggi.co.kr)과 PC웹(www.ggi.co.kr)을 나눠 엽니다.
+      ggi: { url: () => (isMobileUA() ? 'https://m.ggi.co.kr/' : 'https://www.ggi.co.kr/'), copy: true },
       molit: { url: 'https://rt.molit.go.kr/', copy: true },
       kgeop: { url: 'https://www.kgeop.go.kr/', copy: true },
       // 검색어를 URL에 넣으면 결과 페이지가 바로 열리는 곳 (2026-12-03 브라우저 확인)
@@ -1803,6 +1804,16 @@
     };
     function isMobileUA() {
       return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+    }
+    // 지지옥션처럼 모바일웹 주소가 따로 있는 사이트는 처음 그려질 때부터 기기에 맞는 주소로 맞춰 둡니다.
+    // (검색 탭 카드와 사이트 탭 카드 모두)
+    function applyDeviceHomeLinks() {
+      document.querySelectorAll('[data-search-site="ggi"]').forEach((a) => {
+        a.setAttribute('href', SEARCH_SITES.ggi.url());
+      });
+      document.querySelectorAll('#subtab-sites a.site-chip[href*="ggi.co.kr"]').forEach((a) => {
+        a.setAttribute('href', isMobileUA() ? 'https://m.ggi.co.kr/' : 'https://www.ggi.co.kr/');
+      });
     }
 
     function searchInputValue() {
@@ -1989,6 +2000,9 @@
           if (!q) { ev.preventDefault(); warnSearchEmpty(); return; }
           storeRecentSearch(q);
           if (site.copy) {
+            // url이 함수인 사이트(지지옥션: 모바일/PC 분기)도 있으므로 복사형에서도 이동 주소를 다시 맞춥니다.
+            const target = typeof site.url === 'function' ? site.url(q) : site.url;
+            if (target) link.setAttribute('href', target);
             copyTextWithToast(q, site.note ? `검색어를 복사했어요. ${site.note}` : '검색어를 복사했어요! 열린 창에 붙여넣기 하세요');
           } else {
             link.setAttribute('href', site.url(q));
@@ -4594,10 +4608,25 @@
       const count = document.getElementById('site-favorites-count');
       if (!section || !grid || !body || !empty) return;
 
+      // 카드마다 즐겨찾기 키를 정합니다. href를 키로 쓰되, 기기에 따라 주소가 바뀌는 사이트(지지옥션)는
+      // data-fav-key로 고정해 모바일(m.ggi)·PC(www.ggi) 어느 쪽으로 저장했어도 즐겨찾기가 유지됩니다.
+      const favKeyOf = (card) => card.getAttribute('data-fav-key') || card.getAttribute('href') || '';
+      // 예전에 URL 그대로 저장된 즐겨찾기도 살릴 수 있게 옛 주소를 정규화합니다.
+      const FAV_ALIASES = {
+        'https://www.ggi.co.kr/': 'ggi', 'https://www.ggi.co.kr': 'ggi',
+        'https://m.ggi.co.kr/': 'ggi', 'https://m.ggi.co.kr': 'ggi',
+      };
+      const normalizeFavKey = (k) => FAV_ALIASES[k] || k;
       const loadFavs = () => {
         try {
           const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-          return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+          if (!Array.isArray(v)) return [];
+          const out = [];
+          v.filter((x) => typeof x === 'string').forEach((k) => {
+            const n = normalizeFavKey(k);
+            if (n && out.indexOf(n) < 0) out.push(n);
+          });
+          return out;
         } catch (_) { return []; }
       };
       const saveFavs = (list) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} };
@@ -4641,7 +4670,7 @@
       const sources = new Map();
       Array.from(section.querySelectorAll('a.site-chip')).forEach((card) => {
         if (card.hasAttribute('data-fav-clone')) return;
-        const key = card.getAttribute('href');
+        const key = favKeyOf(card);
         if (!key || sources.has(key)) return;
         sources.set(key, card);
         decorate(card, key, cardName(card));
@@ -4663,7 +4692,7 @@
         body.classList.toggle('hidden', favs.length === 0);
         empty.classList.toggle('hidden', favs.length > 0);
         section.querySelectorAll('a.site-chip').forEach((card) => {
-          const key = card.getAttribute('href');
+          const key = favKeyOf(card);
           const btn = card.querySelector('.site-fav-btn');
           if (!btn) return;
           const on = favs.includes(key);
@@ -4680,6 +4709,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      applyDeviceHomeLinks();
       initSiteFavorites();
       initHeaderWidget();
       initCalendarModal();
