@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026.12.05 12:40 KST",
+  "updated_at": "2026.12.05 12:48 KST",
   "count": 80,
   "digest": {
-    "generated_at": "2026.12.05 12:40 KST",
+    "generated_at": "2026.12.05 12:48 KST",
     "total": 80,
     "keywords": [
       {
@@ -66,9 +66,9 @@
       {
         "key": "transit",
         "label": "교통·입지",
-        "title": "부천시, GTX 3개 노선 '국가철도망안 반영'…역세권 개발 구상 추진",
-        "summary": "경기 부천을 지나는 GTX 3개 노선이 국가철도망 계획안에 담겼다.",
-        "url": "https://n.news.naver.com/mnews/article/030/0003493531?sid=102",
+        "title": "GTX -B 춘천 연장 원인자 부담···시, 동시 개통 총력",
+        "summary": "국토교통부가 지난 4일 수도권광역급행철도( GTX )-B 춘천 연장사업을 원인자 부담 방식으로 추진하겠다는…",
+        "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2501135",
         "source": "네이버 뉴스",
         "count": 10
       },
@@ -85,20 +85,28 @@
   },
   "articles": [
     {
+      "title": "용인특례시, 철도 지도 바뀐다…수도권 잇는 광역철도망 ‘청신호’",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "경기남부광역철도와 GTX -F, 고속철도 복복선화가 제5차 국가철도망 구축계획 공청회에서 신규사업으로... 신규사업은 경기남부광역철도와 GTX -F, 수서~평택(지제) 고속철도 복복선화다. 분당선 연장은 계속사업, 경강선...",
+      "url": "https://www.sentv.co.kr/article/view/sentv202612050004"
+    },
+    {
+      "title": "고양은평선 일산연장·고양신사선· GTX -F 신규 반영…교통 혁명의 시작",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "이번 계획안에는 ▲고양은평선 일산연장 ▲고양신사선 ▲수도권광역급행철도( GTX )-F가 신규사업으로... GTX -F는 수도권 주요 거점을 연결하는 순환형 광역급행철도로, 고양 대곡~양주~의정부~남양주~하남~수원~부천 등으로...",
+      "url": "https://www.joongangenews.com/news/articleView.html?idxno=569097"
+    },
+    {
       "title": "자산재평가, 부동산 시가 및 회사 신용도 상승 증명의 좋은 도구[박효정...",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sat, 05 Dec 2026",
       "summary": "실제 수십억, 수백억원의 가치가 형성된 부동산 이 회사 재무제표에는 그보다 훨씬 낮은 금액으로 기록돼 있는... 부동산 의 객관적인 시가가 확인되고 재무제표에 적절히 반영된다면 금융기관에 기업의 자산 기반과...",
       "url": "https://n.news.naver.com/mnews/article/050/0000114180?sid=101"
-    },
-    {
-      "title": "부천시, GTX 3개 노선 '국가철도망안 반영'…역세권 개발 구상 추진",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sat, 05 Dec 2026",
-      "summary": "경기 부천을 지나는 GTX 3개 노선이 국가철도망 계획안에 담겼다. 5일 부천시에 따르면 전날 열린 제5차 국가철도망 구축계획 공청회에서 수도권 광역급행철도( GTX )-D·E·F 노선의 부천 경유가 반영된 계획안이 공개됐다....",
-      "url": "https://n.news.naver.com/mnews/article/030/0003493531?sid=102"
     },
     {
       "title": "트럼프, 연준에 금리 인하 압박 “美 성장률 20%도 가능”",
@@ -125,7 +133,7 @@
       "url": "https://n.news.naver.com/mnews/article/648/0000053293?sid=101"
     },
     {
-      "title": "비트코인(BTC) 15% 털렸다…고용 줄어도 금리 왜 올리나",
+      "title": "비트코인(BTC) 하루 15% 급락…일자리 줄었는데 연준은 왜 금리 올리려 ...",
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Sat, 05 Dec 2026",
@@ -485,14 +493,6 @@
       "url": "https://www.vegannews.co.kr/news/article.html?no=416630"
     },
     {
-      "title": "대구시, 대구·경북 순환철도·신공항 광역철도 국가철도망 반영",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sat, 05 Dec 2026",
-      "summary": "대구시가 제5차 국가철도망 구축계획(2026~2035)에 대구·경북 순환철도와 대구경북신공항 광역철도 등 주요 사업을 반영시키며 초광역 경제권 조성에 속도를 내게 됐다. 5일 대구시에 따르면 전날 국토교통부가 발표한...",
-      "url": "https://n.news.naver.com/mnews/article/016/0002732869?sid=102"
-    },
-    {
       "title": "대출규제에 전세난까지…‘15억 이하’ 소형 아파트 로 몰리는 무주택자",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -641,7 +641,7 @@
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sat, 05 Dec 2026",
-      "summary": "손화정 인천 영종구청장은 GTX -D·E와 KTX 인천공항 연장 사업이 정부의 ‘제5차 국가철도망 구축계획안’에... 계획안에 담긴 GTX -D(Y자)는 인천공항과 영종을 서울 강남권으로 잇는 노선이다. GTX -E는 영종에서 서울과 경기...",
+      "summary": "GTX -E는 영종에서 서울과 경기 북부로 이어지는 광역교통망이다. 영종구는 두 노선이 개통 되면 주민들의 출퇴근 시간이 줄어 ‘수도권 30분 생활권’에 가까워질 것으로 기대하고 있다. KTX 인천공항 연장은 전국 주요...",
       "url": "https://www.globalepic.co.kr/view.php?ud=2026120416302991196e1e092a28_29"
     },
     {
