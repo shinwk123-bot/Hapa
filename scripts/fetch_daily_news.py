@@ -36,6 +36,14 @@ NAVER_QUERIES = [
     ("realestate", "재건축"),
     ("realestate", "정비사업"),
     ("realestate", "분양가"),
+    # GTX·철도·지하철 연장 같은 교통호재(집값·분양가에 영향을 주는 재료)
+    ("realestate", "GTX"),
+    ("realestate", "GTX 개통"),
+    ("realestate", "광역철도"),
+    ("realestate", "철도 개통"),
+    ("realestate", "지하철 연장"),
+    ("realestate", "역세권"),
+    ("realestate", "트램"),
     ("economy", "기준금리"),
     ("economy", "대출금리"),
     ("economy", "주택담보대출"),
@@ -50,6 +58,10 @@ RE_KEYWORDS = [
     "부동산", "경매", "아파트", "전세", "월세", "재개발", "재건축",
     "정비사업", "입주권", "분양권",
     "분양", "청약", "집값", "주택", "임대", "매매", "전셋값", "아파트값",
+    # 교통호재(GTX·광역철도·지하철 연장 등). '지하철'·'철도'처럼 넓은 말은
+    # NARROW_KEYWORDS에 넣어 TRANSIT_CONTEXT가 함께 있을 때만 통과시킨다.
+    "GTX", "gtx", "광역철도", "도시철도", "지하철", "철도", "트램", "역세권",
+    "교통호재",
 ]
 # 금리·대출 키워드: 경제 카테고리 기사의 제목 판별에 쓴다.
 ECON_KEYWORDS = ["기준금리", "대출금리", "금리", "대출"]
@@ -64,6 +76,16 @@ EXCLUDE_WORDS = [
     "대피", "소방", "화상", "실종", "익사",
     # 부동산이 아닌 물품 경매(축산물·수산물·미술품 등)
     "한우", "축산", "수산", "미술품", "농산물",
+    # 교통 파업·집회·사회 사건은 호재 기사가 아니다.
+    "파업", "태업", "시위", "집회", "투신",
+]
+# 교통 사고·운행 장애 제외어. 교통 단어(TRANSIT_WORDS)와 함께일 때만 걷어낸다.
+# ('착공 지연'·'입주 지연'처럼 부동산 기사에 흔한 말까지 지우지 않기 위함)
+TRANSIT_WORDS = [
+    "지하철", "철도", "전동차", "열차", "GTX", "gtx", "트램", "노선", "운행",
+]
+TRANSIT_INCIDENT_WORDS = [
+    "고장", "지연", "단전", "탈선", "추돌", "멈춰", "서행", "운행 중단", "사고",
 ]
 # '경매'만 걸린 기사는 부동산 경매일 때만 남긴다(딸기 경매·미술품 경매 등 제외).
 AUCTION_CONTEXT = [
@@ -72,7 +94,15 @@ AUCTION_CONTEXT = [
     "공공임대", "임대주택", "공공주택", "행복주택",
 ]
 # 의미가 넓어 단독으로는 부동산 기사라고 보기 어려운 키워드.
-NARROW_KEYWORDS = {"경매", "임대"}
+NARROW_KEYWORDS = {"경매", "임대", "지하철", "철도", "도시철도"}
+AUCTION_NARROW = {"경매", "임대"}
+TRANSIT_NARROW = {"지하철", "철도", "도시철도"}
+# 교통호재 문맥: 지하철·철도 기사라도 노선 사업·집값과 이어질 때만 남긴다.
+TRANSIT_CONTEXT = [
+    "GTX", "gtx", "노선", "연장", "개통", "착공", "예타", "신설", "환승",
+    "역세권", "트램", "광역철도", "수혜", "호재", "집값", "부동산", "아파트",
+    "분양", "개발",
+]
 
 RSS_FEEDS = [
     ("한국경제", "realestate", "https://www.hankyung.com/feed/realestate"),
@@ -101,11 +131,19 @@ def is_relevant(article: dict) -> bool:
     title = article.get("title", "") or ""
     if any(w in title for w in EXCLUDE_WORDS):
         return False
+    # 지하철 고장·탈선·운행 지연 같은 교통 사건·장애 기사 제외
+    if any(w in title for w in TRANSIT_WORDS) and any(w in title for w in TRANSIT_INCIDENT_WORDS):
+        return False
     hits = [k for k in RELEVANT_KEYWORDS if k in title]
     if not hits:
         return False
     if all(k in NARROW_KEYWORDS for k in hits):
-        return any(c in title for c in AUCTION_CONTEXT)
+        # 좁은 키워드만 걸린 기사는 문맥어까지 있어야 인정한다.
+        if any(k in AUCTION_NARROW for k in hits) and any(c in title for c in AUCTION_CONTEXT):
+            return True
+        if any(k in TRANSIT_NARROW for k in hits) and any(c in title for c in TRANSIT_CONTEXT):
+            return True
+        return False
     return True
 
 
@@ -480,6 +518,7 @@ DIGEST_TAG_GROUPS = [
     ("전월세", ["전월세", "전세", "월세", "전셋값", "보증금", "반전세"]),
     ("매매", ["매매", "집값", "시세", "거래", "아파트값"]),
     ("경매", ["경매", "공매", "낙찰", "감정가"]),
+    ("GTX·철도", ["GTX", "gtx", "광역철도", "도시철도", "지하철", "철도", "트램", "역세권", "교통호재"]),
     ("금리", ["금리"]),
     ("대출", ["대출", "주담대", "DSR", "LTV"]),
     ("공급", ["공급", "택지"]),
@@ -496,9 +535,12 @@ DIGEST_CONTEXT_WORDS = [
     "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물", "빌딩",
     "전세", "월세", "재개발", "재건축", "정비사업", "분양", "청약", "집값", "시세",
     "매매", "임대", "금리", "대출", "공급", "세제", "규제", "국토부", "리츠",
+    # 교통호재(GTX·철도·역세권) 기사도 요약에 실을 수 있게 한다.
+    "GTX", "gtx", "광역철도", "도시철도", "지하철", "철도", "트램", "역세권",
+    "교통호재",
 ]
 
-# 분야별 핵심 요약 줄. 앞에서부터 우선순위대로 5개까지 싣는다.
+# 분야별 핵심 요약 줄. 앞에서부터 우선순위대로 6개까지 싣는다.
 # anti: 제목에 있으면 이 분야 답이 아닌 단어, strong: anti가 있어도 이 단어가 같이 있으면 인정.
 DIGEST_SECTIONS = [
     {
@@ -524,6 +566,11 @@ DIGEST_SECTIONS = [
         "core": ["경매", "공매", "낙찰", "감정가"],
     },
     {
+        "key": "transit", "label": "교통·입지",
+        "words": ["GTX", "gtx", "광역철도", "도시철도", "지하철", "철도", "트램", "역세권", "교통호재", "개통", "연장"],
+        "core": ["GTX", "gtx", "광역철도", "도시철도", "지하철", "철도", "트램", "역세권", "교통호재"],
+    },
+    {
         "key": "rate", "label": "금리·대출",
         "words": ["기준금리", "금리", "대출", "주담대", "DSR", "LTV", "한국은행", "한은"],
         "core": ["금리", "대출", "주담대"],
@@ -536,7 +583,7 @@ DIGEST_SECTIONS = [
 ]
 
 DIGEST_TAG_LIMIT = 5
-DIGEST_SECTION_LIMIT = 5
+DIGEST_SECTION_LIMIT = 6
 DIGEST_SENTENCE_LIMIT = 88
 
 
