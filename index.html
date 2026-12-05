@@ -2709,7 +2709,7 @@
           newsArticles = list;
           const srcs = [...new Set(list.map((a) => (a && a.source ? String(a.source).trim() : '')).filter(Boolean))];
           if (data.updated_at) {
-            document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} (${srcs.join(' · ') || '출처 미상'})`;
+            document.getElementById('news-updated-at').textContent = `최근 자동 업데이트: ${data.updated_at} · 기사 ${list.length}건 (${srcs.join(' · ') || '출처 미상'})`;
           }
           renderNewsDigest(data.digest || data.summary_box || null, newsArticles, data.updated_at || '');
           renderNews();

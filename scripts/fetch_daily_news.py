@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -27,18 +28,22 @@ NAVER_LEGACY_NEWS_API = "https://openapi.naver.com/v1/search/news.json"
 NAVER_QUERIES = [
     ("realestate", "부동산"),
     ("realestate", "아파트"),
+    ("realestate", "아파트값"),
     ("realestate", "경매"),
     ("realestate", "전세"),
     ("realestate", "월세"),
     ("realestate", "재개발"),
     ("realestate", "재건축"),
     ("realestate", "정비사업"),
+    ("realestate", "분양가"),
     ("economy", "기준금리"),
     ("economy", "대출금리"),
+    ("economy", "주택담보대출"),
+    ("economy", "금리 인상"),
 ]
 
-NEWS_DISPLAY = 30
-NEWS_LIMIT = 40
+NEWS_DISPLAY = 60
+NEWS_LIMIT = 80
 
 # 부동산·주택 키워드: 제목에 하나라도 있으면 관련 기사로 본다.
 RE_KEYWORDS = [
@@ -55,6 +60,8 @@ EXCLUDE_WORDS = [
     "사고", "사망", "숨진", "숨져", "부상", "경찰", "검찰", "구속", "기소",
     "재판", "선고", "운세", "폭행", "음주", "음주운전", "마약", "살인", "화재",
     "결혼", "이혼", "열애", "은퇴", "성폭력",
+    # 화재·재난 사건사고 기사(예: 아파트에서 불…주민 대피)
+    "대피", "소방", "화상", "실종", "익사",
 ]
 # '경매'만 걸린 기사는 부동산 경매일 때만 남긴다(딸기 경매·미술품 경매 등 제외).
 AUCTION_CONTEXT = [
@@ -100,27 +107,234 @@ def is_relevant(article: dict) -> bool:
     return True
 
 
-def _tokens(title: str) -> set:
-    text = re.sub(r"[^0-9A-Za-z가-힣]", " ", title or "")
-    return {w for w in text.split() if len(w) > 1}
+# ── 같은 사건 기사 묶기(dedupe) ─────────────────────────────────────
+# 다른 언론사가 같은 사건을 조금 다른 제목으로 낸 기사를 1건으로 줄인다.
+# 단어 집합만 세는 방식으로는 조사(만에·에서·서), 말머리([분양캘린더]),
+# 동의어(분양/청약, 응찰/입찰, 인하/내려, 하락/내렸/꺾였) 때문에 같은 사건을 놓치므로,
+#  1) 대괄호 말머리를 떼고, 2) 조사·어미와 대표 동의어를 맞춘 뒤,
+#  3) 문자 2-gram 유사도 + 고유 숫자 앵커(9666가구·95주) + 고유 핵심어(강남·수주·입찰)를
+#     함께 보고 '같은 사건'이라고 확신할 때만 합친다(서로 다른 기사 과병합 방지).
+
+_TAG_RE = re.compile(r"[\[\(【<][^\]\)】>]{1,24}[\]\)】>]")  # [분양캘린더] [분석] [단독] 등 말머리
+
+# 활용형·동의어를 한 표현으로 모은다(긴 패턴을 앞에 둔다).
+_SYNONYM_PATTERNS = [
+    ("하락세", "하락"), ("하락전환", "하락"), ("하락", "하락"),
+    ("꺾였다", "하락"), ("꺾였", "하락"), ("꺾이", "하락"), ("꺾인", "하락"),
+    ("떨어졌", "하락"), ("떨어지", "하락"), ("내렸", "하락"), ("내린", "하락"),
+    ("내리", "하락"), ("급락", "하락"), ("약세", "하락"),
+    ("상승세", "상승"), ("상승장", "상승"), ("상승", "상승"), ("올랐", "상승"),
+    ("올라", "상승"), ("오르", "상승"), ("뛰었", "상승"), ("급등", "상승"), ("강세", "상승"),
+    ("인하", "인하"), ("내려", "인하"),
+    ("응찰", "입찰"), ("투찰", "입찰"),
+    ("청약", "분양"),
+    ("아파트값", "집값"), ("아파트가격", "집값"), ("시세", "집값"),
+]
+
+# 어절 끝에서 떼어 낼 조사·어미(떼고 남는 길이가 2자 이상일 때만).
+_JOSA = (
+    "에서는", "으로는", "에서", "으로", "까지", "부터", "보다", "처럼", "마다",
+    "에게", "한테", "께서", "이라", "라는", "이나", "든지", "만큼", "만에",
+    "지만", "는데", "은데", "라고", "다고", "하며", "되고",
+    "은", "는", "이", "가", "을", "를", "의", "에", "도", "만", "로", "와", "과",
+    "서", "며", "고", "게", "요", "다",
+)
+
+# 비교에서 뺄 군더더기(한 글자·의미 없는 접속 표현).
+_STOPWORDS = {
+    "등", "및", "그", "저", "것", "수", "더", "안", "못", "오는", "내주", "이번",
+    "지난", "오늘", "내년", "올해", "이날", "관련", "대한", "위한", "통해", "대신", "무슨",
+}
+
+# 사건의 고유 앵커가 아니라 '주제 영역'만 가리키는 말.
+# 두 기사가 이런 말만 겹치면(서울·집값·하락 같은 말만 같으면) 다른 기사로 본다.
+_TOPIC_WORDS = {
+    "서울", "전국", "수도권", "지방", "경기", "집값", "아파트", "부동산", "시장", "주택",
+    "하락", "상승", "보합", "조정", "매매", "매수", "매도", "거래", "전세", "월세", "임대",
+    "금리", "대출", "규제", "공급", "수요", "분양", "재건축", "재개발", "정비사업", "입주",
+    "가격", "상황", "전망", "분석", "기사", "집", "값", "주간", "이번주", "다음주", "기준",
+    "우리", "국내", "한국", "정부", "국토부", "사상", "최대", "최고", "최저", "역대",
+    # 기간·시점은 사건을 가르는 앵커가 아니므로 뺀다.
+    "1년", "2년", "3년", "1개월", "2개월", "3개월", "11월", "12월", "내달", "이달",
+    # 같은 주제 영역을 가리키는 말.
+    "전셋값", "월셋값", "매물", "전월세", "시장상황",
+}
+
+# 숫자 앵커로 쓸 단위(고유한 사건 번호가 드러나는 단위만).
+_ANCHOR_UNITS = {"%", "가구", "주", "곳", "조", "억", "개", "명", "원", "건", "배", "층", "평", "대"}
+
+_NUM_RE = re.compile(
+    r"(\d[\d,]*(?:\.\d+)?)\s*(%|가구|주|곳|조|억|개|명|원|건|배|층|평|대|년|개월)"
+)
+
+# 같은 사건 판정 기준값(40건 실데이터로 검증).
+SURFACE_SAME = 0.50       # 제목 2-gram이 사실상 같은 기사
+ANCHOR_SAME_SIM = 0.30    # 숫자 앵커 + 제목 유사도
+ANCHOR_SAME_OVERLAP = 0.45
+CORE_MIN_COUNT = 2        # 고유 핵심어 2개 이상
+CORE_SAME_SIM = 0.22
+CORE_SAME_OVERLAP = 0.40
+ONE_CORE_SAME_SIM = 0.20  # 고유 핵심어 1개 + 제목 어절 중첩 높음
+ONE_CORE_SAME_OVERLAP = 0.38
+SUMMARY_SAME = 0.40       # 제목 핵심어가 겹치는데 본문 요약까지 거의 같을 때
 
 
-def dedupe_similar(articles: list, threshold: float = 0.5) -> list:
-    """같은 사건을 다룬 다른 신문 기사(제목 단어가 거의 같은 기사)를 하나로 합친다."""
-    kept = []
-    kept_tokens = []
-    for article in articles:
-        tokens = _tokens(article.get("title", ""))
-        duplicate = False
-        for other in kept_tokens:
-            if not tokens or not other:
-                continue
-            if len(tokens & other) / len(tokens | other) >= threshold:
-                duplicate = True
+def _strip_tags(title: str) -> str:
+    text = title or ""
+    prev = None
+    while prev != text:
+        prev = text
+        text = _TAG_RE.sub(" ", text)
+    return text
+
+
+def _normalize_title(title: str) -> str:
+    text = _strip_tags(title)
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("·", " ")
+    text = re.sub(r"[^0-9A-Za-z가-힣%]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip().lower()
+    for pat, rep in _SYNONYM_PATTERNS:
+        text = text.replace(pat, " " + rep + " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _stem(word: str) -> str:
+    for _ in range(2):
+        for josa in _JOSA:
+            if word.endswith(josa) and len(word) - len(josa) >= 2:
+                word = word[: -len(josa)]
                 break
-        if not duplicate:
-            kept.append(article)
-            kept_tokens.append(tokens)
+    return word
+
+
+def _title_tokens(title: str) -> set:
+    tokens = set()
+    for word in _normalize_title(title).split():
+        stemmed = _stem(word)
+        if len(stemmed) >= 2 and stemmed not in _STOPWORDS:
+            tokens.add(stemmed)
+    return tokens
+
+
+def _bigrams(text: str) -> set:
+    return {text[i:i + 2] for i in range(len(text) - 1)}
+
+
+def _dice(a: set, b: set) -> float:
+    if not a or not b:
+        return 0.0
+    return 2 * len(a & b) / (len(a) + len(b))
+
+
+def _overlap(a: set, b: set) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / min(len(a), len(b))
+
+
+def _number_anchors(title: str) -> set:
+    """9666가구·95주·20%처럼 사건을 특정하는 숫자(단위 붙은 숫자만)."""
+    anchors = set()
+    for m in _NUM_RE.finditer(_strip_tags(title)):
+        raw, unit = m.group(1), m.group(2)
+        if unit not in _ANCHOR_UNITS:
+            continue
+        try:
+            value = float(raw.replace(",", ""))
+        except ValueError:
+            continue
+        anchors.add((int(value) if value == int(value) else value, unit))
+    return anchors
+
+
+def _shared_core(a_tokens: set, b_tokens: set) -> set:
+    """주제어(서울·집값·하락…)를 빼고 실제로 겹치는 고유 핵심어."""
+    shared = set()
+    used = set()
+    for a in a_tokens:
+        if a in _TOPIC_WORDS:
+            continue
+        for b in b_tokens:
+            if b in _TOPIC_WORDS or b in used:
+                continue
+            if a == b or ((a in b or b in a) and abs(len(a) - len(b)) <= 3):
+                shared.add(a if len(a) <= len(b) else b)
+                used.add(b)
+                break
+    return shared
+
+
+def _title_features(article: dict) -> dict:
+    title = article.get("title", "") or ""
+    tokens = _title_tokens(title)
+    return {
+        "tokens": tokens,
+        "bigrams": _bigrams("".join(sorted(tokens))),
+        "numbers": _number_anchors(title),
+        "summary": _bigrams("".join(sorted(_title_tokens(article.get("summary", "") or "")))),
+    }
+
+
+def _is_same_story(a: dict, b: dict) -> bool:
+    """두 기사가 같은 사건을 다룬 기사인지(제목·숫자·핵심어·요약 종합)."""
+    title_sim = _dice(a["bigrams"], b["bigrams"])
+    token_overlap = _overlap(a["tokens"], b["tokens"])
+    core = _shared_core(a["tokens"], b["tokens"])
+    if a["numbers"] & b["numbers"]:
+        if title_sim >= ANCHOR_SAME_SIM or token_overlap >= ANCHOR_SAME_OVERLAP:
+            return True
+    if title_sim >= SURFACE_SAME:
+        return True
+    if len(core) >= CORE_MIN_COUNT:
+        if title_sim >= CORE_SAME_SIM and token_overlap >= CORE_SAME_OVERLAP:
+            return True
+    if core:
+        if title_sim >= ONE_CORE_SAME_SIM and token_overlap >= ONE_CORE_SAME_OVERLAP:
+            return True
+        # 제목이 달라도 본문 요약이 거의 같으면 같은 사건으로 본다.
+        if _dice(a["summary"], b["summary"]) >= SUMMARY_SAME:
+            return True
+    return False
+
+
+def dedupe_similar(articles: list) -> list:
+    """같은 사건을 다룬 기사를 한 건으로 합친다.
+
+    입력 순서(최신순)에서 먼저 나온 기사를 남기므로, 같은 사건은 가장 최근 기사가 남는다.
+    연쇄로 이어지는 기사(A~B, B~C)는 하나의 묶음으로 본다.
+    """
+    if len(articles) < 2:
+        return list(articles)
+    features = [_title_features(a) for a in articles]
+    parent = list(range(len(articles)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x: int, y: int) -> None:
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[ry] = rx
+
+    for i in range(len(articles)):
+        for j in range(i + 1, len(articles)):
+            if find(i) == find(j):
+                continue
+            if _is_same_story(features[i], features[j]):
+                union(i, j)
+
+    kept = []
+    seen = set()
+    for i, article in enumerate(articles):
+        root = find(i)
+        if root in seen:
+            continue
+        seen.add(root)
+        kept.append(article)
     return kept
 
 def _naver_request(url: str, headers: dict):
