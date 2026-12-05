@@ -62,11 +62,13 @@ EXCLUDE_WORDS = [
     "결혼", "이혼", "열애", "은퇴", "성폭력",
     # 화재·재난 사건사고 기사(예: 아파트에서 불…주민 대피)
     "대피", "소방", "화상", "실종", "익사",
+    # 부동산이 아닌 물품 경매(축산물·수산물·미술품 등)
+    "한우", "축산", "수산", "미술품", "농산물",
 ]
 # '경매'만 걸린 기사는 부동산 경매일 때만 남긴다(딸기 경매·미술품 경매 등 제외).
 AUCTION_CONTEXT = [
     "아파트", "주택", "부동산", "오피스텔", "빌라", "토지", "상가", "건물", "빌딩",
-    "감정가", "낙찰", "입찰", "법원", "재개발", "재건축", "주거",
+    "감정가", "낙찰", "법원", "재개발", "재건축", "주거",
     "공공임대", "임대주택", "공공주택", "행복주택",
 ]
 # 의미가 넓어 단독으로는 부동산 기사라고 보기 어려운 키워드.
@@ -328,12 +330,19 @@ def dedupe_similar(articles: list) -> list:
                 union(i, j)
 
     kept = []
-    seen = set()
+    kept_titles = {}
     for i, article in enumerate(articles):
         root = find(i)
-        if root in seen:
+        if root in kept_titles:
+            # 같은 사건으로 묶어 뺀 기사는 로그에만 남긴다(화면에는 안 보임).
+            print(
+                "[DEDUPE] "
+                + (article.get("title", "") or "")[:60]
+                + "  =>  "
+                + kept_titles[root][:60]
+            )
             continue
-        seen.add(root)
+        kept_titles[root] = article.get("title", "") or ""
         kept.append(article)
     return kept
 
