@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026.12.05 12:01 KST",
+  "updated_at": "2026.12.05 12:02 KST",
   "count": 80,
   "digest": {
-    "generated_at": "2026.12.05 12:01 KST",
+    "generated_at": "2026.12.05 12:02 KST",
     "total": 80,
     "keywords": [
       {
@@ -15,7 +15,7 @@
       },
       {
         "word": "재건축",
-        "count": 11
+        "count": 12
       },
       {
         "word": "대출",
@@ -43,7 +43,7 @@
         "summary": "서울 서초구 반포주공1단지 1·2·4주구를 재건축 하는 '디에이치 반포124'의 일반분양가가 3.3㎡당 9768만원으로 확정됐다.",
         "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889660",
         "source": "네이버 뉴스",
-        "count": 25
+        "count": 26
       },
       {
         "key": "rent",
@@ -364,20 +364,20 @@
       "url": "https://realty.chosun.com/site/data/html_dir/2026/12/04/2026120402268.html"
     },
     {
-      "title": "“7억짜리 아파트 4억에 산다고?”…시흥 아파트 ‘줍줍’ 뜬다",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sat, 05 Dec 2026",
-      "summary": "한국 부동산 원 청약홈에 따르면 12월 2일 ‘e편한세상 시흥장현 퍼스트베뉴’의 불법행위에 따른... 보유 부동산 가액은 2억1550만원, 자동차 가액은 4542만원을 넘지 않아야 한다. 공급 가격은 4억5700만원으로...",
-      "url": "https://n.news.naver.com/mnews/article/024/0000110113?sid=101"
-    },
-    {
       "title": "‘청라 아크원 푸르지오’ 오피스텔 견본주택 개관… 12월 7일 청약 진행",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sat, 05 Dec 2026",
       "summary": "청약은 한국 부동산 원 청약홈을 통해 인터넷으로 접수한다. 당첨자는 전산 추첨을 통해 선정해 11일(금) 발표하며, 계약은 12일(토)부터 13일(일)까지 이틀간 진행된다. 오피스텔은 아파트와 달리 청약통장 가입 여부나...",
       "url": "https://n.news.naver.com/mnews/article/016/0002732895?sid=101"
+    },
+    {
+      "title": "“7억짜리 아파트 4억에 산다고?”…시흥 아파트 ‘줍줍’ 뜬다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "한국 부동산 원 청약홈에 따르면 12월 2일 ‘e편한세상 시흥장현 퍼스트베뉴’의 불법행위에 따른... 보유 부동산 가액은 2억1550만원, 자동차 가액은 4542만원을 넘지 않아야 한다. 공급 가격은 4억5700만원으로...",
+      "url": "https://n.news.naver.com/mnews/article/024/0000110113?sid=101"
     },
     {
       "title": "'빅매치' 대신 단독 응찰···건설사, 재건축 수주 판도 바꾼다",
@@ -636,14 +636,6 @@
       "url": "https://www.the-today.com/news/articleView.html?idxno=94576"
     },
     {
-      "title": "한우 부분육 온라인 경매 시작…품질정보 보고 필요한 부위만 입찰",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Fri, 04 Dec 2026",
-      "summary": "한우를 부분육 단위로 나눠 등급판정·이력·영상정보를 확인한 뒤 온라인으로 입찰하는 경매 가 시작됐다. 구매자가 경매 장을 방문하거나 축산물을 경매 장으로 옮길 필요 없이 거래하고, 낙찰된 부분육은 구매처로 직접...",
-      "url": "https://www.youngnong.co.kr/news/articleView.html?idxno=72408"
-    },
-    {
       "title": "김구라, 16년 전 동업 접길 천만다행…\" 월세 450→200만원, 거의 마이너...",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -714,6 +706,14 @@
       "date": "Fri, 04 Dec 2026",
       "summary": "변동형 주택담보 대출 금리 는 올랐는데, 고정형 금리는 은행채 5년물 금리가 떨어지면서 10월 초보다 0.6% 정도 내려왔습니다. 물론 이 계산이 늘 맞는 건 아닙니다. 물가가 끝내 안 잡히면 짧은 금리와 긴 금리가 같이...",
       "url": "https://n.news.naver.com/mnews/article/056/0012307144?sid=101"
+    },
+    {
+      "title": "\"부담금만 136억 더 낼 판\" 대전 용문동 재건축 조합원 반발",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Fri, 04 Dec 2026",
+      "summary": "한 승계 조합원은 \"웃돈만 5억 2000만원 넘게 주고 조합원 분양가 까지 더해 9억원 가까운 돈을 들여 입주했다\"며 실제 자신이 얻은 이익과 법에서 정한 초과이익이 일치하지 않는다고 호소했다.현금 소득이 부족한 고령...",
+      "url": "https://www.cctoday.co.kr/news/articleView.html?idxno=2241563"
     }
   ]
 }
