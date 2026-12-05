@@ -1377,11 +1377,28 @@
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">경매 · 공매 · 시세 사이트 모음</h2>
-            <p class="mt-0.5 text-xs text-slate-500">물건 찾기부터 시세 확인, 입지·권리 확인, 차량 이력까지 테마별 20곳입니다. 카드를 누르면 새 탭에서 열립니다.</p>
+            <p class="mt-0.5 text-xs text-slate-500">물건 찾기부터 시세 확인, 입지·권리 확인, 차량 이력까지 테마별 20곳입니다. 카드를 누르면 새 탭에서 열리고, 카드 오른쪽 ☆를 누르면 내 기기에만 자주 쓰는 사이트로 모아둘 수 있습니다.</p>
           </div>
         </div>
 
         <div class="space-y-7">
+          <!-- 자주 쓰는 사이트 (이 기기에만 저장하는 즐겨찾기) -->
+          <div id="site-favorites">
+            <div id="site-favorites-empty" class="rounded-2xl border border-dashed border-amber-200 bg-amber-50/40 px-4 py-3 text-[11px] font-semibold leading-relaxed text-amber-800">
+              ⭐ 자주 쓰는 사이트 — 각 사이트의 ☆를 누르면 여기에 모아둘 수 있어요 (내 기기에만 저장)
+            </div>
+            <div id="site-favorites-body" class="hidden">
+              <div class="mb-3 border-l-4 border-amber-400 pl-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-extrabold text-slate-900">⭐ 자주 쓰는 사이트</h3>
+                  <span id="site-favorites-count" class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">0곳</span>
+                </div>
+                <p class="mt-0.5 text-[11px] text-slate-500">이 기기에만 저장됩니다. 별표를 다시 누르면 해제됩니다.</p>
+              </div>
+              <div id="site-favorites-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+            </div>
+          </div>
+
           <!-- 테마 1: 경매 · 공매 -->
           <div>
             <div class="mb-3 border-l-4 border-amber-500 pl-3">
@@ -4564,8 +4581,106 @@
       cmpRender();
     }
 
+    // ── 사이트 즐겨찾기 (이 기기의 localStorage에만 저장) ────────────────────
+    function initSiteFavorites() {
+      const FAV_KEY = 'hapa_site_favorites_v1';
+      const STAR_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      const STAR_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+      const section = document.getElementById('subtab-sites');
+      const grid = document.getElementById('site-favorites-grid');
+      const body = document.getElementById('site-favorites-body');
+      const empty = document.getElementById('site-favorites-empty');
+      const count = document.getElementById('site-favorites-count');
+      if (!section || !grid || !body || !empty) return;
+
+      const loadFavs = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+          return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+        } catch (_) { return []; }
+      };
+      const saveFavs = (list) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} };
+      const cardName = (card) => {
+        const h = card.querySelector('h4');
+        return h ? h.textContent.trim() : '사이트';
+      };
+
+      // 카드 오른쪽 아이콘을 ‘별표 + 외부링크’ 세로 묶음으로 바꿉니다.
+      function decorate(card, key, name) {
+        let col = card.querySelector('.site-card-actions');
+        if (!col) {
+          const icon = Array.from(card.children).find((el) => el.tagName === 'svg' || (el.tagName === 'I' && el.hasAttribute('data-lucide')));
+          col = document.createElement('span');
+          col.className = 'site-card-actions flex shrink-0 flex-col items-center gap-1.5';
+          if (icon) { card.replaceChild(col, icon); col.appendChild(icon); } else { card.appendChild(col); }
+        }
+        const btn = col.querySelector('.site-fav-btn');
+        const star = btn || document.createElement('button');
+        if (!btn) {
+          star.type = 'button';
+          star.className = 'site-fav-btn inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-300 transition hover:bg-amber-50 hover:text-amber-500 active:scale-90';
+          star.addEventListener('click', (ev) => {
+            // 카드가 <a>라서 기본 이동을 막고 즐겨찾기만 토글합니다.
+            ev.preventDefault();
+            ev.stopPropagation();
+            const list = loadFavs();
+            const i = list.indexOf(key);
+            if (i >= 0) list.splice(i, 1); else list.unshift(key);
+            saveFavs(list);
+            showToast(i >= 0 ? '자주 쓰는 사이트에서 뺐어요' : '⭐ 자주 쓰는 사이트에 추가했어요');
+            render();
+          });
+          col.insertBefore(star, col.firstChild);
+        }
+        star.setAttribute('aria-label', name + ' 자주 쓰는 사이트');
+        return star;
+      }
+
+      // 원본 카드(테마별 목록)만 수집 — 즐겨찾기 영역의 복제 카드(data-fav-clone)는 제외
+      const sources = new Map();
+      Array.from(section.querySelectorAll('a.site-chip')).forEach((card) => {
+        if (card.hasAttribute('data-fav-clone')) return;
+        const key = card.getAttribute('href');
+        if (!key || sources.has(key)) return;
+        sources.set(key, card);
+        decorate(card, key, cardName(card));
+      });
+
+      function render() {
+        const favs = loadFavs().filter((k) => sources.has(k));
+        grid.innerHTML = '';
+        favs.forEach((key) => {
+          const clone = sources.get(key).cloneNode(true);
+          clone.setAttribute('data-fav-clone', '1');
+          grid.appendChild(clone);
+          // 복제본에는 이벤트가 복사되지 않아 별표를 다시 연결합니다.
+          const old = clone.querySelector('.site-fav-btn');
+          if (old) old.remove();
+          decorate(clone, key, cardName(clone));
+        });
+        if (count) count.textContent = favs.length + '곳';
+        body.classList.toggle('hidden', favs.length === 0);
+        empty.classList.toggle('hidden', favs.length > 0);
+        section.querySelectorAll('a.site-chip').forEach((card) => {
+          const key = card.getAttribute('href');
+          const btn = card.querySelector('.site-fav-btn');
+          if (!btn) return;
+          const on = favs.includes(key);
+          btn.innerHTML = on ? STAR_ON : STAR_OFF;
+          btn.classList.toggle('text-amber-400', on);
+          btn.classList.toggle('text-slate-300', !on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.title = on ? '자주 쓰는 사이트에서 빼기' : '자주 쓰는 사이트에 추가';
+        });
+      }
+
+      render();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      initSiteFavorites();
       initHeaderWidget();
       initCalendarModal();
       switchCalcSubtab('news');
