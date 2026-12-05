@@ -386,11 +386,17 @@ def dedupe_similar(articles: list) -> list:
 
     kept = []
     kept_titles = {}
+    cluster_size = {}
+    for i in range(len(articles)):
+        root = find(i)
+        cluster_size[root] = cluster_size.get(root, 0) + 1
     for i, article in enumerate(articles):
         root = find(i)
         if root in kept_titles:
             continue
         kept_titles[root] = article.get("title", "") or ""
+        # 같은 이슈를 다룬 기사가 몇 건이었는지(보도 건수) 대표 기사에 남긴다.
+        article["coverage_count"] = max(1, cluster_size.get(root, 1))
         kept.append(article)
     return kept
 
@@ -713,6 +719,142 @@ def build_digest(articles: list, updated_at: str = "") -> dict:
     }
 
 
+# ── 중요도 점수(importance_score) ────────────────────────────────────────
+# 화면의 '중요도순' 정렬과 '🔥 주요 이슈' 배지에 쓰는 점수.
+# 같은 이슈를 여러 매체가 다룬 정도(coverage_count) + 시장 핵심 키워드 + 최신성을 합친다.
+KST = datetime.timezone(datetime.timedelta(hours=9))
+
+# 시장 판단에 직접 쓰이는 말일수록 높은 가중치.
+IMPORTANCE_KEYWORDS = {
+    # 금리·대출: 시장 방향을 가르는 1군
+    "기준금리": 12, "금리 인상": 12, "금리 인하": 12, "FOMC": 10,
+    "한국은행": 8, "한은": 7, "주담대": 10, "주택담보대출": 10,
+    "대출규제": 9, "DSR": 7, "LTV": 7,
+    # 집값 지표·시장 심리
+    "서울 집값": 12, "아파트값": 10, "집값": 10, "매수우위지수": 11,
+    "KB부동산": 8, "부동산원": 6, "매매가": 6, "시세": 4,
+    # 공급·정비사업·분양
+    "분양가상한제": 12, "분양가": 8, "청약": 6, "분양": 6, "미분양": 7,
+    "재건축": 9, "재개발": 9, "정비사업": 9, "안전진단": 6, "리모델링": 5,
+    "입주권": 6, "조합설립": 5, "사업시행": 5,
+    # 경매·투자
+    "낙찰가율": 11, "경매": 8, "공매": 7, "감정가": 6, "유찰": 6, "낙찰": 5,
+    # 교통호재
+    "GTX": 9, "국가철도망": 9, "광역철도": 7, "지하철 연장": 6, "트램": 4, "역세권": 5,
+    # 전월세·세제·정책
+    "전셋값": 8, "전세사기": 9, "전세": 6, "월세": 5, "전월세": 6,
+    "종부세": 6, "양도세": 6, "보유세": 6, "취득세": 4, "대책": 4, "규제": 4, "국토부": 5,
+    # 서울·수도권 핵심 단지·지역 이슈
+    "오금현대": 10, "여의도": 6, "반포": 6, "목동": 6, "강남": 5, "송파": 4, "마용성": 5,
+    "공급": 4, "금리": 4, "대출": 4,
+}
+# 서울·수도권 기사에 주는 지역 가산점(사용자가 보는 시장과 가까운 기사 우대).
+SEOUL_METRO_WORDS = [
+    "서울", "수도권", "경기", "인천", "강남", "서초", "송파", "강동", "마포", "용산",
+    "노원", "성동", "광진", "영등포", "양천", "구로", "남양주", "하남", "구리", "광명",
+    "과천", "의왕", "성남", "분당", "일산", "평촌",
+]
+IMPORTANCE_KEYWORD_CAP = 36   # 키워드 가산점이 한 기사를 독점하지 않도록 상한
+MAJOR_SCORE_MIN = 45          # 이 점수 이상이면 보도 1건이어도 주요 이슈로 표시
+MAJOR_TOP_N = 5               # 점수 상위 N건은 무조건 주요 이슈
+
+
+def _pub_ts(raw: str):
+    """pubDate 문자열을 epoch 밀리초(정수)로. 실패하면 None.
+    RFC822 형식이 아닌 'Sat, 05 Dec 2026'·'2026.12.03' 같은 값도 받아 준다."""
+    raw = (raw or "").strip()
+    if not raw:
+        return None
+    dt = parse_pubdate(raw)
+    if dt is None:
+        m = re.match(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})", raw)
+        if m:
+            try:
+                dt = datetime.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=KST)
+            except ValueError:
+                dt = None
+    if dt is None:
+        m = re.match(r"[A-Za-z]{3},\s*(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", raw)
+        if m:
+            try:
+                parsed = datetime.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%d %b %Y")
+                dt = parsed.replace(tzinfo=KST)
+            except ValueError:
+                dt = None
+    if dt is None:
+        return None
+    return int(dt.timestamp() * 1000)
+
+
+def _recency_bonus(pub_ts, now_ms: int) -> float:
+    """최신 기사 우대, 너무 오래된 기사는 감점."""
+    if not pub_ts:
+        return 0.0
+    hours = max(0.0, (now_ms - pub_ts) / 3_600_000)
+    if hours <= 3:
+        return 10.0
+    if hours <= 6:
+        return 8.0
+    if hours <= 12:
+        return 6.0
+    if hours <= 24:
+        return 4.0
+    if hours <= 48:
+        return 1.0
+    if hours <= 72:
+        return -4.0
+    return -8.0
+
+
+def compute_importance(article: dict, now=None) -> float:
+    """기사 하나의 중요도 점수(대략 0~90). 제목 키워드를 우선 보고 요약은 낮게 본다."""
+    now = now or datetime.datetime.now(KST)
+    now_ms = int(now.timestamp() * 1000)
+    title = article.get("title", "") or ""
+    summary = article.get("summary", "") or ""
+    score = 10.0
+    kw = 0.0
+    for word, weight in IMPORTANCE_KEYWORDS.items():
+        if word in title:
+            kw += weight
+        elif word in summary:
+            kw += weight * 0.35
+    score += min(kw, IMPORTANCE_KEYWORD_CAP)
+
+    coverage = max(1, int(article.get("coverage_count") or 1))
+    if coverage >= 2:
+        score += {2: 8.0, 3: 12.0, 4: 15.0}.get(coverage, 18.0)
+
+    if any(w in title for w in SEOUL_METRO_WORDS):
+        score += 3.0
+
+    score += _recency_bonus(article.get("pub_ts") or _pub_ts(article.get("date", "")), now_ms)
+    return round(score, 1)
+
+
+def apply_importance(articles: list, now=None) -> list:
+    """coverage_count·pub_ts를 채우고 importance_score·is_major를 매긴 뒤
+    중요도 내림차순(동점은 최신순)으로 정렬한 목록을 돌려준다."""
+    now = now or datetime.datetime.now(KST)
+    for art in articles:
+        if not art.get("pub_ts"):
+            ts = _pub_ts(art.get("date", ""))
+            if ts:
+                art["pub_ts"] = ts
+        art["coverage_count"] = max(1, int(art.get("coverage_count") or 1))
+        art["importance_score"] = compute_importance(art, now)
+
+    ranked = sorted(articles, key=lambda a: (-a["importance_score"], -(a.get("pub_ts") or 0)))
+    top_ids = {id(a) for a in ranked[:MAJOR_TOP_N]}
+    for art in articles:
+        art["is_major"] = bool(
+            art["coverage_count"] >= 2
+            or art["importance_score"] >= MAJOR_SCORE_MIN
+            or id(art) in top_ids
+        )
+    return ranked
+
+
 def sort_articles_by_pubdate(articles: list) -> list:
     """수집된 기사 전체를 pubDate 최신순(내림차순)으로 정렬."""
     oldest = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
@@ -744,8 +886,17 @@ def main():
     print(f"Collected {len(articles)} articles, {len(relevant)} after relevance filter")
     articles = sort_articles_by_pubdate(relevant or articles)
     before = len(articles)
-    articles = dedupe_similar(articles)[:NEWS_LIMIT]
+    articles = dedupe_similar(articles)
+    for a in articles:
+        ts = _pub_ts(a.get("_pub", "") or "")
+        if ts:
+            a["pub_ts"] = ts
+    # 중요도 점수를 매긴 뒤 그 순서로 자른다(점수 없는 기사는 뒤로 밀리지 않게 원래 순서 유지).
+    articles = apply_importance(articles)[:NEWS_LIMIT]
     print(f"Deduped similar stories: {before} -> {len(articles)}")
+    major_n = sum(1 for a in articles if a.get("is_major"))
+    top_score = articles[0]["importance_score"] if articles else 0
+    print(f"Major issues: {major_n} / top importance {top_score}")
     for a in articles:
         a.pop("_pub", None)
 
@@ -770,6 +921,20 @@ def main():
     print(f"Saved {len(articles)} articles to {out_path}")
 
 
+def rescore_only():
+    """--rescore-only: 새로 수집하지 않고 기존 data/news.json의 중요도 점수·정렬만 다시 매긴다."""
+    out_path = os.path.join("data", "news.json")
+    with open(out_path, encoding="utf-8") as f:
+        data = json.load(f)
+    articles = apply_importance(data.get("articles") or [])
+    data["articles"] = articles
+    data["count"] = len(articles)
+    data["digest"] = build_digest(articles, data.get("updated_at", ""))
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    print(f"Rescored {len(articles)} articles in {out_path}")
+
+
 def rebuild_digest_only():
     """--digest-only: 새로 수집하지 않고 기존 data/news.json에 digest만 다시 만든다."""
     out_path = os.path.join("data", "news.json")
@@ -788,5 +953,7 @@ if __name__ == "__main__":
 
     if "--digest-only" in sys.argv[1:]:
         rebuild_digest_only()
+    elif "--rescore-only" in sys.argv[1:]:
+        rescore_only()
     else:
         main()

@@ -1700,9 +1700,15 @@
             <button type="button" data-newscat="realestate" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">부동산</button>
             <button type="button" data-newscat="economy" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">경제·금리</button>
           </div>
-          <div class="relative w-full sm:w-64">
-            <i data-lucide="search" class="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400"></i>
-            <input id="news-search" type="text" placeholder="뉴스 키워드 검색..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 focus:border-slate-400 focus:bg-white focus:outline-none" />
+          <div class="flex items-center gap-2">
+            <div class="inline-flex shrink-0 rounded-xl bg-slate-100 p-0.5" role="group" aria-label="뉴스 정렬 방식">
+              <button type="button" data-newsort="importance" aria-pressed="true" class="news-sort-btn rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-sm">중요도순</button>
+              <button type="button" data-newsort="date" aria-pressed="false" class="news-sort-btn rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-500 transition hover:text-slate-700">최신순</button>
+            </div>
+            <div class="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
+              <i data-lucide="search" class="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400"></i>
+              <input id="news-search" type="text" placeholder="뉴스 키워드 검색..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 focus:border-slate-400 focus:bg-white focus:outline-none" />
+            </div>
           </div>
         </div>
       </div>
@@ -2732,10 +2738,47 @@
     let newsArticles = [...DEFAULT_NEWS];
     let newsCat = 'all';
     let newsKw = '';
+    let newsSort = 'importance';
+
+    /* 발행 시각(ms). 새 데이터는 pub_ts를 쓰고, 없으면 date 문자열에서 읽는다. */
+    function newsPubTs(a) {
+      if (a && typeof a.pub_ts === 'number' && isFinite(a.pub_ts) && a.pub_ts > 0) return a.pub_ts;
+      const s = String((a && a.date) || '').trim();
+      if (!s) return 0;
+      const m = s.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+      if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      const t = Date.parse(s);
+      return isNaN(t) ? 0 : t;
+    }
+
+    function newsHasScore(a) {
+      return !!(a && typeof a.importance_score === 'number' && isFinite(a.importance_score));
+    }
+
+    /* 중요도순: 점수 있는 기사만 점수 내림차순(동점이면 최신).
+       점수가 없는 구버전·예외 데이터는 뒤에 원래 순서 그대로 붙인다. */
+    function sortedNews() {
+      const list = [...newsArticles];
+      if (newsSort === 'date') {
+        return list.sort((x, y) => newsPubTs(y) - newsPubTs(x));
+      }
+      const scored = list.filter(newsHasScore)
+        .sort((x, y) => (y.importance_score - x.importance_score) || (newsPubTs(y) - newsPubTs(x)));
+      return scored.concat(list.filter((a) => !newsHasScore(a)));
+    }
+
+    function newsDateLabel(a) {
+      if (a && typeof a.pub_ts === 'number' && isFinite(a.pub_ts) && a.pub_ts > 0) {
+        const d = new Date(a.pub_ts);
+        const p = (n) => String(n).padStart(2, '0');
+        return `${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+      }
+      return String((a && a.date) || '');
+    }
 
     function renderNews() {
       const grid = document.getElementById('news-list-grid');
-      const filtered = newsArticles.filter((a) => {
+      const filtered = sortedNews().filter((a) => {
         if (newsCat !== 'all' && a.category !== newsCat) return false;
         if (newsKw && !a.title.toLowerCase().includes(newsKw) && !(a.summary || '').toLowerCase().includes(newsKw)) return false;
         return true;
@@ -2747,6 +2790,11 @@
       }
       filtered.forEach((a) => {
         const isRE = a.category === 'realestate';
+        const cov = Number(a.coverage_count) || 1;
+        const isMajor = a.is_major === true || cov >= 2;
+        const majorBadge = isMajor
+          ? `<span class="inline-flex shrink-0 items-center rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-extrabold text-rose-700 ring-1 ring-inset ring-rose-200">🔥 주요 이슈${cov >= 2 ? ` · ${cov}건` : ''}</span>`
+          : '';
         const card = document.createElement('a');
         card.href = a.url;
         card.target = '_blank';
@@ -2754,9 +2802,12 @@
         card.className = 'site-chip card-soft flex flex-col justify-between rounded-2xl p-4 transition';
         card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="rounded-md px-2 py-0.5 font-bold ${isRE ? 'bg-amber-100 text-amber-900' : 'bg-blue-100 text-blue-900'}">${isRE ? '부동산' : '경제·금리'} · ${a.source}</span>
-              <span class="text-slate-400 tabular-nums">${a.date}</span>
+            <div class="flex items-start justify-between gap-2 text-[11px]">
+              <div class="flex min-w-0 flex-wrap items-center gap-1">
+                ${majorBadge}
+                <span class="rounded-md px-2 py-0.5 font-bold ${isRE ? 'bg-amber-100 text-amber-900' : 'bg-blue-100 text-blue-900'}">${isRE ? '부동산' : '경제·금리'} · ${a.source}</span>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400 tabular-nums">${newsDateLabel(a)}</span>
             </div>
             <h3 class="mt-2 text-sm font-extrabold text-slate-900 leading-snug">${a.title}</h3>
             <p class="mt-1.5 text-xs text-slate-600 line-clamp-2">${a.summary || ''}</p>
@@ -2806,6 +2857,20 @@
     document.getElementById('news-search').addEventListener('input', (e) => {
       newsKw = e.target.value.trim().toLowerCase();
       renderNews();
+    });
+
+    const NEWS_SORT_ON = 'news-sort-btn rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-sm';
+    const NEWS_SORT_OFF = 'news-sort-btn rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-500 transition hover:text-slate-700';
+    document.querySelectorAll('.news-sort-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        newsSort = btn.dataset.newsort === 'date' ? 'date' : 'importance';
+        document.querySelectorAll('.news-sort-btn').forEach((b) => {
+          const active = b.dataset.newsort === newsSort;
+          b.className = active ? NEWS_SORT_ON : NEWS_SORT_OFF;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderNews();
+      });
     });
 
     document.getElementById('btn-refresh-news').addEventListener('click', () => tryLoadDailyNews(true));
