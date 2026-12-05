@@ -278,26 +278,26 @@ def _title_features(article: dict) -> dict:
     }
 
 
-def _is_same_story(a: dict, b: dict) -> bool:
-    """두 기사가 같은 사건을 다룬 기사인지(제목·숫자·핵심어·요약 종합)."""
+def _is_same_story(a: dict, b: dict):
+    """두 기사가 같은 사건을 다룬 기사인지(제목·숫자·핵심어·요약 종합).
+    같은 사건이면 어떤 근거로 판단했는지 문자열로 돌려준다(로그용)."""
     title_sim = _dice(a["bigrams"], b["bigrams"])
     token_overlap = _overlap(a["tokens"], b["tokens"])
     core = _shared_core(a["tokens"], b["tokens"])
-    if a["numbers"] & b["numbers"]:
-        if title_sim >= ANCHOR_SAME_SIM or token_overlap >= ANCHOR_SAME_OVERLAP:
-            return True
+    numbers = a["numbers"] & b["numbers"]
+    if numbers and (title_sim >= ANCHOR_SAME_SIM or token_overlap >= ANCHOR_SAME_OVERLAP):
+        return f"숫자 앵커 {sorted(numbers)}"
     if title_sim >= SURFACE_SAME:
-        return True
-    if len(core) >= CORE_MIN_COUNT:
-        if title_sim >= CORE_SAME_SIM and token_overlap >= CORE_SAME_OVERLAP:
-            return True
+        return f"제목 유사 {title_sim:.2f}"
+    if len(core) >= CORE_MIN_COUNT and title_sim >= CORE_SAME_SIM and token_overlap >= CORE_SAME_OVERLAP:
+        return f"핵심어 {sorted(core)} · 제목 {title_sim:.2f}"
     if core:
         if title_sim >= ONE_CORE_SAME_SIM and token_overlap >= ONE_CORE_SAME_OVERLAP:
-            return True
-        # 제목이 달라도 본문 요약이 거의 같으면 같은 사건으로 본다.
-        if _dice(a["summary"], b["summary"]) >= SUMMARY_SAME:
-            return True
-    return False
+            return f"핵심어 {sorted(core)} · 어절중첩 {token_overlap:.2f}"
+        summary_sim = _dice(a["summary"], b["summary"])
+        if summary_sim >= SUMMARY_SAME:
+            return f"본문 요약 유사 {summary_sim:.2f}"
+    return None
 
 
 def dedupe_similar(articles: list) -> list:
@@ -326,7 +326,17 @@ def dedupe_similar(articles: list) -> list:
         for j in range(i + 1, len(articles)):
             if find(i) == find(j):
                 continue
-            if _is_same_story(features[i], features[j]):
+            reason = _is_same_story(features[i], features[j])
+            if reason:
+                print(
+                    "[DEDUPE] "
+                    + (articles[i].get("title", "") or "")[:55]
+                    + "  <=>  "
+                    + (articles[j].get("title", "") or "")[:55]
+                    + "  ("
+                    + reason
+                    + ")"
+                )
                 union(i, j)
 
     kept = []
@@ -334,13 +344,6 @@ def dedupe_similar(articles: list) -> list:
     for i, article in enumerate(articles):
         root = find(i)
         if root in kept_titles:
-            # 같은 사건으로 묶어 뺀 기사는 로그에만 남긴다(화면에는 안 보임).
-            print(
-                "[DEDUPE] "
-                + (article.get("title", "") or "")[:60]
-                + "  =>  "
-                + kept_titles[root][:60]
-            )
             continue
         kept_titles[root] = article.get("title", "") or ""
         kept.append(article)
