@@ -50,8 +50,12 @@ NAVER_QUERIES = [
     ("economy", "금리 인상"),
 ]
 
+# 검색어 1개당 네이버에서 받아오는 후보 기사 수(API display 값).
+# 화면에 싣는 건수(NEWS_LIMIT)와는 별개로, 중복 제거·관련성 필터를 거치기 전
+# 후보를 넉넉히 확보해 보도 건수(coverage_count)·주요 이슈 판별을 유지한다.
 NEWS_DISPLAY = 60
-NEWS_LIMIT = 80
+# data/news.json에 실제로 저장·표시하는 기사 건수.
+NEWS_LIMIT = 40
 
 # 부동산·주택 키워드: 제목에 하나라도 있으면 관련 기사로 본다.
 RE_KEYWORDS = [
