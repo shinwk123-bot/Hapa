@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026.12.07 03:30 KST",
+  "updated_at": "2026.12.07 06:34 KST",
   "count": 50,
   "digest": {
-    "generated_at": "2026.12.07 03:30 KST",
+    "generated_at": "2026.12.07 06:34 KST",
     "total": 50,
     "keywords": [
       {
         "word": "매매",
-        "count": 13
-      },
-      {
-        "word": "분양",
-        "count": 10
-      },
-      {
-        "word": "전월세",
-        "count": 8
+        "count": 14
       },
       {
         "word": "금리",
+        "count": 9
+      },
+      {
+        "word": "분양",
         "count": 8
       },
       {
-        "word": "아파트",
-        "count": 6
+        "word": "재건축",
+        "count": 7
+      },
+      {
+        "word": "전월세",
+        "count": 7
       }
     ],
     "sections": [
       {
         "key": "market",
         "label": "매매·시세",
-        "title": "대구 아파트 매매 하락 전세 상승…경북 매매· 전세 동반 약세",
-        "summary": "대구는 매매가격이 소폭 하락한 반면 전세 가격은 상승폭을 키웠고 경북은 매매와 전세 모두 하락세를 기록했다.",
-        "url": "https://www.dkilbo.com/news/articleView.html?idxno=563302",
+        "title": "서울 집값 상승세 꺾이자 매수심리도 냉각…1년9개월 만에 최저",
+        "summary": "서울 동대문구 한 공인중개사 사무소 벽면에 아파트 매물 정보 안내문이 붙어 있다.",
+        "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511408",
         "source": "네이버 뉴스",
-        "count": 13
+        "count": 14
       },
       {
         "key": "supply",
@@ -52,16 +52,16 @@
         "summary": "대출 규제와 금리 상승으로 매수 여력이 줄어들었지만, 내년 보유세 부담 확대를 앞두고 매도 물량은 늘어난 영향이다.",
         "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425585",
         "source": "네이버 뉴스",
-        "count": 9
+        "count": 8
       },
       {
         "key": "auction",
         "label": "경매·투자",
-        "title": "세 번 유찰된 화곡 빌라, 호가의 37%… 서울 빌라 추천 경매",
-        "summary": "인공지능(AI) 기반 경매 정보 플랫폼 땅집고옥션(▶바로가기)이 개발한 ‘만능검색’ 시스템을 통해 전국 법원에서 입찰하는 경매 물건 중 알짜 정보만 골라…",
-        "url": "https://realty.chosun.com/site/data/html_dir/2026/12/04/2026120402021.html",
+        "title": "아파트값 하락에 매물 쌓이는데···공공매입임대 실효성 논란",
+        "summary": "세제 개편과 기준금리 인상 여파가 겹치면서 서울 아파트값 이 95주 만에 하락세로 돌아섰다.",
+        "url": "https://www.seoulfn.com/news/articleView.html?idxno=645000",
         "source": "네이버 뉴스",
-        "count": 3
+        "count": 1
       },
       {
         "key": "transit",
@@ -70,14 +70,14 @@
         "summary": "GTX , 철도 소외지역 잇는 연장선…5차 철도망 수혜지도 제5차 국가철도망 구축계획(2026~2035년)안에 총 103조6000억원 규모의 신규사업이…",
         "url": "https://www.ajunews.com/view/20261206161649719",
         "source": "네이버 뉴스",
-        "count": 5
+        "count": 4
       },
       {
         "key": "rate",
         "label": "금리·대출",
-        "title": "\" 금리 인하 기다리다 더 힘들어진다\"…전문가가 강조한 대출 구조조정",
-        "summary": "지난 5일 김경필 머니트레이닝랩 대표가 구독자 186만명을 보유한 유튜브 채널 '부티플 - 부의 배수를 높여라'에 출연해 \"주택담보 대출 금리 는 아무리…",
-        "url": "https://n.news.naver.com/mnews/article/003/0014366199?sid=101",
+        "title": "하반기 기준금리 3회 인상에 울산 보금자리론 공급도 감소",
+        "summary": "올해 하반기에만 기준금리가 세차례 인상되면서, 울산지역 정책 모기지( 주택담보대출 ) 공급도 감소하고 있다.",
+        "url": "https://www.ksilbo.co.kr/news/articleView.html?idxno=1074497",
         "source": "네이버 뉴스",
         "count": 10
       }
@@ -85,15 +85,15 @@
   },
   "articles": [
     {
-      "title": "내년초 강남 재건축 이주만 6천가구… 전셋값 더 불붙인다",
+      "title": "[오늘 부동산 ] ‘평당 1억’ 육박한 디에이치 반포124…분양가 30억 넘어...",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "강남권 전세 시장은 이미 빠듯하다. 한국부동산원 통계를 보면 서초구 전셋값은 대단지 새 아파트 입주... KB부동산에 따르면 11월 서울 아파트 전세 가격은 25개 자치구 모두 올랐다. 매매가격이 떨어진 강남3구도...",
-      "url": "https://n.news.naver.com/mnews/article/014/0005614933?sid=101",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "‘평당 1억’ 육박한 디에이치 반포124…분양가 30억 넘어도 ‘로또’ 서울 서초구 ‘디에이치 반포124’의 일반분양가가 3.3㎡당 9768만원으로 확정되면서 분양가상한제 적용 단지 중 역대 최고가를 새로썼다. 종전...",
+      "url": "https://n.news.naver.com/mnews/article/119/0003163148?sid=101",
       "coverage_count": 5,
-      "pub_ts": 1796548740000,
-      "importance_score": 68.1,
+      "pub_ts": 1796591520000,
+      "importance_score": 62.2,
       "is_major": true
     },
     {
@@ -109,15 +109,27 @@
       "is_major": true
     },
     {
-      "title": "은행들 예금 금리 인상 러시… 최고 年4%대 정기예금 증가",
+      "title": "내년초 강남 재건축 이주만 6천가구… 전셋값 더 불붙인다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "강남권 전세 시장은 이미 빠듯하다. 한국부동산원 통계를 보면 서초구 전셋값은 대단지 새 아파트 입주... KB부동산에 따르면 11월 서울 아파트 전세 가격은 25개 자치구 모두 올랐다. 매매가격이 떨어진 강남3구도...",
+      "url": "https://n.news.naver.com/mnews/article/014/0005614933?sid=101",
+      "coverage_count": 3,
+      "pub_ts": 1796548740000,
+      "importance_score": 60.1,
+      "is_major": true
+    },
+    {
+      "title": "가계 대출 관리 목표 맞춰가는데… 내년에도 대출 문턱 높을 듯",
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Mon, 07 Dec 2026",
-      "summary": "한국은행 기준금리 인상으로 시장금리가 오르자 은행들이 잇따라 예금 금리를 올리면서 금리가 최고 연 4%대인 정기예금이 늘고 있다. 6일 은행연합회에 따르면 1년 만기 기준 SC제일·Sh수협·BNK경남·부산·전북...",
-      "url": "https://n.news.naver.com/mnews/article/020/0003767742?sid=101",
-      "coverage_count": 20,
-      "pub_ts": 1796571060000,
-      "importance_score": 59.0,
+      "summary": "금융 당국은 은행권의 주택담보대출 (주담대) 관련 자본 규제도 내년부터 강화한다. 고액 대출 가운데 총부채원리금상환비율(DSR·Debt Service Ratio)이 높은 대출이나 고가 주택을 담보로 한 대출 중 주택담보대출 비율(LTV...",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209764?sid=101",
+      "coverage_count": 23,
+      "pub_ts": 1796590980000,
+      "importance_score": 55.3,
       "is_major": true
     },
     {
@@ -127,21 +139,45 @@
       "date": "Sun, 06 Dec 2026",
       "summary": "서울 동대문구 한 공인중개사 사무소 벽면에 아파트 매물 정보 안내문이 붙어 있다. 사진=연합뉴스 서울과 경기지역 아파트값 상승세가 둔화하면서 매수심리도 빠르게 식고 있다. 서울 매수심리는 1년9개월 만에...",
       "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511408",
-      "coverage_count": 4,
+      "coverage_count": 3,
       "pub_ts": 1796524200000,
-      "importance_score": 57.5,
+      "importance_score": 54.5,
       "is_major": true
     },
     {
-      "title": "[기고] GTX -C노선 천안 연장 국가철도망 계획 반영 무산과 천안 민주당 ...",
+      "title": "서울 집값 140주 만에 하락…32주·51주 하락장과 다른 점은",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Mon, 07 Dec 2026",
-      "summary": "그러나 천안 시민들의 한결같은 염원이었던 GTX -C노선 천안연장 계획은 반영되지 않았습니다. 국가철도망 구축계획에서 제외되었다는 의미는 국비를 투입하여 GTX -C노선 천안 연장을 하지 않겠다는 의미입니다....",
-      "url": "https://www.newstnt.com/news/articleView.html?idxno=732600",
-      "coverage_count": 52,
-      "pub_ts": 1796577960000,
-      "importance_score": 56.0,
+      "summary": "7일 한국 부동산 원에 따르면 11월 다섯째 주(11월 30일 기준) 서울 아파트 매매가격은 전주보다 0.01... 토허구역에 세법 개정·기준금리 3.25%…매수 부담 가중 이번 하락 전환은 정부의 부동산 규제 강화와 맞물려 있다....",
+      "url": "https://n.news.naver.com/mnews/article/421/0009329531?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796587500000,
+      "importance_score": 54.1,
+      "is_major": true
+    },
+    {
+      "title": "서울 아파트 값 하락 전환에도… 95주째 계속 오르는 전셋값",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "지난해 2월 첫째 주 이후 상승하던 서울 아파트 매매가격이 95주 만에 하락으로 돌아섰지만 전셋값은... 서울 아파트 전세 시장은 입주 물량 부족 등으로 상승세가 이어지는 모습이다. ● 좀처럼 꺾이지 않는 전셋값...",
+      "url": "https://n.news.naver.com/mnews/article/020/0003767772?sid=101",
+      "coverage_count": 8,
+      "pub_ts": 1796585460000,
+      "importance_score": 53.2,
+      "is_major": true
+    },
+    {
+      "title": "[이번주 재개발ㆍ재건축] 대우건설, 목동8ㆍ신월시영ㆍGTX 금정역 수주 ...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "목동8단지 아파트 재건축 시공사 선정총회가 오는 12일 열린다. 우선협상대상자로 지정된 대우건설이 시공사로 선정될 전망이다. 양천구 신정동 314번지 일대에 지하 4층~지상 최고 49층 10개동 아파트 1847가구와...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612060950348610110",
+      "coverage_count": 1,
+      "pub_ts": 1796588520000,
+      "importance_score": 53.0,
       "is_major": true
     },
     {
@@ -149,11 +185,47 @@
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
-      "summary": "Ai GS건설이 서울 여의도 은하 아파트 재건축 시공사로 6일 선정됐다. 전날 여의도 삼익 아파트 재건축과 중랑구 사가정역 인근 도심복합사업을 따낸 데 이어 이틀간 정비사업 세 곳을 확보했다. 회사가 밝힌 세...",
+      "summary": "Ai GS건설이 서울 여의도 은하아파트 재건축 시공사로 6일 선정됐다. 전날 여의도 삼익아파트 재건축 과 중랑구 사가정역 인근 도심복합사업을 따낸 데 이어 이틀간 정비사업 세 곳을 확보했다. 회사가 밝힌 세...",
       "url": "https://www.jemin.com/news/articleView.html?idxno=850477",
-      "coverage_count": 16,
+      "coverage_count": 10,
       "pub_ts": 1796564760000,
-      "importance_score": 54.1,
+      "importance_score": 52.1,
+      "is_major": true
+    },
+    {
+      "title": "호반건설, '호반써밋 에디션 위례' 분양…8일 청약",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "개통 예정인 위례선 트램 북위례역도 도보권에 위치한다. 주력 주택형인 전용 121㎡A·B에는 발코니가 마련된다. 평면과 마감 패키지를 조합할 수 있는 '에디트원(EDIT-ONE)'도 적용할 계획이다. 커뮤니티 시설로는...",
+      "url": "https://www.sentv.co.kr/article/view/sentv202612040148",
+      "coverage_count": 8,
+      "pub_ts": 1796586720000,
+      "importance_score": 51.4,
+      "is_major": true
+    },
+    {
+      "title": "강서구, 국가철도망 3개 노선 반영 환영…“서남권 교통 중심지 도약”",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "서울 강서구를 지나는 수도권광역급행철도( GTX ) E·F 노선과 지하철 2호선 신정지선 김포 연장 등 3개 노선이... 7일 강서구에 따르면 국토교통부는 지난 4일 대전 국가철도공단에서 공청회를 열고 GTX -D·E·F 노선 등 75개...",
+      "url": "https://n.news.naver.com/mnews/article/021/0002838040?sid=102",
+      "coverage_count": 45,
+      "pub_ts": 1796592540000,
+      "importance_score": 50.1,
+      "is_major": true
+    },
+    {
+      "title": "트럼프 \"美 금리 대폭 인하 필요...너무 높은 건 연준 잘못\"",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "시카고상품거래소(CME) 페드워치에 따르면 금리 선물시장은 이번 FOMC 회의에서 연준이 기준금리 를 인상할 확률을 100%로 반영하고 있다. 0.25%포인트 인상 확률이 95.6%, 0.50%p 인상 확률이 4.4%다.",
+      "url": "https://n.news.naver.com/mnews/article/014/0005615035?sid=104",
+      "coverage_count": 20,
+      "pub_ts": 1796592360000,
+      "importance_score": 49.7,
       "is_major": true
     },
     {
@@ -165,19 +237,7 @@
       "url": "https://n.news.naver.com/mnews/article/018/0006420951?sid=101",
       "coverage_count": 1,
       "pub_ts": 1796548920000,
-      "importance_score": 51.6,
-      "is_major": true
-    },
-    {
-      "title": "트럼프 \"미 금리 너무 높은 건 연준 잘못...대폭 인하 필요\"",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "시카고상품거래소(CME) 페드워치에 따르면 금리 선물시장은 이번 FOMC 회의에서 연준이 기준금리 를 인상할 확률을 100%로 반영하고 있습니다. 0.25%포인트 인상 확률이 95.6%, 0.50%포인트 인상 확률이 4.4%입니다.",
-      "url": "https://n.news.naver.com/mnews/article/052/0002442933?sid=104",
-      "coverage_count": 7,
-      "pub_ts": 1796580720000,
-      "importance_score": 49.7,
+      "importance_score": 49.6,
       "is_major": true
     },
     {
@@ -187,20 +247,32 @@
       "date": "Sun, 06 Dec 2026",
       "summary": "분양가 상한제가 적용되며 전국 거주자도 기타 지역 자격으로 청약할 수 있다. 9일 동일토건은 경기... 민영주택으로 분양가 상한제가 적용된다. 12월 둘째 주 청약일정. 리얼투데이 제공. 모델하우스 오픈은 1곳에서...",
       "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511420",
-      "coverage_count": 10,
+      "coverage_count": 8,
       "pub_ts": 1796554200000,
       "importance_score": 48.8,
       "is_major": true
     },
     {
-      "title": "가계 대출 , 연말보다 내년초 받아야 유리할듯",
+      "title": "아파트값 도 강남 찬바람, 강북은 고공행진",
       "source": "네이버 뉴스",
-      "category": "economy",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "서울 꼬마빌딩 시장처럼 강남과 강북 아파트값 의 흐름도 디커플링(탈동조화) 현상이 뚜렷해지고 있다. 대출 규제와 세 부담 확대 등으로 강남 3구 고가 아파트의 매수세가 위축된 반면 전·월세 시장 불안에 따른 매매...",
+      "url": "https://n.news.naver.com/mnews/article/015/0005362532?sid=101",
+      "coverage_count": 3,
+      "pub_ts": 1796548020000,
+      "importance_score": 48.5,
+      "is_major": true
+    },
+    {
+      "title": "당첨되면 시세차익 30억 안팎…로또 반포 124 청약, 59㎡ 경쟁 치열",
+      "source": "네이버 뉴스",
+      "category": "realestate",
       "date": "Mon, 07 Dec 2026",
-      "summary": "국민은행은 7월 낮춘 주택담보대출 3억 원 한도를 여전히 유지 중이고, 신한은행과 우리은행도 7월 중단했던 모기지보험을 재개했지만 내년 실행분부터 적용할 예정이다.",
-      "url": "https://n.news.naver.com/mnews/article/020/0003767759?sid=101",
-      "coverage_count": 27,
-      "pub_ts": 1796571120000,
+      "summary": "부동산 커뮤니티에는 전용 84㎡ 당첨 시 장모가 10억원 넘는 자금을 내는 대신 지분에 따라 공동명의로... 임채우 KB국민은행 부동산 수석전문위원은 “자금이 부족한 사람은 부모에게 돈을 빌리거나 증여받는 방법을...",
+      "url": "https://n.news.naver.com/mnews/article/009/0005774072?sid=101",
+      "coverage_count": 3,
+      "pub_ts": 1796590740000,
       "importance_score": 48.0,
       "is_major": true
     },
@@ -217,64 +289,76 @@
       "is_major": true
     },
     {
-      "title": "디에이치 반포124, 분상제 최고가로 일반분양 나선다",
+      "title": "은행들 예금 금리 인상 러시… 최고 年4%대 정기예금 증가",
       "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sat, 05 Dec 2026",
-      "summary": "서울 서초구 반포 재건축 시장의 대형 사업인 디에이치 반포124가 분양가 상한제 적용 단지 가운데 최고 분양가 기록을 새로 썼다. 3.3㎡당 9768만원으로 가격이 정해지면서 전용 84㎡ 기준 분양가 는 33억원 안팎에 이를...",
-      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511385",
-      "coverage_count": 9,
-      "pub_ts": 1796462880000,
-      "importance_score": 47.0,
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "한국은행 기준 금리 인상 으로 시장금리가 오르자 은행들이 잇따라 예금 금리를 올리면서 금리가 최고 연 4%대인 정기예금이 늘고 있다. 6일 은행연합회에 따르면 1년 만기 기준 SC제일·Sh수협·BNK경남·부산·전북...",
+      "url": "https://n.news.naver.com/mnews/article/020/0003767742?sid=101",
+      "coverage_count": 3,
+      "pub_ts": 1796571060000,
+      "importance_score": 46.8,
       "is_major": true
     },
     {
-      "title": "[기획] 강남발 집값 하락…급등했던 서울 외곽지역 운명은?",
+      "title": "﻿롯데건설, '서초 롯데캐슬 아트팰리스' 사이버 견본주택 오픈…146세대...",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "매일일보 = 장원석 기자 | 서울 아파트값 이 장기간 이어진 상승세를 끝내고 하락 전환하면서 그동안... 중저가 아파트 밀집 지역도 가격 조정 국면에 진입할지 주목된다. 6일 한국부동산원에 따르면 11월 다섯째 주(11월...",
-      "url": "https://www.m-i.kr/news/articleView.html?idxno=2027305",
-      "coverage_count": 2,
-      "pub_ts": 1796515200000,
-      "importance_score": 45.6,
+      "date": "Mon, 07 Dec 2026",
+      "summary": "롯데건설 관계자는 \"서초 롯데캐슬 아트팰리스는 서초동 핵심 입지에 들어서는 소형 신축 아파트 로, 분양가상한제가 적용되고 계약 후 2달 내 입주가 가능하다\"며 \"이미 완성된 단지를 직접 둘러본 뒤 청약할 수...",
+      "url": "https://www.sentv.co.kr/article/view/sentv202612040146",
+      "coverage_count": 3,
+      "pub_ts": 1796585880000,
+      "importance_score": 46.2,
       "is_major": true
     },
     {
-      "title": "호반건설, '호반써밋 에디션 위례' 8일 청약",
+      "title": "[정비사업 속도의 역설]④ 재개발 조합, 이주 일정 차질… 사업비 이자...",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "◆ 위례선 트램 북위례역 개통 예정 위례신도시는 서울 송파구와 경기 성남시·하남시에 걸쳐 조성된 2기... 호반건설은 개통 예정인 위례선 트램 북위례역을 걸어서 이용할 수 있다고 설명했다. 위례에서 삼성역을...",
-      "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55591",
-      "coverage_count": 7,
-      "pub_ts": 1796561280000,
-      "importance_score": 44.8,
+      "date": "Mon, 07 Dec 2026",
+      "summary": "13 주택 신속 공급방안’에서 이주비 대출 담보 가치를 기존 집(종전자산)과 새 아파트 (종후자산) 평가액 중... 앞서 서초구는 지난달 9일 반포현대 아파트 (현 반포센트레빌아스테리움) 재건축 사업 조합에...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021321247350651",
+      "coverage_count": 1,
+      "pub_ts": 1796588520000,
+      "importance_score": 46.0,
       "is_major": true
     },
     {
-      "title": "[김인만의 부동산 전망대] 서울 아파트 95주 만에 하락, 차라리 다행이...",
+      "title": "'105억 전세 금 분쟁' 이승기, 재산 질문에..\"저도 시련 있고 근심 있어\"...",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "한국부동산원 주간 동향에 따르면 서울 아파트값 은 95주만에 하락으로 전환했다. 25년 1월20부터 26년... 최근 서울 아파트 하락은 강남3구가 주도하고 있다. 작년까지 상승을 주도하던 강남 등 고가아파트 가격의 하락폭이...",
-      "url": "https://www.polinews.co.kr/news/articleView.html?idxno=750106",
-      "coverage_count": 13,
-      "pub_ts": 1796552160000,
-      "importance_score": 44.4,
+      "date": "Mon, 07 Dec 2026",
+      "summary": "한편 이승기는 2024년 차가원 원헌드레드 대표 부부가 소유한 서울 용산구 한남동 빌라에 보증금 105억 원으로 전세 계약을 맺었다. 이승기 측은 보증금을 돌려받지 못했다며 차 대표를 특정경제범죄가중처벌법상 횡령 혐의...",
+      "url": "https://m.entertain.naver.com/article/108/0003493573",
+      "coverage_count": 5,
+      "pub_ts": 1796590200000,
+      "importance_score": 44.0,
       "is_major": true
     },
     {
-      "title": "[아주부동산 PICK] 강남 통근권 넓히는 GTX , 철도 소외지역 잇는 연장선...",
+      "title": "연말 분양 나서는 지방 재개발ㆍ재건축 단지는?",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "GTX , 철도 소외지역 잇는 연장선…5차 철도망 수혜지도 제5차 국가철도망 구축계획(2026~2035년)안에 총 103조6000억원 규모의 신규사업이 담기면서 수도권과 지방의 교통 수혜지역에 관심이 쏠리고 있다. 수도권에서는 GTX -D...",
-      "url": "https://www.ajunews.com/view/20261206161649719",
-      "coverage_count": 2,
-      "pub_ts": 1796545800000,
-      "importance_score": 44.1,
-      "is_major": true
+      "date": "Mon, 07 Dec 2026",
+      "summary": "부동산 R114에 따르면 올해 수도권을 제외한 지방 아파트 입주 물량은 9만4335가구로 집계됐다. 2012년(7만6213가구) 이후 14년 만에 가장 적은 수준이다. 지난해(14만1968가구)보다는 33.6% 줄었다. 또한, 입주 예정...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612031028416070791",
+      "coverage_count": 1,
+      "pub_ts": 1796589720000,
+      "importance_score": 44.0,
+      "is_major": false
+    },
+    {
+      "title": "美 일자리 6000개 감소에도 금리 인상 전망…연준, 물가와 경기 사이 '딜...",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "미국의 11월 비농업 부문 고용이 시장의 예상을 깨고 감소했지만 금융시장에서는 연방준비제도(Fed·연준)가 이번 주 추가 기준금리 인상에 나설 것이라는 전망이 여전히 우세하다. 인플레이션을 억제하기 위한...",
+      "url": "https://www.geconomy.co.kr/news/article.html?no=326609",
+      "coverage_count": 1,
+      "pub_ts": 1796592000000,
+      "importance_score": 43.2,
+      "is_major": false
     },
     {
       "title": "아파트값 하락에 매물 쌓이는데···공공매입임대 실효성 논란",
@@ -289,15 +373,15 @@
       "is_major": false
     },
     {
-      "title": "전월세 안내리는데 무슨 대세 하락?...“급매 팔리면 다시 오를 수도”",
+      "title": "[아주부동산 PICK] 강남 통근권 넓히는 GTX , 철도 소외지역 잇는 연장선...",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
-      "summary": "서초 아파트값 이 수개월째 하락하는 가운데 부동산 시장이 과거와 같은 대세 하락으로 이어지지는 않는다는... 그는 “강남구와 서초구는 15~16주째 하락했다”며 “호가 대비 20억~30억원 빠진 아파트들이 나오고...",
-      "url": "https://n.news.naver.com/mnews/article/024/0000110132?sid=101",
-      "coverage_count": 3,
-      "pub_ts": 1796524560000,
-      "importance_score": 42.2,
+      "summary": "GTX , 철도 소외지역 잇는 연장선…5차 철도망 수혜지도 제5차 국가철도망 구축계획(2026~2035년)안에 총 103조6000억원 규모의 신규사업이 담기면서 수도권과 지방의 교통 수혜지역에 관심이 쏠리고 있다. 수도권에서는 GTX -D...",
+      "url": "https://www.ajunews.com/view/20261206161649719",
+      "coverage_count": 2,
+      "pub_ts": 1796545800000,
+      "importance_score": 42.1,
       "is_major": true
     },
     {
@@ -313,171 +397,75 @@
       "is_major": false
     },
     {
-      "title": "이승기, 105억 전세 금 못 돌려받았는데…“재산 얼마냐” 돌직구에 당황",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "가수 겸 배우 이승기가 시민의 돌직구 재산 질문에 솔직한 속내를 털어놨다. 6일 유튜브 채널 ‘이승기2’에는 ‘곰인형 탈쓰고 나타나면 믿어줄까요?’라는 제목의 영상이 올라왔다. 영상에서 이승기는 곰인형 탈을...",
-      "url": "https://m.entertain.naver.com/article/382/0001308724",
-      "coverage_count": 4,
-      "pub_ts": 1796575800000,
-      "importance_score": 41.0,
-      "is_major": true
-    },
-    {
       "title": "재개발·재건축 지역도 3년내 9만가구 이주",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Mon, 07 Dec 2026",
-      "summary": "6일 부동산 114와 각 지방자치단체에 따르면, 지난 6월 기준 서울 재건축·재개발 사업지 중 관리처분인가나... 한국 부동산 원에 따르면, 지난달 주택종합(아파트·연립·단독) 전세수급지수는 서울 118.6, 경기 108.4로...",
+      "summary": "서울·경기 합쳐 정비사업지 104곳 공사 前 살 집 찾아 나서야하지만 전세 물량 부족해 임차 대란 우려 내년 전세 난을 부추길 또 하나의 악재는 재개발·재건축에 따른 대규모 주택 멸실이다. 올해부터 3년 이내 서울과...",
       "url": "https://n.news.naver.com/mnews/article/023/0004013809?sid=101",
       "coverage_count": 1,
       "pub_ts": 1796572200000,
+      "importance_score": 41.2,
+      "is_major": false
+    },
+    {
+      "title": "하반기 기준금리 3회 인상에 울산 보금자리론 공급도 감소",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "올해 하반기에만 기준금리가 세차례 인상되면서, 울산지역 정책 모기지( 주택담보대출 ) 공급도 감소하고 있다. 6일 한국주택금융공사 주택금융통계시스템에 따르면 올해 1~10월 울산의 보금자리론 공급금액은 총...",
+      "url": "https://www.ksilbo.co.kr/news/articleView.html?idxno=1074497",
+      "coverage_count": 1,
+      "pub_ts": 1796569440000,
+      "importance_score": 40.9,
+      "is_major": false
+    },
+    {
+      "title": "다시 고꾸라진 코스피…美 금리 인상 횟수 줄면 '추가 상승'",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "이달 기준금리 인상이 기정사실로 받아들여지는 상황에서 관건은 내년 추가 금리 인상 횟수다. 시장에서는 이미 내년 두 차례 추가 금리 인상을 예상하고 있다. 연준이 이보다 약한 긴축 강도를 시사할 경우 국내...",
+      "url": "https://n.news.naver.com/mnews/article/421/0009329554?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796590800000,
+      "importance_score": 40.2,
+      "is_major": false
+    },
+    {
+      "title": "꺾인 집값 뛴 전셋값…무주택자 설 곳 없다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "6일 한국 부동산 원에 따르면 지난달 다섯째 주(11월30일 기준) 서울 아파트 매매가격은 전주 대비 0.01... 부동산 빅데이터업체 아실에 따르면 래미안원베일리의 매매 매물은 올해 1월 초 428건에서 이달 초 991건으로...",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261206010002130",
+      "coverage_count": 1,
+      "pub_ts": 1796590920000,
       "importance_score": 40.1,
       "is_major": false
-    },
-    {
-      "title": "2027년 강남발 주거비 부담 수도권으로 확산하나...집값은 약세, 전 월세 ...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "서울 강남권 아파트 매매시장이 약세를 보이고 있지만 내년도 전 월세 시장에서는 재건축에 따른 대규모... 특히 강남권에서 발생한 임차 수요가 인접 지역으로 이동할 경우 서울뿐 아니라 경기도 일부 지역의 전 월세 시장...",
-      "url": "https://www.ppss.kr/news/articleView.html?idxno=325090",
-      "coverage_count": 1,
-      "pub_ts": 1796534100000,
-      "importance_score": 40.1,
-      "is_major": false
-    },
-    {
-      "title": "\"깡통 전세 에 보증금 500억 떼였다\"",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "전주, 군산, 익산, 완주 등을 중심으로 전세 사기 사건이 여전히 극성부리고 있다. 이미 길바닥에 나앉은 피해자만도 600명을 넘어선데다, 곳곳에서 보증금을 떼일 우려가 높은 ‘깡통 전세 ’ 매물도 쏟아져 각별한...",
-      "url": "https://sjbnews.com/news/news.php?number=894600",
-      "coverage_count": 6,
-      "pub_ts": 1796550660000,
-      "importance_score": 40.0,
-      "is_major": true
-    },
-    {
-      "title": "[3분 신청 가이드] 경기도, 전세 사기 예방 ‘현장 우수’ 공인중개사 20...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "현장에서 전세 사기 피해를 막아낸 우수 공인중개사 20명을 발굴해 시상하고자 오는 11일까지 ‘2026년... 위험 매물 차단·안심 부동산 활용 평가 인정 사례는 전세 가율이 높은 위험 매물 중개 거절과 보증금 조정...",
-      "url": "https://www.nspna.com/news/?mode=view&newsid=839312",
-      "coverage_count": 4,
-      "pub_ts": 1796542560000,
-      "importance_score": 40.0,
-      "is_major": true
-    },
-    {
-      "title": "66분 걸리던 화성~송파 \"36분이면 간다\"...집값 벌써 들썩",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "이번 계획안에 위례과천선 의왕 연장사업도 포함되면서 의왕시 부동산 시장에 기대감이 감돈다. 2029년 12월... 한국 부동산 원에 따르면 지난 10월 파주시 아파트 매매가격지수는 99.22로 개통 전인 2024년 10월(105.16) 대비 5.6..",
-      "url": "https://n.news.naver.com/mnews/article/008/0005451387?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796580000000,
-      "importance_score": 39.1,
-      "is_major": false
-    },
-    {
-      "title": "[기획취재] 정부, GTX -B 춘천 연장 원인자 부담 원칙 고수",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "' GTX -B 연장' 건설·운영비 춘천시 부담 직면 수도권광역급행철도( GTX )-B 노선 춘천 연장사업이 지방재정 부담이라는 난관에 직면했다. 강원도와 춘천시의 거듭된 국비 지원 요청에도 정부가 원인자 부담 원칙을...",
-      "url": "https://n.news.naver.com/mnews/article/654/0000215397?sid=102",
-      "coverage_count": 3,
-      "pub_ts": 1796569560000,
-      "importance_score": 39.0,
-      "is_major": true
-    },
-    {
-      "title": "경주시, 북천마을 재개발 정비구역 지정…23층 아파트 건설",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "경북 경주시 동천동 북천마을 일대에 463가구 규모의 공동주택 조성이 추진된다. 노후 주택이 밀집한 구도심의 주거환경 개선이 기대된다. 경주시는 동천동 704-26번지 일원 북천마을 13통 지역을 재개발 정비구역으로...",
-      "url": "https://n.news.naver.com/mnews/article/079/0004217406?sid=102",
-      "coverage_count": 3,
-      "pub_ts": 1796563920000,
-      "importance_score": 39.0,
-      "is_major": true
-    },
-    {
-      "title": "세 번 유찰된 화곡 빌라, 호가의 37%… 서울 빌라 추천 경매",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "인공지능(AI) 기반 경매 정보 플랫폼 땅집고옥션(▶바로가기)이 개발한 ‘만능검색’ 시스템을 통해 전국 법원에서 입찰하는 경매 물건 중 알짜 정보만 골라 여러분에게 매일 배달합니다. 만능검색은 클릭 몇...",
-      "url": "https://realty.chosun.com/site/data/html_dir/2026/12/04/2026120402021.html",
-      "coverage_count": 2,
-      "pub_ts": 1796504640000,
-      "importance_score": 39.0,
-      "is_major": true
-    },
-    {
-      "title": "서울 아파트 분양 계획比 75% 그쳐",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "서울은 분양 물량의 대부분을 재개발 ·재건축 등 민간 정비사업이 담당하고 있다. 주택공급의 80∼90%를 차지하고 있다. 반면 민간 정비사업의 경우 현재 이주비 대출 옥죄기와 조합원 지위양도 제한 등 각종 규제가...",
-      "url": "https://n.news.naver.com/mnews/article/014/0005614970?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796549760000,
-      "importance_score": 38.6,
-      "is_major": false
-    },
-    {
-      "title": "전북 주택시장, 미분양·노후주택·빈집 '삼중고'",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "더욱이 전북 노후주택의 58.6%가 단독주택인 만큼 아파트 재건축· 재개발 중심의 대도시 정비사업과는 차별화된 접근이 요구된다. 국회미래연구원은 보고서를 통해 \"복합위기형 지역은 미분양 매입과 빈집정비...",
-      "url": "http://www.domin.co.kr/news/articleView.html?idxno=1578021",
-      "coverage_count": 1,
-      "pub_ts": 1796546400000,
-      "importance_score": 38.4,
-      "is_major": false
-    },
-    {
-      "title": "강남·용산 '로또청약' 큰 장 … 자금조달 전략부터 짜라",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "재건축인 신반포22차, 방배13구역, 방배14구역, 일원개포한신, 개포주공6·7단지, 개포주공5단지, 가락미륭, 가락삼익맨숀과 재개발 인 마천4구역 등이다. 용산구에 한강맨션과 아세아아파트, 한남3구역 등도 있다. 좀 더 길게...",
-      "url": "https://n.news.naver.com/mnews/article/009/0005773940?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796543160000,
-      "importance_score": 38.4,
-      "is_major": false
-    },
-    {
-      "title": "의정부법조타운 S1블록 공공분양 354가구…59㎡ 평균 4억 4,000만 원대",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "LH가 공고한 평균 분양가 는 전용 59㎡ A형이 4억 4,277만 6,000원, B형이 4억 4,363만 1,000원이다. 59㎡ A형은 193가구, B형은 73가구 공급한다. 74㎡ A형 평균가는 5억 3,702만 6,000원, 84㎡ A형은 6억",
-      "url": "https://www.jemin.com/news/articleView.html?idxno=850507",
-      "coverage_count": 2,
-      "pub_ts": 1796573400000,
-      "importance_score": 38.2,
-      "is_major": true
     },
     {
       "title": "강원 아파트값 소폭 하락…올해 누적 0.33%↓",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
-      "summary": "한국 부동산 원의 주간 아파트 가격 동향을 보면, 지난 주 강원도의 아파트 매매가격은 1주일 전보다 0.04% 떨어졌습니다. 올해 1월부터 이달(11월)까지, 강원도 아파트 매매 가격은 0.33% 하락한 것으로 집계됐습니다.",
+      "summary": "강원 지역 아파트 의 매매가격이 소폭 하락했습니다. 한국부동산원의 주간 아파트 가격 동향을 보면, 지난 주 강원도의 아파트 매매가격은 1주일 전보다 0.04% 떨어졌습니다. 올해 1월부터 이달(11월)까지, 강원도...",
       "url": "https://n.news.naver.com/mnews/article/056/0012307799?sid=101",
       "coverage_count": 2,
       "pub_ts": 1796562660000,
-      "importance_score": 38.1,
+      "importance_score": 38.2,
+      "is_major": true
+    },
+    {
+      "title": "[전문가 긴급진단] 서울 아파트 , 일시적 조정 vs 강남발 대세 하락…전...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "매일일보 = 김다니엘 기자 | 서울 아파트값 이 장기간 이어진 상승세를 멈추고 하락 전환하면서... 6일 한국부동산원에 따르면 11월 다섯째 주(11월 30일 기준) 서울 아파트 매매가격은 전주 대비 0.01% 하락했다. 2025년 2월...",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2027316",
+      "coverage_count": 2,
+      "pub_ts": 1796515200000,
+      "importance_score": 37.7,
       "is_major": true
     },
     {
@@ -493,15 +481,111 @@
       "is_major": false
     },
     {
-      "title": "'로또 청약' 반포124…59㎡ 경쟁 치열할 듯",
+      "title": "\"4년 받고 2년 더\"…목동 재건축 2라운드, 건설사들 '금융조건' 경쟁",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "서울 양천구 목동 신시가지 아파트 14개 단지 재건축 수주전이 후반전을 앞둔 가운데 분담금 납부 시기와... 앞서 다른 목동 아파트 재건축 시공사로 확정된 건설사들 역시 이주비 LTV 100% 조달을 기본으로 다양한 조건을...",
+      "url": "https://n.news.naver.com/mnews/article/003/0014366417?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796587200000,
+      "importance_score": 37.5,
+      "is_major": false
+    },
+    {
+      "title": "[정비사업 속도의 역설] ② 조합설립 기간 확 줄었지만… 계약~착공 간...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "마천4구역 재개발 조합은 지난 3월 시공사 현대건설로부터 2021년 3.3㎡당 584만원에 맺은 공사비를 959만원으로 올려달라는 요구를 받았다. 반년 넘는 협상 끝에 899만원에 잠정 합의했지만, 처음보다 300만원 넘게 올랐다....",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021445567710692",
+      "coverage_count": 1,
+      "pub_ts": 1796588520000,
+      "importance_score": 37.1,
+      "is_major": false
+    },
+    {
+      "title": "\"깡통 전세 에 보증금 500억 떼였다\"",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
-      "summary": "3.3㎡당 분양가 9768만원 확정 가점 69점 이상 당첨권 예상 일반분양 물량 75%가 84㎡ 잔금대출 한도 2억원 제한 현금마련때 '지분거래' 주의 재건축 최대어로 꼽히는 서울 서초구 '디에이치 반포124'의 분양가 가...",
-      "url": "https://n.news.naver.com/mnews/article/009/0005773989?sid=101",
+      "summary": "전주, 군산, 익산, 완주 등을 중심으로 전세 사기 사건이 여전히 극성부리고 있다. 이미 길바닥에 나앉은 피해자만도 600명을 넘어선데다, 곳곳에서 보증금을 떼일 우려가 높은 ‘깡통 전세 ’ 매물도 쏟아져 각별한...",
+      "url": "https://sjbnews.com/news/news.php?number=894600",
+      "coverage_count": 4,
+      "pub_ts": 1796550660000,
+      "importance_score": 37.0,
+      "is_major": true
+    },
+    {
+      "title": "[인터뷰] 윤지해 부동산 평론가 “내년 서울 아파트값 5% 상승… 추세적...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "윤지해 부동산 평론가는 지난 4일 서울 강남구 건설회관에서<대한경제>와 만나 “서울 아파트 매매가는 내년에 5% 안팎으로 오를 것”이라며 이같이 밝혔다. 지난주 한국 부동산 원 통계 기준 서울 아파트 매매가는 2년...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612060404407550105",
       "coverage_count": 1,
-      "pub_ts": 1796545620000,
-      "importance_score": 37.5,
+      "pub_ts": 1796589720000,
+      "importance_score": 36.9,
+      "is_major": false
+    },
+    {
+      "title": "[대한도시정비포럼 전문위원 칼럼] 민간보다 공공주도의 정비사업에 중...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "재개발 ㆍ재건축의 사업성을 제고해 도심의 주택 공급을 확대하고, 정비사업의 공공성을 강화함으로써 주민... 가령 기존의 용적률은 공공 재개발 이 3종 일반 주거지역 기준 최대 360%(법적 상한의 1.2배), 공공재건축은 최대...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612061005108440112",
+      "coverage_count": 1,
+      "pub_ts": 1796588520000,
+      "importance_score": 36.7,
+      "is_major": false
+    },
+    {
+      "title": "OECD “한은, 금리 더 올릴 준비를”…건설ㆍ주택시장 ‘찬물’",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "함영진 우리은행 부동산 리서치랩장은 “15억원 이하 서울 외곽 주택은 대출을 활용한 실수요 비중이 높아 금리 인상의 영향이 직접적일 것”이라며 “거래 감소와 상승폭 둔화, 일부 지역 가격 조정이 나타날 수...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612051527111000095",
+      "coverage_count": 1,
+      "pub_ts": 1796592120000,
+      "importance_score": 36.6,
+      "is_major": false
+    },
+    {
+      "title": "전월세 매물 품귀…세입자 주거비 부담",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "아파트 전세 매물은 1년 전보다 33% 감소했고, 월세 매물은 연초 대비 43% 줄었다. 수요 대비 공급 부족 정도를 나타내는 전세 수급지수는 2021년 전세 난 이후 최고치까지 치솟았다. 매물 품귀는 가격 상승으로 직결됐다....",
+      "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1338691",
+      "coverage_count": 2,
+      "pub_ts": 1796547600000,
+      "importance_score": 36.5,
+      "is_major": true
+    },
+    {
+      "title": "의정부법조타운 S1블록 공공분양 354가구…59㎡ 평균 4억 4,000만 원대",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "LH가 공고한 평균 분양가 는 전용 59㎡ A형이 4억 4,277만 6,000원, B형이 4억 4,363만 1,000원이다. 59㎡ A형은 193가구, B형은 73가구 공급한다. 74㎡ A형 평균가는 5억 3,702만 6,000원, 84㎡ A형은 6억",
+      "url": "https://www.jemin.com/news/articleView.html?idxno=850507",
+      "coverage_count": 2,
+      "pub_ts": 1796573400000,
+      "importance_score": 36.2,
+      "is_major": true
+    },
+    {
+      "title": "교도 “일본은행, 정부에 기준금리 1.5% 인상 방침 전달”",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "일본은행이 오는 17~18일 예정된 12월 금융정책결정회의에서 기준금리 를 1.5%로 0.25%포인트 올리겠다는 방침을 일본 정부에 전달했다는 현지 매체 보도가 나왔다. 6일 교도통신에 따르면 일본은행은 현재 금융환경이...",
+      "url": "https://n.news.naver.com/mnews/article/011/0004689976?sid=104",
+      "coverage_count": 1,
+      "pub_ts": 1796590500000,
+      "importance_score": 36.0,
       "is_major": false
     },
     {
@@ -513,7 +597,19 @@
       "url": "http://www.mediagunpo.co.kr/22209",
       "coverage_count": 1,
       "pub_ts": 1796565720000,
-      "importance_score": 37.3,
+      "importance_score": 35.3,
+      "is_major": false
+    },
+    {
+      "title": "66분 걸리던 화성~송파 \"36분이면 간다\"...집값 벌써 들썩",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "6일 아파트 종합정보 앱 호갱노노에 따르면 인기 지역 1·3위로 각각 화성시 병점구 병점동과 화성시 효행구... 2029년 12월 입주예정인 의왕시 삼동 '의왕역SK뷰'는 이날 호갱노노 인기 아파트 9위에 올랐다. 또다른...",
+      "url": "https://n.news.naver.com/mnews/article/008/0005451387?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796580000000,
+      "importance_score": 35.0,
       "is_major": false
     },
     {
@@ -525,67 +621,7 @@
       "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1338675",
       "coverage_count": 1,
       "pub_ts": 1796546160000,
-      "importance_score": 36.8,
-      "is_major": false
-    },
-    {
-      "title": "롯데건설, '서초 롯데캐슬 아트팰리스' 146가구 분양",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "35~46㎡ 아파트 146가구를 일반분양한다. 준공 후 분양하는 단지로, 오는 14일 특별공급을 시작해 내년 1월... 롯데건설 관계자는 \"서초 롯데캐슬 아트팰리스는 서초동 핵심 입지에 들어서는 소형 신축 아파트 로...",
-      "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55593",
-      "coverage_count": 2,
-      "pub_ts": 1796562000000,
-      "importance_score": 36.4,
-      "is_major": true
-    },
-    {
-      "title": "\" 금리 인하 기다리다 더 힘들어진다\"…전문가가 강조한 대출 구조조정",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "지난 5일 김경필 머니트레이닝랩 대표가 구독자 186만명을 보유한 유튜브 채널 '부티플 - 부의 배수를 높여라'에 출연해 \"주택담보 대출 금리 는 아무리 낮아도 5%대, 높으면 8%대까지 올라갔다. 마이너스통장도 낮아야 7...",
-      "url": "https://n.news.naver.com/mnews/article/003/0014366199?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796539260000,
-      "importance_score": 36.0,
-      "is_major": false
-    },
-    {
-      "title": "GTX-D·E·F에 21조6000억원…서울 주거 수요 분산은 '물음표'",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "의왕의 아파트값 이 한 해 동안 38.02% 올라 전국 최고 상승률을 기록했다. 노선 신설이나 정차역 확정이... GTX-A 운정~서울역 구간 개통 이후 파주 아파트값 은 오히려 하락세를 이어갔다. 다만 집값에는 대출 규제와...",
-      "url": "https://n.news.naver.com/mnews/article/421/0009328750?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796505000000,
-      "importance_score": 35.8,
-      "is_major": false
-    },
-    {
-      "title": "고금리 여파 강제경매 매각 1년 새 83.1% 급등",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "고금리 장기화에 따른 금융 부담과 전세사기 여파로 강원지역에서 강제경매를 통해 매각된 부동산 이 1년... 강제경매는 채권자가 확정판결이나 확정된 지급명령 등을 근거로 채무자의 부동산 을 매각해 채권을...",
-      "url": "https://n.news.naver.com/mnews/article/087/0001235810?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796569320000,
-      "importance_score": 35.2,
-      "is_major": false
-    },
-    {
-      "title": "[직격! 부동산] 집값 잡겠다더니 '30억 로또'… 분상제가 키운 청약 광풍",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "분양가 상한제(분상제)가 되레 집값과 청약시장을 왜곡하는 역설을 낳고 있다는 지적이 많다. 아파트 분양 모델하우스를 찾은 주택 수요자가 단지 모형도를 살펴보고 있다. 사진=연합뉴스 집값을 잡겠다며 도입한 분양가 ...",
-      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511404",
-      "coverage_count": 1,
-      "pub_ts": 1796522040000,
-      "importance_score": 34.9,
+      "importance_score": 34.8,
       "is_major": false
     },
     {
@@ -601,18 +637,6 @@
       "is_major": false
     },
     {
-      "title": "2026 서울시 10대 뉴스 투표 7일 시작…재건축·노들섬·한강 드론쇼 후...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "주거와 생활 분야에선 재건축· 재개발 신속 착공, 저출생 대책인 서울 아이동행, 전화로 이용하는 120 동행 콜택시가 후보에 올랐다. 24시간 활력경제도시와 고립 문제 대응 사업인 '외로움 없는 서울'도 순위 경쟁에...",
-      "url": "https://www.jemin.com/news/articleView.html?idxno=850483",
-      "coverage_count": 1,
-      "pub_ts": 1796565840000,
-      "importance_score": 34.5,
-      "is_major": false
-    },
-    {
       "title": "금리 인상에 갈린 서울 빌딩 시장…‘꼬마빌딩’ 지고 ‘중대형’ 떴다",
       "source": "네이버 뉴스",
       "category": "economy",
@@ -625,63 +649,39 @@
       "is_major": false
     },
     {
-      "title": "대구 아파트 매매 하락 전세 상승…경북 매매· 전세 동반 약세",
+      "title": "강남·용산 '로또청약' 큰 장 … 자금조달 전략부터 짜라",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
-      "summary": "대구는 매매가격이 소폭 하락한 반면 전세 가격은 상승폭을 키웠고 경북은 매매와 전세 모두 하락세를 기록했다. 연합뉴스 한국부동산원이 발표한 5주(11월 30일 기준) 전국 주간 아파트가격 동향에 따르면 전국...",
-      "url": "https://www.dkilbo.com/news/articleView.html?idxno=563302",
-      "coverage_count": 2,
-      "pub_ts": 1796539020000,
-      "importance_score": 34.2,
-      "is_major": true
-    },
-    {
-      "title": "강남은 현금 부자, 외곽은 대출 의존…\"중저가 주택 조정 폭 더 클 것\"",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "김드보라 인턴 기자 = 주택 공급 부족을 이유로 집값 상승을 기대했던 서울 부동산 시장이 대출 규제와 금리 부담에 따른 구매력 저하로 큰 폭의 가격 조정을 겪을 수 있다는 전망이 나왔다. 지난 3일 유튜브 채널 '신사임당...",
-      "url": "https://n.news.naver.com/mnews/article/003/0014365686?sid=101",
+      "summary": "하지만 분양가 상한제로 일반분양 청약 당첨자는 가장 큰 혜택을 누린다. 낮은 분양 가 격으로 내 집을 마련하거나 시세 차익(로또 청약)을 기대할 수 있기 때문이다. 특히 강남3구와 용산구는 분양 가 격과 주변 시세의...",
+      "url": "https://n.news.naver.com/mnews/article/009/0005773940?sid=101",
       "coverage_count": 1,
-      "pub_ts": 1796513400000,
-      "importance_score": 33.7,
+      "pub_ts": 1796543160000,
+      "importance_score": 34.3,
       "is_major": false
     },
     {
-      "title": "공공 쏠린 정책· 금리 쇼크... 내년 민간 분양은 더 꽁꽁",
+      "title": "“사업성 금기 깨니, 10년 넘게 멈춰 섰던 정비사업 움직였다”",
       "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "금리 인상 에다 공공 정비사업 활성화 등 민간부문 여건은 더 악화되지 않을까 우려하고 있다. 6일 파이낸셜뉴스가 부동산R114에 의뢰해 받은 올해 계획 대비 아파트 분양 실적을 보면 전국 기준으로 115%에 이른다....",
-      "url": "https://n.news.naver.com/mnews/article/014/0005614967?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796549640000,
-      "importance_score": 33.4,
-      "is_major": false
-    },
-    {
-      "title": "中중소은행들 예금 금리 인하…\"대형은행 대비 금리 우위 사라져\"",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Sun, 06 Dec 2026",
-      "summary": "낮은 대출금리 에 수익성 압박…\"단기적 이익 명확하나 장기적 대가 심각\" 정성조 특파원 = 중국 각지의 중소 은행들이 잇따라 예금 금리를 인하하고 있다고 제일재경 등 중국 매체들이 6일 전했다. 보도에 따르면...",
-      "url": "https://n.news.naver.com/mnews/article/001/0016482937?sid=104",
-      "coverage_count": 1,
-      "pub_ts": 1796544780000,
-      "importance_score": 33.4,
-      "is_major": false
-    },
-    {
-      "title": "美 국채 금리 5% 시대…슈왑 “2027년 단·중기채 유리”",
-      "source": "네이버 뉴스",
-      "category": "economy",
+      "category": "realestate",
       "date": "Mon, 07 Dec 2026",
-      "summary": "미국 금융회사 찰스 슈왑은 연방준비제도의 추가 기준금리 인상이 예상되지만 채권의 높은 이자수익이 금리 변동에 따른 가격 하락을 완충할 수 있다고 분석했다. 찰스 슈왑의 콜린 마틴 채권 전략가는 6일(현지시각)...",
-      "url": "https://www.g-enews.com/view.php?ud=202612061810559429a1f309431_1",
+      "summary": "명 실장은 “서울시 이주 패턴 조사 결과 재개발 이주 가구의 약 80%는 인근 다가구·다세대 등 비 아파트 로, 나머지 20%는 경기·인천 등 수도권 인접 지역으로 분산 이동해 아파트 전세시장으로만 쏠리지 않는다”며...",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021315107710647",
       "coverage_count": 1,
-      "pub_ts": 1796580120000,
-      "importance_score": 32.4,
+      "pub_ts": 1796589720000,
+      "importance_score": 34.2,
+      "is_major": false
+    },
+    {
+      "title": "\" 금리 인하 기다리다 더 힘들어진다\"…전문가가 강조한 대출 구조조정",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "지난 5일 김경필 머니트레이닝랩 대표가 구독자 186만명을 보유한 유튜브 채널 '부티플 - 부의 배수를 높여라'에 출연해 \"주택담보 대출 금리 는 아무리 낮아도 5%대, 높으면 8%대까지 올라갔다. 마이너스통장도 낮아야 7...",
+      "url": "https://n.news.naver.com/mnews/article/003/0014366199?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796539260000,
+      "importance_score": 34.0,
       "is_major": false
     }
   ]
