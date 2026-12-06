@@ -55,7 +55,10 @@ NAVER_QUERIES = [
 # 후보를 넉넉히 확보해 보도 건수(coverage_count)·주요 이슈 판별을 유지한다.
 NEWS_DISPLAY = 60
 # data/news.json에 실제로 저장·표시하는 기사 건수.
-NEWS_LIMIT = 40
+NEWS_LIMIT = 50
+# 전체 50건 안에 '경제·금리'(category="economy") 기사를 최소 이만큼 확보한다.
+# 후보가 MIN_ECONOMY_COUNT보다 적으면 가능한 만큼만 넣는다.
+MIN_ECONOMY_COUNT = 10
 
 # 부동산·주택 키워드: 제목에 하나라도 있으면 관련 기사로 본다.
 RE_KEYWORDS = [
@@ -859,6 +862,36 @@ def apply_importance(articles: list, now=None) -> list:
     return ranked
 
 
+def select_with_category_quota(ranked: list, limit: int = NEWS_LIMIT,
+                               min_economy: int = MIN_ECONOMY_COUNT) -> list:
+    """중요도순으로 정렬된 후보에서 '경제·금리' 기사를 최소 min_economy건 확보한 뒤
+    남은 자리를 중요도순으로 채워 limit건을 고른다(후보가 적으면 가능한 만큼).
+    최종 목록은 다시 중요도 내림차순(동점 시 최신순)으로 정렬해 돌려준다."""
+    def rank_key(a):
+        return (-(a.get("importance_score") or 0), -(a.get("pub_ts") or 0))
+
+    chosen = []
+    chosen_ids = set()
+    economy_left = min_economy
+    if economy_left > 0:
+        for art in ranked:
+            if economy_left <= 0 or len(chosen) >= limit:
+                break
+            if art.get("category") == "economy":
+                chosen.append(art)
+                chosen_ids.add(id(art))
+                economy_left -= 1
+    for art in ranked:
+        if len(chosen) >= limit:
+            break
+        if id(art) in chosen_ids:
+            continue
+        chosen.append(art)
+        chosen_ids.add(id(art))
+    chosen.sort(key=rank_key)
+    return chosen
+
+
 def sort_articles_by_pubdate(articles: list) -> list:
     """수집된 기사 전체를 pubDate 최신순(내림차순)으로 정렬."""
     oldest = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
@@ -896,8 +929,16 @@ def main():
         if ts:
             a["pub_ts"] = ts
     # 중요도 점수를 매긴 뒤 그 순서로 자른다(점수 없는 기사는 뒤로 밀리지 않게 원래 순서 유지).
-    articles = apply_importance(articles)[:NEWS_LIMIT]
+    # 경제·금리 기사는 최소 MIN_ECONOMY_COUNT건을 확보하고 나머지를 중요도순으로 채운다.
+    ranked = apply_importance(articles)
+    articles = select_with_category_quota(ranked)
     print(f"Deduped similar stories: {before} -> {len(articles)}")
+    cand_econ = sum(1 for a in ranked if a.get("category") == "economy")
+    sel_econ = sum(1 for a in articles if a.get("category") == "economy")
+    print(
+        f"Candidates: total {len(ranked)} / economy {cand_econ} · "
+        f"Selected: total {len(articles)} / economy {sel_econ}"
+    )
     major_n = sum(1 for a in articles if a.get("is_major"))
     top_score = articles[0]["importance_score"] if articles else 0
     print(f"Major issues: {major_n} / top importance {top_score}")
