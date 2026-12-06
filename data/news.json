@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026.12.06 12:53 KST",
-  "count": 40,
+  "updated_at": "2026.12.06 12:58 KST",
+  "count": 50,
   "digest": {
-    "generated_at": "2026.12.06 12:53 KST",
-    "total": 40,
+    "generated_at": "2026.12.06 12:58 KST",
+    "total": 50,
     "keywords": [
       {
         "word": "매매",
-        "count": 10
+        "count": 12
+      },
+      {
+        "word": "금리",
+        "count": 9
       },
       {
         "word": "전월세",
         "count": 7
       },
       {
-        "word": "아파트",
-        "count": 5
-      },
-      {
-        "word": "분양",
-        "count": 5
-      },
-      {
         "word": "GTX·철도",
-        "count": 5
+        "count": 7
+      },
+      {
+        "word": "아파트",
+        "count": 6
       }
     ],
     "sections": [
@@ -34,7 +34,7 @@
         "summary": "서울 동대문구 한 공인중개사 사무소 벽면에 아파트 매물 정보 안내문이 붙어 있다.",
         "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511408",
         "source": "네이버 뉴스",
-        "count": 10
+        "count": 12
       },
       {
         "key": "supply",
@@ -43,7 +43,7 @@
         "summary": "부동산 전문가들은 공급 부족에 따른 상승 압력과 금리·대출 부담에 따른 매수 위축을 함께 살펴야 한다고 진단한다.",
         "url": "http://www.metroseoul.co.kr/article/20261206500139",
         "source": "네이버 뉴스",
-        "count": 13
+        "count": 14
       },
       {
         "key": "rent",
@@ -70,16 +70,16 @@
         "summary": "남양주·계양 등 GTX 수혜 기대…3기 신도시 주거 경쟁력 강화 신봉·감일·봉담 등 철도 소외지역, 신설…",
         "url": "https://www.ajunews.com/view/20261204163158120",
         "source": "네이버 뉴스",
-        "count": 5
+        "count": 7
       },
       {
         "key": "rate",
         "label": "금리·대출",
-        "title": "\"주담대 금리 7% 넘을 수도\"…서울 집값 하락세 이어지나",
-        "summary": "",
-        "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=890763",
+        "title": "금리·대출규제 이중고…내 집 마련 방식도 달라졌다",
+        "summary": "분양가 7억원인 아파트에 계약금 10%, 중도금 대출 60% 조건이 적용되면 초기 필요 자금은 7000만원이다.",
+        "url": "https://n.news.naver.com/mnews/article/119/0003162953?sid=101",
         "source": "네이버 뉴스",
-        "count": 8
+        "count": 13
       }
     ]
   },
@@ -265,6 +265,18 @@
       "is_major": true
     },
     {
+      "title": "강득구 “위례과천선 안양 연장, 국가철도망 추가 검토사업에 포함”",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "한편 강 의원은 최근 안양시 만안구청 강당에서 ‘ 재개발 ·재건축 정책 설명회’도 열었다. 주민 200여명이 참석한 가운데 한국부동산원과 안양시가 정비사업 정책 방향과 공공지원 제도를 안내했다. 한국부동산원은...",
+      "url": "https://n.news.naver.com/mnews/article/666/0000135293?sid=100",
+      "coverage_count": 1,
+      "pub_ts": 1796524920000,
+      "importance_score": 43.5,
+      "is_major": false
+    },
+    {
       "title": "5대 시중은행 중 2곳 가계대출 증가액 목표치 초과... 연말 이사 앞둔 이...",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -426,7 +438,7 @@
       "category": "realestate",
       "date": "Sun, 06 Dec 2026",
       "summary": "한국 부동산 원이 발표한 11월 다섯째 주 주간 아파트가격동향에 따르면 서울 아파트 매매가격은 전주 대비 0.01% 하락했다. 한강변에선 성동·강동구(-0.05%), 동작구(-0.04%), 용산구(-0.02%)에 이어 마포구(-0.01%)가...",
-      "url": "https://n.news.naver.com/mnews/article/003/0014366023?sid=101",
+      "url": "https://n.news.naver.com/mnews/article/003/0014366024?sid=101",
       "coverage_count": 1,
       "pub_ts": 1796526960000,
       "importance_score": 40.1,
@@ -562,6 +574,114 @@
       "coverage_count": 1,
       "pub_ts": 1796515320000,
       "importance_score": 37.1,
+      "is_major": false
+    },
+    {
+      "title": "통장 한 개에 2천만 원... 청약 자격? 이제는 돈으로 산다 [자막뉴스]",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "지난 2021년부터 5년 넘게 비슷한 수법으로 분양받은 아파트는 29세대, 분양가 로는 419억 원으로 조사됐습니다. 청약 통장 모집책과 브로커를 포함해 이번에만 모두 118명이 경찰에 붙잡혔고 브로커 1명은 구속됐습니다....",
+      "url": "https://n.news.naver.com/mnews/article/052/0002442685?sid=102",
+      "coverage_count": 2,
+      "pub_ts": 1796512020000,
+      "importance_score": 36.9,
+      "is_major": true
+    },
+    {
+      "title": "금리·대출규제 이중고…내 집 마련 방식도 달라졌다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "분양가 7억원인 아파트에 계약금 10%, 중도금 대출 60% 조건이 적용되면 초기 필요 자금은 7000만원이다. 중도금 이자후불제가 적용되면 공사 기간 발생하는 이자도 입주 시점에 납부할 수 있다. 이런 가운데 한화...",
+      "url": "https://n.news.naver.com/mnews/article/119/0003162953?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796421720000,
+      "importance_score": 36.9,
+      "is_major": false
+    },
+    {
+      "title": "제5차 국가철도망 구축계획, \"안동 중심 경북 북부권 광역철도 망 구축 ...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "4일 열린 '제5차 국가철도망 구축계획(2026~2035) 공청회'에서 발표된 계획안에 대구경북신공항 광역철도 안동 연장사업이 신규사업으로 반영됐으며, 문경~안동선과 안동~영덕(영해)선도 추가검토사업에 포함됐다. 특히...",
+      "url": "https://n.news.naver.com/mnews/article/088/0001044171?sid=102",
+      "coverage_count": 1,
+      "pub_ts": 1796528160000,
+      "importance_score": 36.0,
+      "is_major": false
+    },
+    {
+      "title": "1000만원, 6개월씩 두 번 맡길까 1년 묶을까…예금 재가입 금리 따져보니",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "한국은행의 기준금리 인상 이후 은행들이 예금금리를 올리면서 목돈을 맡길 때 만기를 얼마나 길게 잡을지가 고민거리로 떠올랐다. 주요 은행의 대표 예금은 지금 1년 만기 금리가 더 높지만, 6개월만 맡기면...",
+      "url": "https://www.newsway.co.kr/news/view?ud=2026120415330464879",
+      "coverage_count": 1,
+      "pub_ts": 1796524320000,
+      "importance_score": 35.2,
+      "is_major": false
+    },
+    {
+      "title": "금시세 6일, 금값시세 전망…10일 새벽 금리 ·밤 물가",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "특히 이번 주에는 기준금리 결정과 소비자물가 발표가 한국시간으로 같은 날 이어진다. 연준의 통화정책 전망에 따라 형성된 금값의 방향이 불과 하루도 지나지 않아 다시 바뀔 수 있는 일정이다. ○ 국제 금값...",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16294704",
+      "coverage_count": 1,
+      "pub_ts": 1796522160000,
+      "importance_score": 32.2,
+      "is_major": false
+    },
+    {
+      "title": "[경제 포커스] 금리 인상 부담 큰 건 저소득층 아닌 중산층… 소득 대비...",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "현금 여력에 비해 높은 가격대 집을 주택담보대출 을 받아 구입한 사람들이 많기 때문으로 풀이된다. 이런 상황 때문에 중산층이 지갑을 더 닫게 되면, 내수 회복 속도가 지연될 수 있다는 우려가 나온다. 중산층...",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209574?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796418060000,
+      "importance_score": 31.9,
+      "is_major": false
+    },
+    {
+      "title": "다 주택 자 양도세 완화…서울 아파트 '매물 잠김' 풀릴까",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "서울 전역에 적용되는 토지거래허가제와 고강도 주택담보대출 규제로 매수자의 자금조달 여력이 제한된 상황이기 때문이다. 매도인의 세 부담이 줄어 매물이 늘더라도 이를 소화할 매수세가 뒷받침되지 않는다면...",
+      "url": "https://n.news.naver.com/mnews/article/031/0001081502?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796504460000,
+      "importance_score": 31.3,
+      "is_major": false
+    },
+    {
+      "title": "여당 'K 배당' 카드 만지작... 금리 정책 상충 우려 상승",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sun, 06 Dec 2026",
+      "summary": "특히 한국은행은 추가 금리 인상 을 저울질 중이다. 내년 물가 오름세가 둔화해도 안정 목표인 2%를 웃돌 전망이다. 금리 인상 으로 소비·투자 수요를 조절해야 하는 상황에 재정 투입으로 시중에 구매력을 추가 공급하면...",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=305201",
+      "coverage_count": 1,
+      "pub_ts": 1796518440000,
+      "importance_score": 30.4,
+      "is_major": false
+    },
+    {
+      "title": "호가와 실거래가의 간극, 진짜 집값은 얼마인가?[손바닥부동산]",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Sat, 05 Dec 2026",
+      "summary": "2025년 10·15 부동산 대책에서는 수도권·규제지역의 주택구입 목적 주택담보대출 한도를 주택 시가 15억원 이하 6억원, 15억원 초과~25억원 이하 4억원, 25억원 초과 2억원으로 차등 적용했다. 최대 대출한도를 기준으로...",
+      "url": "https://n.news.naver.com/mnews/article/018/0006420606?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796421720000,
+      "importance_score": 28.7,
       "is_major": false
     }
   ]
