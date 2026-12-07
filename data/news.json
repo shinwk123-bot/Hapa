@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026.12.08 00:52 KST",
+  "updated_at": "2026.12.08 03:51 KST",
   "count": 50,
   "digest": {
-    "generated_at": "2026.12.08 00:52 KST",
+    "generated_at": "2026.12.08 03:51 KST",
     "total": 50,
     "keywords": [
       {
         "word": "매매",
-        "count": 10
-      },
-      {
-        "word": "GTX·철도",
-        "count": 8
+        "count": 9
       },
       {
         "word": "금리",
+        "count": 9
+      },
+      {
+        "word": "GTX·철도",
         "count": 8
       },
       {
@@ -22,7 +22,7 @@
         "count": 7
       },
       {
-        "word": "분양",
+        "word": "대출",
         "count": 6
       }
     ],
@@ -34,14 +34,14 @@
         "summary": "매매시장은 금리 와 대출 규제의 영향을 받는 가운데 지역별로 다른 흐름을 보일 전망이다.",
         "url": "https://www.newspim.com/news/view/20261207000791",
         "source": "네이버 뉴스",
-        "count": 10
+        "count": 9
       },
       {
         "key": "supply",
         "label": "정비·청약",
-        "title": "상가조합원에게 분양할 주택을 일반 분양가 로 공급할 수 있는지",
-        "summary": "그 분양가 격을 어떻게 정할 것인지는 조합원 사이의 이해관계와 직결되는 문제이다.",
-        "url": "https://www.arunews.com/news/articleView.html?idxno=70447",
+        "title": "'서초 롯데캐슬 아트팰리스' 분양..14일 특별공급 청약",
+        "summary": "3.3㎡당 평균 분양가 는 5029만원으로 분양가 상한제가 적용됐으며, 서초구 평균 매매가(3.3㎡당 9616만원)의 절반 수준이다.",
+        "url": "http://www.breaknews.com/1257472",
         "source": "네이버 뉴스",
         "count": 16
       },
@@ -52,7 +52,7 @@
         "summary": "종합 부동산 세(종부세) 부담이 커진 집주인이 늘어난 세금을 세입자에게 전가할 것이라는 전망이 나왔다.",
         "url": "https://n.news.naver.com/mnews/article/003/0014368945?sid=101",
         "source": "네이버 뉴스",
-        "count": 6
+        "count": 5
       },
       {
         "key": "auction",
@@ -79,7 +79,7 @@
         "summary": "서울 롯데월드타워 전망대에서 바라본 강남권 일대 아파트 단지들 모습.",
         "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511712",
         "source": "네이버 뉴스",
-        "count": 12
+        "count": 13
       }
     ]
   },
@@ -93,19 +93,7 @@
       "url": "https://n.news.naver.com/mnews/article/003/0014368244?sid=101",
       "coverage_count": 3,
       "pub_ts": 1796625840000,
-      "importance_score": 60.4,
-      "is_major": true
-    },
-    {
-      "title": "서울 집값 95주 만에 하락… 토허제 해제론 고개",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "고동진 국민의힘 의원은 토허제 지정의 법적 근거인 부동산 거래신고법 제4장을 통째로 없애고, 이미 묶인... 한국 부동산 원에 따르면, 지난주 서울 아파트값은 주간 0.01% 내리며 95주 만에 하락 전환했다. 강남 3구와...",
-      "url": "https://n.news.naver.com/mnews/article/023/0004013967?sid=101",
-      "coverage_count": 2,
-      "pub_ts": 1796657580000,
-      "importance_score": 58.2,
+      "importance_score": 58.4,
       "is_major": true
     },
     {
@@ -127,9 +115,21 @@
       "date": "Mon, 07 Dec 2026",
       "summary": "서울 서초구 반포주공1단지 1·2·4주구를 재건축 한 '디에이치 반포124'(투시도)의 일반분양가가 3.3㎡당... 지난해 바로 옆 반포주공1단지 3주구를 재건축 해 분양한 '래미안 트리니원'(3.3㎡당 8484만원)보다 약 15...",
       "url": "https://n.news.naver.com/mnews/article/014/0005615518?sid=101",
-      "coverage_count": 11,
+      "coverage_count": 10,
       "pub_ts": 1796634840000,
       "importance_score": 57.1,
+      "is_major": true
+    },
+    {
+      "title": "서울 집값 95주 만에 하락… 토허제 해제론 고개",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "고동진 국민의힘 의원은 토허제 지정의 법적 근거인 부동산 거래신고법 제4장을 통째로 없애고, 이미 묶인... 한국 부동산 원에 따르면, 지난주 서울 아파트값은 주간 0.01% 내리며 95주 만에 하락 전환했다. 강남 3구와...",
+      "url": "https://n.news.naver.com/mnews/article/023/0004013967?sid=101",
+      "coverage_count": 2,
+      "pub_ts": 1796657580000,
+      "importance_score": 56.2,
       "is_major": true
     },
     {
@@ -139,9 +139,9 @@
       "date": "Tue, 08 Dec 2026",
       "summary": "여기에 업무·상업시설과 토지 경매까지 극심한 부진을 겪으면서 도내 부동산 경매시장 전반의... 지난달 도내 전체 부동산 경매 진행건수는 1272건으로 이 중 237건이 낙찰됐다. 낙찰률(18.6%)과 낙찰가율(44.4...",
       "url": "https://n.news.naver.com/mnews/article/654/0000215718?sid=101",
-      "coverage_count": 18,
+      "coverage_count": 6,
       "pub_ts": 1796656140000,
-      "importance_score": 54.9,
+      "importance_score": 52.9,
       "is_major": true
     },
     {
@@ -153,7 +153,7 @@
       "url": "https://n.news.naver.com/mnews/article/003/0014368945?sid=101",
       "coverage_count": 2,
       "pub_ts": 1796655600000,
-      "importance_score": 54.0,
+      "importance_score": 52.0,
       "is_major": true
     },
     {
@@ -165,19 +165,7 @@
       "url": "https://www.thedailypost.kr/news/articleView.html?idxno=117687",
       "coverage_count": 4,
       "pub_ts": 1796643240000,
-      "importance_score": 52.1,
-      "is_major": true
-    },
-    {
-      "title": "나폴레옹 운명 바꾼 '마렝고의 검'… 경매 예상 낙찰가 71억원 넘어",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "당시 그가 착용했던 검이 19년 만에 다시 경매 에 나온다. 7일(현지시간) 영국 일간 가디언과 프랑스 경매 ·미술품 전문매체 가제트 드루오 등에 따르면 이 검은 오는 10일 프랑스 파리 소더비에서 경매 에 부쳐진다....",
-      "url": "https://www.newscj.com/news/articleView.html?idxno=3455519",
-      "coverage_count": 6,
-      "pub_ts": 1796654640000,
-      "importance_score": 51.0,
+      "importance_score": 50.1,
       "is_major": true
     },
     {
@@ -193,6 +181,18 @@
       "is_major": true
     },
     {
+      "title": "나폴레옹 운명 바꾼 '마렝고의 검'… 경매 예상 낙찰가 71억원 넘어",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "당시 그가 착용했던 검이 19년 만에 다시 경매 에 나온다. 7일(현지시간) 영국 일간 가디언과 프랑스 경매 ·미술품 전문매체 가제트 드루오 등에 따르면 이 검은 오는 10일 프랑스 파리 소더비에서 경매 에 부쳐진다....",
+      "url": "https://www.newscj.com/news/articleView.html?idxno=3455519",
+      "coverage_count": 6,
+      "pub_ts": 1796654640000,
+      "importance_score": 49.0,
+      "is_major": true
+    },
+    {
       "title": "치솟는 신규 아파트 가격에 분양가상한제 단지 경쟁력 부각",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -202,54 +202,6 @@
       "coverage_count": 1,
       "pub_ts": 1796634840000,
       "importance_score": 48.6,
-      "is_major": true
-    },
-    {
-      "title": "\" 대출 상담이 생존?\"…국힘, 대출 총량 규제 법제화 추진",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "그 사이 일부 은행이 한도 소진으로 주택담보대출 접수를 중단하면서 소득과 신용에 문제가 없는 실수요자도 대출을 거절당하는 일이 벌어졌다는 게 장 대표의 설명이다. 장 대표는 국민의 자유와 권리를 제한하려면...",
-      "url": "https://www.wolyo.co.kr/news/articleView.html?idxno=321701",
-      "coverage_count": 10,
-      "pub_ts": 1796639880000,
-      "importance_score": 47.5,
-      "is_major": true
-    },
-    {
-      "title": "홍천군, 용문~홍천 광역철도 역세권 개발 밑그림 그린다",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "홍천군이 용문~홍천 광역철도 역세권 개발에 첫발을 내디뎠다. 군은 7일 군청 행정상황실에서 신영재 군수, 박형철 부군수를 비롯한 국장, 실·과장들이 참석한 가운데 ‘홍천 역세권 개발사업 기본 구상 용역 착수 보고회’...",
-      "url": "https://n.news.naver.com/mnews/article/087/0001236198?sid=102",
-      "coverage_count": 4,
-      "pub_ts": 1796656080000,
-      "importance_score": 47.0,
-      "is_major": true
-    },
-    {
-      "title": "\" GTX -D 원주 연장, 초광역 수도권 시대 개막\"",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "'수도권광역급행철도( GTX )-D 원주 연장 국가계획 반영', '한지 유네스코 인류무형문화유산 등재' 쾌거를 안은... 구자열 원주시장은 7일 시청에서 현안 브리핑을 갖고 \"내년 역대 최대 국비를 확보하는 성과에 더해 GTX -D 원주...",
-      "url": "https://n.news.naver.com/mnews/article/654/0000215673?sid=102",
-      "coverage_count": 4,
-      "pub_ts": 1796656020000,
-      "importance_score": 47.0,
-      "is_major": true
-    },
-    {
-      "title": "제5차 국가 철도 망안 '경기도 29개 노선' 반영… 지자체 후속 추진 총력",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "경기남부 광역철도 등 경기지역 철도 사업 29개가 '제5차 국가철도망 구축계획(2026~2035)안'에 반영되고 14개 사업이 추가검토 대상으로 발표되자 경기도와 도내 지자체들이 잇따라 환영의 뜻을 밝히고 조속한 사업 시행에...",
-      "url": "https://www.kpinews.kr/newsView/1065602853593847",
-      "coverage_count": 68,
-      "pub_ts": 1796653620000,
-      "importance_score": 46.6,
       "is_major": true
     },
     {
@@ -265,6 +217,54 @@
       "is_major": true
     },
     {
+      "title": "\" 대출 상담이 생존?\"…국힘, 대출 총량 규제 법제화 추진",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "그 사이 일부 은행이 한도 소진으로 주택담보대출 접수를 중단하면서 소득과 신용에 문제가 없는 실수요자도 대출을 거절당하는 일이 벌어졌다는 게 장 대표의 설명이다. 장 대표는 국민의 자유와 권리를 제한하려면...",
+      "url": "https://www.wolyo.co.kr/news/articleView.html?idxno=321701",
+      "coverage_count": 9,
+      "pub_ts": 1796639880000,
+      "importance_score": 45.5,
+      "is_major": true
+    },
+    {
+      "title": "홍천군, 용문~홍천 광역철도 역세권 개발 밑그림 그린다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "홍천군이 용문~홍천 광역철도 역세권 개발에 첫발을 내디뎠다. 군은 7일 군청 행정상황실에서 신영재 군수, 박형철 부군수를 비롯한 국장, 실·과장들이 참석한 가운데 ‘홍천 역세권 개발사업 기본 구상 용역 착수 보고회’...",
+      "url": "https://n.news.naver.com/mnews/article/087/0001236198?sid=102",
+      "coverage_count": 4,
+      "pub_ts": 1796656080000,
+      "importance_score": 45.0,
+      "is_major": true
+    },
+    {
+      "title": "\" GTX -D 원주 연장, 초광역 수도권 시대 개막\"",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "'수도권광역급행철도( GTX )-D 원주 연장 국가계획 반영', '한지 유네스코 인류무형문화유산 등재' 쾌거를 안은... 구자열 원주시장은 7일 시청에서 현안 브리핑을 갖고 \"내년 역대 최대 국비를 확보하는 성과에 더해 GTX -D 원주...",
+      "url": "https://n.news.naver.com/mnews/article/654/0000215673?sid=102",
+      "coverage_count": 4,
+      "pub_ts": 1796656020000,
+      "importance_score": 45.0,
+      "is_major": true
+    },
+    {
+      "title": "제5차 국가 철도 망안 '경기도 29개 노선' 반영… 지자체 후속 추진 총력",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "경기남부 광역철도 등 경기지역 철도 사업 29개가 '제5차 국가철도망 구축계획(2026~2035)안'에 반영되고 14개 사업이 추가검토 대상으로 발표되자 경기도와 도내 지자체들이 잇따라 환영의 뜻을 밝히고 조속한 사업 시행에...",
+      "url": "https://www.kpinews.kr/newsView/1065602853593847",
+      "coverage_count": 67,
+      "pub_ts": 1796653620000,
+      "importance_score": 44.6,
+      "is_major": true
+    },
+    {
       "title": "강남 집값 하락, 과거와 다르다…세금·금리·대출 '삼중 압박'",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -273,7 +273,19 @@
       "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511712",
       "coverage_count": 1,
       "pub_ts": 1796623680000,
-      "importance_score": 45.5,
+      "importance_score": 43.5,
+      "is_major": false
+    },
+    {
+      "title": "중소기업 대출 변동 금리 80% 육박",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "중소기업 운전자금 신규 취급액 기준 금리 는 지난해 10월 3.97%에서 올해 10월 4.35%로 0.38%포인트 올랐고, 시설자금 금리는 3.47%에서 4.09%로 0.61%포인트 상승했다. 중소기업 대출은 시설자금보다 운전자금을...",
+      "url": "https://www.idaegu.co.kr/news/articleView.html?idxno=567623",
+      "coverage_count": 8,
+      "pub_ts": 1796646240000,
+      "importance_score": 42.0,
       "is_major": true
     },
     {
@@ -285,7 +297,7 @@
       "url": "https://www.dailysportshankook.co.kr/news/articleView.html?idxno=436426",
       "coverage_count": 4,
       "pub_ts": 1796649480000,
-      "importance_score": 43.2,
+      "importance_score": 41.2,
       "is_major": true
     },
     {
@@ -297,7 +309,7 @@
       "url": "http://coinreaders.com/276690",
       "coverage_count": 1,
       "pub_ts": 1796646720000,
-      "importance_score": 43.1,
+      "importance_score": 41.1,
       "is_major": false
     },
     {
@@ -309,7 +321,7 @@
       "url": "https://www.ksilbo.co.kr/news/articleView.html?idxno=1074606",
       "coverage_count": 1,
       "pub_ts": 1796655840000,
-      "importance_score": 43.0,
+      "importance_score": 41.0,
       "is_major": false
     },
     {
@@ -321,7 +333,7 @@
       "url": "https://n.news.naver.com/mnews/article/422/0000933901?sid=161",
       "coverage_count": 1,
       "pub_ts": 1796637600000,
-      "importance_score": 43.0,
+      "importance_score": 41.0,
       "is_major": false
     },
     {
@@ -333,7 +345,7 @@
       "url": "http://coinreaders.com/276680",
       "coverage_count": 1,
       "pub_ts": 1796644080000,
-      "importance_score": 41.7,
+      "importance_score": 39.7,
       "is_major": false
     },
     {
@@ -345,7 +357,7 @@
       "url": "https://www.hidomin.com/news/articleView.html?idxno=732735",
       "coverage_count": 1,
       "pub_ts": 1796643720000,
-      "importance_score": 41.7,
+      "importance_score": 39.7,
       "is_major": false
     },
     {
@@ -357,68 +369,8 @@
       "url": "https://n.news.naver.com/mnews/article/629/0000559092?sid=101",
       "coverage_count": 1,
       "pub_ts": 1796620680000,
-      "importance_score": 41.6,
+      "importance_score": 39.6,
       "is_major": false
-    },
-    {
-      "title": "올해 서울 주택 ‘생애 첫 구매’ 비중 48% 역대 최대",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "7일 대법원 부동산 등기정보광장에 따르면 올해 1∼11월 서울에서 매매로 소유권이전 등기를 한 아파트 등 집합건물은 총 16만2511건으로, 이 가운데 생애 최초 매수자 거래는 48.2%(7만8364건)로 2010년 통계 공개...",
-      "url": "https://n.news.naver.com/mnews/article/020/0003768032?sid=101",
-      "coverage_count": 13,
-      "pub_ts": 1796657460000,
-      "importance_score": 41.0,
-      "is_major": true
-    },
-    {
-      "title": "서울 매매 아파트 절반 이상 직전 거래보다 싸게 팔렸다",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "서울 아파트 매매시장에서 직전 거래보다 높은 가격에 팔린 아파트 비중이 6개월 만에 절반을 밑돌았다. 7일 직방이 국토교통부 아파트 매매 실거래가를 분석한 결과, 11월 직전 거래와 가격을 비교할 수 있는 서울...",
-      "url": "https://n.news.naver.com/mnews/article/025/0003570780?sid=101",
-      "coverage_count": 8,
-      "pub_ts": 1796655720000,
-      "importance_score": 41.0,
-      "is_major": true
-    },
-    {
-      "title": "종부세·양도세·재초환에 복잡해진 셈법...2027년 부동산 판도 바뀔까?...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "00:05 2027년 서울·경기권 아파트값 전망은? 03:35 집값 조정되면 다시 '똘똘한 한 채' 선호 현상 강해질까? 05:41 서울 전월세 10건 중 7건이 월세…내년 전월세난 더 심각해질까? 12:33 집주인 보유세 부담...",
-      "url": "https://n.news.naver.com/mnews/article/052/0002443242?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796625480000,
-      "importance_score": 41.0,
-      "is_major": false
-    },
-    {
-      "title": "에버노스 홀딩스(XRPN) 주가 4.82% 상승…미국 금리 인상 전망 속 XRP 향...",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "에버노스 홀딩스(XRPN)가 미국 연방준비제도(Fed)의 올해 마지막 기준금리 결정을 앞두고 장중 상승세를 보이고 있다. 미국의 추가 긴축 가능성이 제기되는 가운데 가상자산 시장과 연계된 에버노스 홀딩스의 주가...",
-      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=634241",
-      "coverage_count": 1,
-      "pub_ts": 1796655960000,
-      "importance_score": 40.2,
-      "is_major": false
-    },
-    {
-      "title": "[포토뉴스] 허태정 시장, 도시철도 2호선 트램 1~3공구 건설현장 점검",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "허태정 대전시장은 7일 오후 대전도시철도 2호선 트램 1~3공구 건설현장을 방문해 공사 추진상황과 시민 불편 사항을 점검했다. 이 공구는 향후 트램 차량기지와 연결되는 주요 지선 구간을 포함하고 있다. 이날 허 시장은...",
-      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1433076",
-      "coverage_count": 6,
-      "pub_ts": 1796642760000,
-      "importance_score": 40.0,
-      "is_major": true
     },
     {
       "title": "GS건설, 올해 재건축 ·재개발 누적수주액 11년만에 다시 8조 넘어서",
@@ -433,15 +385,39 @@
       "is_major": false
     },
     {
-      "title": "LH, 수도권 22곳 공공재개발… “주택 공급 속도 높인다”",
+      "title": "올해 서울 주택 ‘생애 첫 구매’ 비중 48% 역대 최대",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Tue, 08 Dec 2026",
-      "summary": "시공사와 아파트 브랜드, 마감재 등 주요 안건은 주민대표회의와 전체회의 의결을 거쳐 결정한다. 해외에서도 공공 부문이 정비사업을 추진하는 사례는 다수 있다. 일본에서는 도시재생기구(UR)가 도쿄 아카바네다이...",
-      "url": "https://n.news.naver.com/mnews/article/005/0001889792?sid=101",
+      "summary": "7일 대법원 부동산 등기정보광장에 따르면 올해 1∼11월 서울에서 매매로 소유권이전 등기를 한 아파트 등 집합건물은 총 16만2511건으로, 이 가운데 생애 최초 매수자 거래는 48.2%(7만8364건)로 2010년 통계 공개...",
+      "url": "https://n.news.naver.com/mnews/article/020/0003768032?sid=101",
+      "coverage_count": 13,
+      "pub_ts": 1796657460000,
+      "importance_score": 39.0,
+      "is_major": true
+    },
+    {
+      "title": "서울 매매 아파트 절반 이상 직전 거래보다 싸게 팔렸다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "서울 아파트 매매시장에서 직전 거래보다 높은 가격에 팔린 아파트 비중이 6개월 만에 절반을 밑돌았다. 7일 직방이 국토교통부 아파트 매매 실거래가를 분석한 결과, 11월 직전 거래와 가격을 비교할 수 있는 서울...",
+      "url": "https://n.news.naver.com/mnews/article/025/0003570780?sid=101",
+      "coverage_count": 7,
+      "pub_ts": 1796655720000,
+      "importance_score": 39.0,
+      "is_major": true
+    },
+    {
+      "title": "종부세·양도세·재초환에 복잡해진 셈법...2027년 부동산 판도 바뀔까?...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "00:05 2027년 서울·경기권 아파트값 전망은? 03:35 집값 조정되면 다시 '똘똘한 한 채' 선호 현상 강해질까? 05:41 서울 전월세 10건 중 7건이 월세…내년 전월세난 더 심각해질까? 12:33 집주인 보유세 부담...",
+      "url": "https://n.news.naver.com/mnews/article/052/0002443242?sid=101",
       "coverage_count": 1,
-      "pub_ts": 1796656320000,
-      "importance_score": 39.1,
+      "pub_ts": 1796625480000,
+      "importance_score": 39.0,
       "is_major": false
     },
     {
@@ -457,14 +433,14 @@
       "is_major": false
     },
     {
-      "title": "나스닥 선물 하락…엔비디아 악재·美 금리 인상 부담",
+      "title": "에버노스 홀딩스(XRPN) 주가 4.82% 상승…미국 금리 인상 전망 속 XRP 향...",
       "source": "네이버 뉴스",
       "category": "economy",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "미국 연방준비제도(Fed·연준)가 기준금리 를 0.25%포인트 인상해 연 4.00~4.25%로 조정할 것이라는 전망이 우세하다. 특히 이번 회의에서 공개되는 경제전망과 점도표를 통해 내년 추가 금리 인상 가능성을 가늠할 수 있을...",
-      "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96846",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "에버노스 홀딩스(XRPN)가 미국 연방준비제도(Fed)의 올해 마지막 기준금리 결정을 앞두고 장중 상승세를 보이고 있다. 미국의 추가 긴축 가능성이 제기되는 가운데 가상자산 시장과 연계된 에버노스 홀딩스의 주가...",
+      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=634241",
       "coverage_count": 1,
-      "pub_ts": 1796646960000,
+      "pub_ts": 1796655960000,
       "importance_score": 38.2,
       "is_major": false
     },
@@ -481,64 +457,40 @@
       "is_major": true
     },
     {
-      "title": "건축비 6년새 40% 급등·금리 상승까지 정비사업 ‘사업성’ 관건",
+      "title": "[포토뉴스] 허태정 시장, 도시철도 2호선 트램 1~3공구 건설현장 점검",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Mon, 07 Dec 2026",
-      "summary": "이현덕기자 재건축· 재개발 정비사업에서 '사업성'은 사업 추진 동력을 결정짓는 핵심 요소다. 건축비가 큰... 달서구 '월촌역 청솔 재개발 사업'은 사업 추진 초기단계에서 지역 시공사 선정을 염두에 두고 지역 업체...",
-      "url": "https://www.yeongnam.com/web/view.php?key=20261207024194229",
-      "coverage_count": 1,
-      "pub_ts": 1796643480000,
-      "importance_score": 37.3,
-      "is_major": false
+      "summary": "허태정 대전시장은 7일 오후 대전도시철도 2호선 트램 1~3공구 건설현장을 방문해 공사 추진상황과 시민 불편 사항을 점검했다. 이 공구는 향후 트램 차량기지와 연결되는 주요 지선 구간을 포함하고 있다. 이날 허 시장은...",
+      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1433076",
+      "coverage_count": 6,
+      "pub_ts": 1796642760000,
+      "importance_score": 38.0,
+      "is_major": true
     },
     {
-      "title": "포항 재개발 규제 완화가 빛을 보려면",
+      "title": "LH, 수도권 22곳 공공재개발… “주택 공급 속도 높인다”",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "재개발 정비구역 지정 기준을 낮추고 용적률 인센티브를 확대한 것이 핵심이다. 주택접도율·도로율 산정... 포항시의 이 같은 재개발 ·재건축 규제 완화의 방향은 긍정적이다. 그러나 이것만으로 지역 정비사업이...",
-      "url": "https://www.hidomin.com/news/articleView.html?idxno=732729",
+      "date": "Tue, 08 Dec 2026",
+      "summary": "시공사와 아파트 브랜드, 마감재 등 주요 안건은 주민대표회의와 전체회의 의결을 거쳐 결정한다. 해외에서도 공공 부문이 정비사업을 추진하는 사례는 다수 있다. 일본에서는 도시재생기구(UR)가 도쿄 아카바네다이...",
+      "url": "https://n.news.naver.com/mnews/article/005/0001889792?sid=101",
       "coverage_count": 1,
-      "pub_ts": 1796642520000,
-      "importance_score": 37.3,
+      "pub_ts": 1796656320000,
+      "importance_score": 37.1,
       "is_major": false
     },
     {
-      "title": "\"내년 수도권 전셋값 3~4% 상승…매매가 상승폭 웃돈다\"",
-      "source": "네이버 뉴스",
-      "category": "economy",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "매매시장은 금리 와 대출 규제의 영향을 받는 가운데 지역별로 다른 흐름을 보일 전망이다. 박선구 대한건설정책연구원 연구위원이 '2027년 건설·주택 경기 전망 세미나'에서 내년도 건설 경기 전망을 발표하고 있다....",
-      "url": "https://www.newspim.com/news/view/20261207000791",
-      "coverage_count": 1,
-      "pub_ts": 1796622240000,
-      "importance_score": 37.2,
-      "is_major": false
-    },
-    {
-      "title": "김용찬 경기도의원, 경기남부 광역철도 제5차 국가철도망 “조속한 착공...",
+      "title": "함평군, 국도 정비사업 국비 3억원 확보",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "경기도의회 안전행정위원회 김용찬 부위원장(더불어민주당, 용인7)은 지난 4일 경기도의회 기자회견장에서 경기남부 광역철도 의 제5차 국가철도망 구축계획안 반영을 환영하며 사업의 조속한 실현을 위해 모든 역량을...",
-      "url": "https://hbnpress.com/news/view/1065599052337704",
-      "coverage_count": 1,
-      "pub_ts": 1796641920000,
+      "date": "Tue, 08 Dec 2026",
+      "summary": "전남광주통합특별시 함평군은 오는 2027년도 국도 정비사업 2건에 대해 국비 3억 원을 확보하며 지역 도로환경 개선에 박차를 가하게 됐다고 8일 밝혔다. 먼저 국도 23호선(영광 불갑~함평 신광) 위험도로 개선사업과 국도...",
+      "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000090856",
+      "coverage_count": 2,
+      "pub_ts": 1796661600000,
       "importance_score": 37.0,
-      "is_major": false
-    },
-    {
-      "title": "집은 남아도는데 전셋값은 오른다…대구에 무슨 일이",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "한국 부동산 원에 따르면 지난달 30일 기준 대구의 아파트 매매가격은 전주 대비 0.01% 하락했으나 전세가격은... (사진=연합뉴스) 미분양 3500가구에도 집이 부족한 이유 이병홍 대구과학대 금융 부동산 학과 교수는 7일 CBS...",
-      "url": "https://n.news.naver.com/mnews/article/018/0006421660?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796651040000,
-      "importance_score": 36.8,
-      "is_major": false
+      "is_major": true
     },
     {
       "title": "10대 그룹 올해 공모 회사채 15.6조 원 순상환...회사채 대신 은행 대출 ...",
@@ -565,6 +517,18 @@
       "is_major": true
     },
     {
+      "title": "나스닥 선물 하락…엔비디아 악재·美 금리 인상 부담",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "미국 연방준비제도(Fed·연준)가 기준금리 를 0.25%포인트 인상해 연 4.00~4.25%로 조정할 것이라는 전망이 우세하다. 특히 이번 회의에서 공개되는 경제전망과 점도표를 통해 내년 추가 금리 인상 가능성을 가늠할 수 있을...",
+      "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96846",
+      "coverage_count": 1,
+      "pub_ts": 1796646960000,
+      "importance_score": 36.2,
+      "is_major": false
+    },
+    {
       "title": "경기도, 전세 매물 1년 새 33% 감소…전셋값·월셋값 동반 상승",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -574,18 +538,6 @@
       "coverage_count": 1,
       "pub_ts": 1796626320000,
       "importance_score": 36.1,
-      "is_major": false
-    },
-    {
-      "title": "[머니 컨설팅]종부세, 집값만으로 결정되지 않는다",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "종합 부동산 세 납부고지서를 받았다. 매년 세금을 내고는 있지만 벌이에 비해 큰 금액은 아니라 그동안 신경을 안 썼다. 하지만 내년부터 세금이 늘어난다는 얘기를 듣고 나니 종합 부동산 세가 어떻게 부과될지...",
-      "url": "https://n.news.naver.com/mnews/article/020/0003768037?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1796657520000,
-      "importance_score": 36.0,
       "is_major": false
     },
     {
@@ -601,30 +553,6 @@
       "is_major": false
     },
     {
-      "title": "상가조합원에게 분양할 주택을 일반 분양가 로 공급할 수 있는지",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "그 분양가 격을 어떻게 정할 것인지는 조합원 사이의 이해관계와 직결되는 문제이다. 조합설립동의 시점에서 대게 상가 조합원은 자신의 출자비율을 이유로 주택 분양과 나아가 이를 조합원 분양가 로 공급받는 것을...",
-      "url": "https://www.arunews.com/news/articleView.html?idxno=70447",
-      "coverage_count": 1,
-      "pub_ts": 1796622120000,
-      "importance_score": 35.8,
-      "is_major": false
-    },
-    {
-      "title": "분양가 상한제 단지도 가격 상승…택지지구 8곳 평균 3600만원 올라",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "건설공사비 상승 여파로 분양가 상한제가 적용되는 아파트의 분양가 도 오르고 있다. 같은 택지지구에서도 공급 시기에 따라 분양가 가 수천만원씩 차이를 보이는 것으로 나타났다. 한국부동산원 청약홈...",
-      "url": "https://www.lawissue.co.kr/view.php?ud=20261207154555235867191f6c6e_12",
-      "coverage_count": 1,
-      "pub_ts": 1796626080000,
-      "importance_score": 35.6,
-      "is_major": false
-    },
-    {
       "title": "5대 은행 중 2곳 가계 대출 목표치 초과…연말 대출 문턱 여전히 높아",
       "source": "네이버 뉴스",
       "category": "economy",
@@ -637,16 +565,16 @@
       "is_major": true
     },
     {
-      "title": "[기획] 전세·매매 격차 좁힌 '갭축소 지역', 수도권 매수 불씨 되나",
+      "title": "'경북도청 푸르지오 퍼스티온' 8일 1순위 청약...특공 소진율은?",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Mon, 07 Dec 2026",
-      "summary": "매일일보 = 장원석 기자 | 서울 아파트값 이 하락 전환했음에도 전셋값 상승세가 이어지면서 전세와... 7일 한국부동산원에 따르면 11월 다섯째 주(30일 기준) 서울 아파트 매매가격은 전주 대비 0.01% 하락한 반면...",
-      "url": "https://www.m-i.kr/news/articleView.html?idxno=2027963",
-      "coverage_count": 1,
-      "pub_ts": 1796624160000,
-      "importance_score": 35.5,
-      "is_major": false
+      "date": "Tue, 08 Dec 2026",
+      "summary": "한국 부동산 원 청약홈에 따르면 7일 이 단지 757가구 특별공급에서 80건이 접수돼 소진율이 10.6%로 677가구가 주인을 찾지 못했다. 전용 84㎡ 단일 면적인 4개 타입 모두 배정 물량에 못 미쳤다. 가장 많은 84A는...",
+      "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=317141",
+      "coverage_count": 2,
+      "pub_ts": 1796661960000,
+      "importance_score": 35.4,
+      "is_major": true
     },
     {
       "title": "“비슷한 투자? 완전 달라요”…재건축· 재개발 꼭 확인해야 할 것은[부...",
@@ -673,15 +601,87 @@
       "is_major": true
     },
     {
-      "title": "지하철역 가까워… 부산 서부권 정비사업의 중심",
+      "title": "건축비 6년새 40% 급등·금리 상승까지 정비사업 ‘사업성’ 관건",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Tue, 08 Dec 2026",
-      "summary": "사업이 마무리되면 노후 주거지가 신축 아파트 밀집 지역으로 바뀔 전망이다. 신평·장림일반산업단지와... 정비 사업 진척에 따른 주거 환경 개선과 후속 단지의 분양가가 지역 내 신축 아파트 시세를 형성하는 주요...",
-      "url": "https://n.news.naver.com/mnews/article/023/0004013986?sid=101",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "이현덕기자 재건축· 재개발 정비사업에서 '사업성'은 사업 추진 동력을 결정짓는 핵심 요소다. 건축비가 큰... 달서구 '월촌역 청솔 재개발 사업'은 사업 추진 초기단계에서 지역 시공사 선정을 염두에 두고 지역 업체...",
+      "url": "https://www.yeongnam.com/web/view.php?key=20261207024194229",
       "coverage_count": 1,
-      "pub_ts": 1796657880000,
+      "pub_ts": 1796643480000,
       "importance_score": 35.3,
+      "is_major": false
+    },
+    {
+      "title": "포항 재개발 규제 완화가 빛을 보려면",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "재개발 정비구역 지정 기준을 낮추고 용적률 인센티브를 확대한 것이 핵심이다. 주택접도율·도로율 산정... 포항시의 이 같은 재개발 ·재건축 규제 완화의 방향은 긍정적이다. 그러나 이것만으로 지역 정비사업이...",
+      "url": "https://www.hidomin.com/news/articleView.html?idxno=732729",
+      "coverage_count": 1,
+      "pub_ts": 1796642520000,
+      "importance_score": 35.3,
+      "is_major": false
+    },
+    {
+      "title": "\"내년 수도권 전셋값 3~4% 상승…매매가 상승폭 웃돈다\"",
+      "source": "네이버 뉴스",
+      "category": "economy",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "매매시장은 금리 와 대출 규제의 영향을 받는 가운데 지역별로 다른 흐름을 보일 전망이다. 박선구 대한건설정책연구원 연구위원이 '2027년 건설·주택 경기 전망 세미나'에서 내년도 건설 경기 전망을 발표하고 있다....",
+      "url": "https://www.newspim.com/news/view/20261207000791",
+      "coverage_count": 1,
+      "pub_ts": 1796622240000,
+      "importance_score": 35.2,
+      "is_major": false
+    },
+    {
+      "title": "김용찬 경기도의원, 경기남부 광역철도 제5차 국가철도망 “조속한 착공...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "경기도의회 안전행정위원회 김용찬 부위원장(더불어민주당, 용인7)은 지난 4일 경기도의회 기자회견장에서 경기남부 광역철도 의 제5차 국가철도망 구축계획안 반영을 환영하며 사업의 조속한 실현을 위해 모든 역량을...",
+      "url": "https://hbnpress.com/news/view/1065599052337704",
+      "coverage_count": 1,
+      "pub_ts": 1796641920000,
+      "importance_score": 35.0,
+      "is_major": false
+    },
+    {
+      "title": "집은 남아도는데 전셋값은 오른다…대구에 무슨 일이",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "한국 부동산 원에 따르면 지난달 30일 기준 대구의 아파트 매매가격은 전주 대비 0.01% 하락했으나 전세가격은... (사진=연합뉴스) 미분양 3500가구에도 집이 부족한 이유 이병홍 대구과학대 금융 부동산 학과 교수는 7일 CBS...",
+      "url": "https://n.news.naver.com/mnews/article/018/0006421660?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1796651040000,
+      "importance_score": 34.8,
+      "is_major": false
+    },
+    {
+      "title": "성동구, 정비사업 ‘지연제로 전문가 자문단’ 출범…“갈등 조기 해소...",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "서울 성동구는 재개발 ·재건축 등 정비사업 추진 과정에서 발생하는 갈등을 조기에 해소하고 사업 지연을... 현재 성동구에서는 총 82개소에서 재개발 , 재건축 등 정비사업이 추진되고 있다. 구는 불필요한 사업 지연을...",
+      "url": "https://n.news.naver.com/mnews/article/021/0002838300?sid=102",
+      "coverage_count": 1,
+      "pub_ts": 1796632440000,
+      "importance_score": 34.3,
+      "is_major": false
+    },
+    {
+      "title": "104조원 철도망 확충…수도권 집값 향방은? [영상PICK]",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 07 Dec 2026",
+      "summary": "위례과천선 의왕 연장 과 서울 지하철 2호선 신정지선 김포 연장 도 신규사업에 포함됐다. 다만 교통망 확충이 집값 상승을 보장하지는 않는다. 한국부동산원에 따르면 지난 10월 파주시 아파트 매매가격지수는 99.22로 GTX...",
+      "url": "http://www.metroseoul.co.kr/article/20261207500108",
+      "coverage_count": 1,
+      "pub_ts": 1796606160000,
+      "importance_score": 34.3,
       "is_major": false
     }
   ]
