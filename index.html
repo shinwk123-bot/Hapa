@@ -3990,7 +3990,13 @@
           if (p.state.type) settleState.type = normalizePropType(p.state.type);
           settleState.over85 = !!p.state.over85;
           if (['h1', 'h2', 'h3'].indexOf(p.state.acqTier) >= 0) settleState.acqTier = p.state.acqTier;
-          if (['auto', 'manual'].indexOf(p.state.acqMode) >= 0) settleState.acqMode = p.state.acqMode;
+          if (['auto', 'manual'].indexOf(p.state.acqMode) >= 0) {
+            settleState.acqMode = p.state.acqMode;
+          } else if (p.values) {
+            // 예전 화면(취득세·법무비 직접 입력만 있던 때)에 저장된 값은 그대로 살린다
+            if ((Number(p.values['stl-acq-tax']) || 0) > 0) settleState.acqMode = 'manual';
+            if ((Number(p.values['stl-legal']) || 0) > 0) settleState.legalMode = 'manual';
+          }
           if (['half', 'pct', 'manual'].indexOf(p.state.legalMode) >= 0) settleState.legalMode = p.state.legalMode;
           if (['annuity', 'equal', 'interest'].indexOf(p.state.repay) >= 0) settleState.repay = p.state.repay;
           if (p.state.acqDesc) stlAcqDesc = p.state.acqDesc;
