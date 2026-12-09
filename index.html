@@ -3888,7 +3888,7 @@
         acqTax = stlNum('stl-acq-tax');
       }
       let legal = 0;
-      if (settleState.legalMode === 'avg') legal = stlLegalAvg(acqBase);
+      if (settleState.legalMode === 'avg') legal = bid > 0 ? stlLegalAvg(acqBase) : 0;
       else legal = stlNum('stl-legal');
       if (settleState.legalMode !== 'manual') {
         const legalInp = document.getElementById('stl-legal');
