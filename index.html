@@ -400,6 +400,19 @@
                 <p id="out-loan-interest" class="text-sm font-extrabold text-slate-900 tabular-nums">2,448,000원</p>
               </div>
             </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700">상환방식별 월 납입액 (참고)</span>
+                <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                  <span>대출 기간</span>
+                  <input id="inp-loan-term" type="number" inputmode="numeric" step="1" min="1" max="50" class="w-16 rounded-lg border border-slate-200 bg-slate-100/80 px-2 py-1 text-right text-xs font-extrabold text-slate-900 tabular-nums focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <span>년</span>
+                </label>
+              </div>
+              <div id="out-repay-ref" class="mt-2 grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-3"></div>
+              <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">위 예상 대출이자는 보유 기간 기준 단리이고, 아래 월 납입액은 대출 기간 동안 매월 갚는 경우입니다.</p>
+            </div>
           </div>
 
           <!-- 3. 취득 비용 -->
@@ -680,9 +693,9 @@
               </div>
             </div>
 
-            <!-- 2. 경락잔금대출 -->
+            <!-- 2. 경락잔금대출 · 상환방식 -->
             <div class="card-soft rounded-2xl p-5">
-              <div class="mb-4 flex items-center justify-between gap-2">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
                   <h2 class="text-base font-extrabold text-slate-900">경락잔금대출</h2>
@@ -713,17 +726,48 @@
                 <div>
                   <label for="stl-term" class="mb-1.5 block text-xs font-semibold text-slate-600">대출 기간 (년)</label>
                   <input id="stl-term" type="number" inputmode="numeric" step="1" min="1" max="50" value="30" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
-                  <p class="mt-1 text-[11px] text-slate-500">원리금균등 월 납입액 계산에만 씁니다</p>
+                  <p class="mt-1 text-[11px] text-slate-500">금리·기간을 바꾸면 세 상환방식이 바로 다시 계산됩니다</p>
                 </div>
+              </div>
+
+              <div class="mt-4 border-t border-slate-100 pt-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700">상환방식</span>
+                  <div class="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                    <button type="button" id="btn-stl-repay-annuity" class="rounded-md bg-slate-900 px-2.5 py-1 text-white transition">원리금균등</button>
+                    <button type="button" id="btn-stl-repay-equal" class="rounded-md px-2.5 py-1 text-slate-600 transition hover:text-slate-900">원금균등</button>
+                    <button type="button" id="btn-stl-repay-interest" class="rounded-md px-2.5 py-1 text-slate-600 transition hover:text-slate-900">이자만 내기</button>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div id="stl-cmp-annuity" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
+                    <p class="text-[11px] font-bold text-slate-500">원리금균등</p>
+                    <p id="stl-cmp-annuity-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">0원</p>
+                    <p id="stl-cmp-annuity-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">매월 동일 상환</p>
+                  </div>
+                  <div id="stl-cmp-equal" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
+                    <p class="text-[11px] font-bold text-slate-500">원금균등</p>
+                    <p id="stl-cmp-equal-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">첫 달 0원</p>
+                    <p id="stl-cmp-equal-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">마지막 달 0원</p>
+                  </div>
+                  <div id="stl-cmp-interest" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
+                    <p class="text-[11px] font-bold text-slate-500">이자만 내기</p>
+                    <p id="stl-cmp-interest-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">월 0원</p>
+                    <p id="stl-cmp-interest-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">연 0원</p>
+                  </div>
+                </div>
+                <p class="mt-2 text-[10px] leading-relaxed text-slate-500">거치기간 없이 매월 갚는 경우입니다. 원금균등은 매월 원금이 같아 납입액이 조금씩 줄고, 이자만 내기는 만기에 원금을 한 번에 갚습니다.</p>
               </div>
             </div>
 
-            <!-- 3. 부대비용 · 추가 현금 -->
+            <!-- 3. 취득비용 -->
             <div class="card-soft rounded-2xl p-5">
               <div class="mb-4 flex items-center gap-2">
                 <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
-                <h2 class="text-base font-extrabold text-slate-900">부대비용 · 추가 현금</h2>
+                <h2 class="text-base font-extrabold text-slate-900">취득비용</h2>
               </div>
+
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label for="stl-senior" class="mb-1.5 block text-xs font-semibold text-slate-600">선순위 인수금액 (원)</label>
@@ -731,49 +775,90 @@
                   <p id="stl-hint-senior" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
                 </div>
                 <div>
+                  <label for="stl-type" class="mb-1.5 block text-xs font-semibold text-slate-600">물건 유형</label>
+                  <select id="stl-type" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none">
+                    <option value="house">주택 (아파트·빌라·다세대)</option>
+                    <option value="officetel">오피스텔</option>
+                    <option value="commercial">상가·근린시설</option>
+                  </select>
+                  <label class="mt-2 flex cursor-pointer items-center gap-2 text-[11px] font-medium text-slate-700">
+                    <input id="stl-over85" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 accent-amber-600" />
+                    <span>전용 85㎡ 초과</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <span class="block text-xs font-semibold text-slate-600 mb-1.5">주택 수 · 매수 주체 (취득세 중과 선택)</span>
+                <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-3 text-xs font-bold">
+                  <button type="button" id="btn-stl-tier-h1" class="rounded-xl bg-slate-900 py-2 px-2.5 text-white transition">1주택 · 비조정 2주택 (1~3%)</button>
+                  <button type="button" id="btn-stl-tier-h2" class="rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition">조정 2주택 · 비조정 3주택 (8%)</button>
+                  <button type="button" id="btn-stl-tier-h3" class="rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition">조정 3주택↑ · 법인 (12%)</button>
+                </div>
+                <p id="stl-hint-tier" class="mt-1.5 text-[11px] leading-relaxed text-slate-500">과세표준 = 낙찰가 + 선순위 인수금액. 중과 선택은 주택에만 적용됩니다.</p>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="stl-acq-tax" class="mb-1.5 block text-xs font-semibold text-slate-600">취득세 (원)</label>
+                  <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                    <button type="button" id="btn-stl-acq-auto" class="flex-1 rounded-md bg-slate-900 py-1 text-white">자동 계산</button>
+                    <button type="button" id="btn-stl-acq-manual" class="flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900">직접 입력</button>
+                  </div>
+                  <input id="stl-acq-tax" type="number" inputmode="numeric" step="100000" min="0" value="0" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-acq-tax" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+                <div>
+                  <label for="stl-legal" class="mb-1.5 block text-xs font-semibold text-slate-600">법무·부대비용 (원)</label>
+                  <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                    <button type="button" id="btn-stl-legal-half" class="flex-1 rounded-md bg-slate-900 py-1 text-white">취득세 50%</button>
+                    <button type="button" id="btn-stl-legal-pct" class="flex-1 rounded-md py-1 text-slate-600">낙찰가 0.5%</button>
+                    <button type="button" id="btn-stl-legal-manual" class="flex-1 rounded-md py-1 text-slate-600">직접</button>
+                  </div>
+                  <input id="stl-legal" type="number" inputmode="numeric" step="10000" min="0" value="0" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-legal" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <span class="text-xs font-bold text-slate-600">취득비용 소계</span>
+                <span id="stl-out-acq-subtotal" class="text-sm font-extrabold text-slate-900 tabular-nums">0원</span>
+              </div>
+            </div>
+
+            <!-- 4. 명도 · 운용비용 -->
+            <div class="card-soft rounded-2xl p-5">
+              <div class="mb-4 flex items-center gap-2">
+                <span class="h-4 w-1.5 rounded-full bg-gradient-to-b from-rose-500 to-orange-500"></span>
+                <h2 class="text-base font-extrabold text-slate-900">명도 · 운용비용</h2>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
                   <label for="stl-unpaid" class="mb-1.5 block text-xs font-semibold text-slate-600">미납관리비 (원)</label>
                   <input id="stl-unpaid" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
                   <p id="stl-hint-unpaid" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
                 </div>
                 <div>
-                  <label for="stl-acq-tax" class="mb-1.5 block text-xs font-semibold text-slate-600">취득세 (원)</label>
-                  <input id="stl-acq-tax" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
-                  <p id="stl-hint-acq-tax" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
-                </div>
-                <div>
-                  <label for="stl-legal" class="mb-1.5 block text-xs font-semibold text-slate-600">법무사비 (원)</label>
-                  <input id="stl-legal" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
-                  <p id="stl-hint-legal" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
-                </div>
-                <div>
-                  <label for="stl-eviction" class="mb-1.5 block text-xs font-semibold text-slate-600">명도비 (원)</label>
+                  <label for="stl-eviction" class="mb-1.5 block text-xs font-semibold text-slate-600">명도비 · 이사비 (원)</label>
                   <input id="stl-eviction" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
                   <p id="stl-hint-eviction" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
                 </div>
                 <div>
-                  <label for="stl-repair" class="mb-1.5 block text-xs font-semibold text-slate-600">수리비 (원)</label>
+                  <label for="stl-repair" class="mb-1.5 block text-xs font-semibold text-slate-600">수리 · 인테리어 (원)</label>
                   <input id="stl-repair" type="number" inputmode="numeric" step="500000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
                   <p id="stl-hint-repair" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
                 </div>
-              </div>
-
-              <div class="mt-4 rounded-xl bg-amber-50/70 p-3 ring-1 ring-inset ring-amber-200/70">
-                <div class="flex flex-wrap items-end gap-2">
-                  <div class="min-w-0 flex-1">
-                    <label for="stl-type" class="mb-1 block text-[11px] font-bold text-amber-900">취득세율 자동 계산</label>
-                    <select id="stl-type" class="w-full rounded-lg border border-amber-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900">
-                      <option value="house">주택 (아파트·빌라·다세대)</option>
-                      <option value="officetel">오피스텔</option>
-                      <option value="commercial">상가·근린시설</option>
-                    </select>
-                  </div>
-                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-amber-200">
-                    <input id="stl-over85" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 accent-amber-600" />
-                    <span>전용 85㎡ 초과</span>
-                  </label>
-                  <button type="button" id="btn-stl-acq-auto" class="rounded-lg bg-slate-900 px-3 py-2 text-[11px] font-extrabold text-white transition hover:bg-slate-700">자동 계산</button>
+                <div>
+                  <label for="stl-other" class="mb-1.5 block text-xs font-semibold text-slate-600">운용비용 · 예비비 (원)</label>
+                  <input id="stl-other" type="number" inputmode="numeric" step="100000" min="0" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
+                  <p id="stl-hint-other" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
                 </div>
-                <p class="mt-1.5 text-[10px] leading-relaxed text-amber-900/80">과세표준 = 낙찰가 + 선순위 인수금액. 취득세·농특세·교육세 합산 세율로 계산하며, 감면·중과 여부는 직접 확인해야 합니다.</p>
+              </div>
+              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">보유·관리·공실 대비 등 그 밖의 운용비용은 예비비 칸에 함께 넣어 주세요.</p>
+
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <span class="text-xs font-bold text-slate-600">명도·운용비용 소계</span>
+                <span id="stl-out-op-subtotal" class="text-sm font-extrabold text-slate-900 tabular-nums">0원</span>
               </div>
             </div>
           </div>
@@ -788,7 +873,10 @@
               <div class="mt-5 space-y-2.5 border-t border-slate-700/80 pt-4 text-xs">
                 <div class="flex items-center justify-between"><span class="text-slate-400">예상 경락잔금대출</span><span id="stl-out-loan" class="font-bold tabular-nums">0원</span></div>
                 <div class="flex items-center justify-between"><span class="text-slate-400">예상 낙찰가</span><span id="stl-out-bid" class="font-bold tabular-nums">0원</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-400">부대비용 합계</span><span id="stl-out-extra" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">선순위 인수금액</span><span id="stl-out-senior" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">취득비용 합계</span><span id="stl-out-acq" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">명도·운용비용 합계</span><span id="stl-out-op" class="font-bold tabular-nums">0원</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400">부대비용 합계 (취득+명도+인수)</span><span id="stl-out-extra" class="font-bold tabular-nums">0원</span></div>
                 <div class="flex items-center justify-between border-t border-slate-700/60 pt-2.5"><span class="font-semibold text-slate-300">총 소요자금</span><span id="stl-out-total" class="font-extrabold tabular-nums">0원</span></div>
               </div>
 
@@ -799,11 +887,22 @@
                 <p id="stl-out-cash" class="mt-2 text-[11px] leading-relaxed text-slate-300">보증금 차감 후 잔금일 추가 현금 0원</p>
               </div>
 
-              <div class="mt-4 space-y-2.5 border-t border-slate-700/80 pt-4 text-xs">
-                <div class="flex items-center justify-between"><span class="text-slate-400">월 예상 이자 (원금 기준)</span><span id="stl-out-monthly-int" class="font-bold tabular-nums text-rose-300">0원</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-400">연 예상 이자</span><span id="stl-out-annual-int" class="font-bold tabular-nums text-rose-300">0원</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-400">원리금균등 월 납입액</span><span id="stl-out-monthly-pay" class="font-bold tabular-nums">0원</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-400">입찰보증금 (낙찰가 기준)</span><span id="stl-out-deposit-bid" class="font-bold tabular-nums">0원</span></div>
+              <div class="mt-4 rounded-2xl bg-slate-800/70 p-3.5 ring-1 ring-inset ring-slate-700/60">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-bold text-slate-300"><span id="stl-out-repay-label">원리금균등</span> 월 납입액</p>
+                  <span class="rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">선택</span>
+                </div>
+                <p id="stl-out-repay-main" class="mt-0.5 text-2xl font-extrabold tabular-nums text-white">0원</p>
+                <p id="stl-out-repay-sub" class="mt-0.5 text-[11px] leading-relaxed text-slate-400">총 이자 0원</p>
+                <div class="mt-3 space-y-1.5 border-t border-slate-700/60 pt-2.5 text-[11px]">
+                  <div class="flex items-center justify-between"><span class="text-slate-400">원리금균등</span><span id="stl-out-cmp-annuity" class="font-bold tabular-nums text-slate-200">0원</span></div>
+                  <div class="flex items-center justify-between"><span class="text-slate-400">원금균등 (첫 달~마지막 달)</span><span id="stl-out-cmp-equal" class="font-bold tabular-nums text-slate-200">0원</span></div>
+                  <div class="flex items-center justify-between"><span class="text-slate-400">이자만 내기</span><span id="stl-out-cmp-interest" class="font-bold tabular-nums text-slate-200">0원</span></div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t border-slate-700/80 pt-4 text-xs">
+                <span class="text-slate-400">입찰보증금 (낙찰가 기준)</span><span id="stl-out-deposit-bid" class="font-bold tabular-nums">0원</span>
               </div>
               <p class="mt-4 text-[10px] leading-relaxed text-slate-400">※ 대출 한도·금리·취득세는 금융기관·지자체 판단에 따라 달라질 수 있습니다. 참고용 계산입니다.</p>
             </div>
@@ -2079,6 +2178,7 @@
         loanRatio: 80,
         loanAmount: 96000000,
         loanRate: 5.1,
+        loanTermYears: 30,
         holdMonths: 6,
         acqTier: 'h1', // 'h1' | 'h2' | 'h3'
         acqMode: 'auto',
@@ -2307,6 +2407,8 @@
       document.getElementById('inp-loan-amount').value = sc.loanAmount;
       document.getElementById('inp-loan-rate').value = sc.loanRate;
       document.getElementById('inp-hold-months').value = sc.holdMonths;
+      const termEl = document.getElementById('inp-loan-term');
+      if (termEl) termEl.value = sc.loanTermYears || 30;
       document.getElementById('inp-acq-rate').value = sc.acqRate;
       document.getElementById('chk-over85').checked = sc.over85;
       document.getElementById('inp-legal-val').value = sc.legalManual;
@@ -2442,6 +2544,28 @@
         <div class="flex justify-between"><span>매도 부가세</span><span class="tabular-nums">${fmtWon(sc.sellVat)}</span></div>
         <div class="flex justify-between"><span>기타 (관리비·중도상환 등)</span><span class="tabular-nums">${fmtWon(sc.unpaid + sc.earlyFee + sc.otherCost)}</span></div>
       `;
+
+      const refWrap = document.getElementById('out-repay-ref');
+      if (refWrap) {
+        const plan = stlRepayPlan(r.loanAmt, sc.loanRate, Math.round(Math.max(1, sc.loanTermYears || 30) * 12));
+        refWrap.innerHTML = `
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
+            <p class="font-bold text-slate-500">원리금균등</p>
+            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.annuity)}</p>
+            <p class="mt-0.5 text-[10px] text-slate-500">총 이자 ${fmtWon(plan.annuityTotalInt)}</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
+            <p class="font-bold text-slate-500">원금균등</p>
+            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.equalFirst)}</p>
+            <p class="mt-0.5 text-[10px] text-slate-500">마지막 달 ${fmtWon(plan.equalLast)}</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
+            <p class="font-bold text-slate-500">이자만 내기</p>
+            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.interestMonthly)}</p>
+            <p class="mt-0.5 text-[10px] text-slate-500">연 ${fmtWon(plan.interestAnnual)}</p>
+          </div>
+        `;
+      }
       saveStateToStorage();
     }
 
@@ -2462,6 +2586,7 @@
     bindCalcInput('inp-loan-amount', 'loanAmount');
     bindCalcInput('inp-loan-rate', 'loanRate');
     bindCalcInput('inp-hold-months', 'holdMonths');
+    bindCalcInput('inp-loan-term', 'loanTermYears');
     bindCalcInput('inp-acq-rate', 'acqRate');
     bindCalcInput('inp-legal-val', 'legalManual');
     bindCalcInput('inp-eviction', 'eviction');
@@ -3552,9 +3677,13 @@
 
     /* ══════════ 경락잔금 · 실투자금 계산기 ═════════════════════ */
     const STL_KEY = 'hapa_auction_settle_v1';
-    const settleState = { depRatio: 10, loanMode: 'bid', type: 'house', over85: false };
+    const settleState = {
+      depRatio: 10, loanMode: 'bid', type: 'house', over85: false,
+      acqTier: 'h1', acqMode: 'auto', legalMode: 'half', repay: 'annuity'
+    };
+    const STL_REPAY_LABEL = { annuity: '원리금균등', equal: '원금균등', interest: '이자만 내기' };
     let stlAcqDesc = '';
-    const STL_NUM_FIELDS = ['stl-appraisal', 'stl-min', 'stl-bid', 'stl-loan-pct', 'stl-loan-amt', 'stl-senior', 'stl-unpaid', 'stl-acq-tax', 'stl-legal', 'stl-eviction', 'stl-repair', 'stl-rate', 'stl-term'];
+    const STL_NUM_FIELDS = ['stl-appraisal', 'stl-min', 'stl-bid', 'stl-loan-pct', 'stl-loan-amt', 'stl-senior', 'stl-unpaid', 'stl-acq-tax', 'stl-legal', 'stl-eviction', 'stl-repair', 'stl-other', 'stl-rate', 'stl-term'];
     const STL_HINTS = [
       ['stl-appraisal', 'stl-hint-appraisal'],
       ['stl-min', 'stl-hint-min'],
@@ -3564,7 +3693,8 @@
       ['stl-acq-tax', 'stl-hint-acq-tax'],
       ['stl-legal', 'stl-hint-legal'],
       ['stl-eviction', 'stl-hint-eviction'],
-      ['stl-repair', 'stl-hint-repair']
+      ['stl-repair', 'stl-hint-repair'],
+      ['stl-other', 'stl-hint-other']
     ];
 
     function stlNum(id) {
@@ -3579,7 +3709,14 @@
         if (!el || !h) return;
         const v = Number(el.value) || 0;
         if (inp === 'stl-acq-tax') {
-          h.textContent = `${fmtKorUnit(v)}${stlAcqDesc ? ' · ' + stlAcqDesc : ''}`;
+          const modeDesc = settleState.acqMode === 'auto'
+            ? (stlAcqDesc || '자동 계산')
+            : '직접 입력';
+          h.textContent = `${fmtKorUnit(v)} · ${modeDesc}`;
+        } else if (inp === 'stl-legal') {
+          const modeDesc = settleState.legalMode === 'half' ? '취득세의 50%'
+            : settleState.legalMode === 'pct' ? '낙찰가의 0.5%' : '직접 입력';
+          h.textContent = `${fmtKorUnit(v)} · ${modeDesc}`;
         } else {
           h.textContent = fmtKorUnit(v);
         }
@@ -3609,6 +3746,87 @@
       if (dep) dep.textContent = settleState.depRatio === 20
         ? '재경매(유찰 후 재매각)는 최저매각가격의 20%를 준비합니다. 보증금은 최저매각가격 기준으로 계산했습니다.'
         : '최저매각가격의 10%를 입찰 당일 현금으로 준비합니다(민사집행법상 원칙). 보증금은 최저매각가격 기준입니다.';
+
+      // 취득세 중과 단계
+      ['h1', 'h2', 'h3'].forEach((t) => {
+        const b = document.getElementById(`btn-stl-tier-${t}`);
+        if (!b) return;
+        b.className = settleState.acqTier === t
+          ? 'rounded-xl bg-slate-900 py-2 px-2.5 text-white transition'
+          : 'rounded-xl bg-slate-100 py-2 px-2.5 text-slate-700 hover:bg-slate-200 transition';
+        const disabled = settleState.type !== 'house';
+        b.disabled = disabled;
+        b.classList.toggle('opacity-40', disabled);
+      });
+      const tierHint = document.getElementById('stl-hint-tier');
+      if (tierHint) tierHint.textContent = settleState.type === 'house'
+        ? '과세표준 = 낙찰가 + 선순위 인수금액. 감면·중과 여부는 계약 전에 직접 확인해야 합니다.'
+        : '오피스텔·상가는 중과 구분 없이 4.6%(취득세 4% + 농특세 0.2% + 교육세 0.4%)로 계산합니다.';
+
+      // 취득세 · 법무비 입력 방식
+      const acqAuto = settleState.acqMode === 'auto';
+      const bAcqAuto = document.getElementById('btn-stl-acq-auto');
+      const bAcqManual = document.getElementById('btn-stl-acq-manual');
+      if (bAcqAuto) bAcqAuto.className = acqAuto ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900';
+      if (bAcqManual) bAcqManual.className = acqAuto ? 'flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900' : 'flex-1 rounded-md bg-slate-900 py-1 text-white';
+      const acqInp = document.getElementById('stl-acq-tax');
+      if (acqInp) {
+        acqInp.readOnly = acqAuto;
+        acqInp.classList.toggle('bg-white', !acqAuto);
+      }
+
+      ['half', 'pct', 'manual'].forEach((m) => {
+        const b = document.getElementById(`btn-stl-legal-${m}`);
+        if (!b) return;
+        b.className = settleState.legalMode === m ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900';
+      });
+      const legalInp = document.getElementById('stl-legal');
+      if (legalInp) {
+        legalInp.readOnly = settleState.legalMode !== 'manual';
+        legalInp.classList.toggle('bg-white', settleState.legalMode === 'manual');
+      }
+
+      // 상환방식 선택
+      const repayBtns = { annuity: 'btn-stl-repay-annuity', equal: 'btn-stl-repay-equal', interest: 'btn-stl-repay-interest' };
+      Object.keys(repayBtns).forEach((k) => {
+        const b = document.getElementById(repayBtns[k]);
+        if (!b) return;
+        b.className = settleState.repay === k
+          ? 'rounded-md bg-slate-900 px-2.5 py-1 text-white transition'
+          : 'rounded-md px-2.5 py-1 text-slate-600 transition hover:text-slate-900';
+      });
+      const cmpCards = { annuity: 'stl-cmp-annuity', equal: 'stl-cmp-equal', interest: 'stl-cmp-interest' };
+      Object.keys(cmpCards).forEach((k) => {
+        const c = document.getElementById(cmpCards[k]);
+        if (!c) return;
+        c.className = settleState.repay === k
+          ? 'rounded-xl border border-amber-300 bg-amber-50 p-3 transition ring-1 ring-inset ring-amber-200'
+          : 'rounded-xl border border-slate-200 bg-slate-50 p-3 transition';
+      });
+    }
+
+    // 상환방식 3종 — 원리금균등 / 원금균등 / 이자만 내기(만기일시)
+    function stlRepayPlan(principal, annualRatePct, months) {
+      const plan = {
+        months,
+        annuity: 0, annuityFirstInt: 0, annuityFirstPrin: 0, annuityTotalInt: 0,
+        equalFirst: 0, equalLast: 0, equalStep: 0, equalTotalInt: 0,
+        interestMonthly: 0, interestAnnual: 0
+      };
+      if (principal <= 0 || months <= 0) return plan;
+      const r = (annualRatePct / 100) / 12;
+      const monthlyPrin = principal / months;
+      plan.interestMonthly = Math.round(principal * r);
+      plan.interestAnnual = Math.round(principal * (annualRatePct / 100));
+      plan.annuity = r > 0 ? Math.round((principal * r) / (1 - Math.pow(1 + r, -months))) : Math.round(principal / months);
+      plan.annuityFirstInt = Math.round(principal * r);
+      plan.annuityFirstPrin = Math.max(0, plan.annuity - plan.annuityFirstInt);
+      plan.annuityTotalInt = r > 0 ? Math.max(0, Math.round(plan.annuity * months - principal)) : 0;
+      plan.equalFirst = Math.round(monthlyPrin + principal * r);
+      plan.equalLast = Math.round(monthlyPrin + monthlyPrin * r);
+      plan.equalStep = Math.round(monthlyPrin * r);
+      plan.equalTotalInt = r > 0 ? Math.max(0, Math.round(principal * r * (months + 1) / 2)) : 0;
+      return plan;
     }
 
     function calcSettle() {
@@ -3621,10 +3839,9 @@
 
       const senior = stlNum('stl-senior');
       const unpaid = stlNum('stl-unpaid');
-      const acqTax = stlNum('stl-acq-tax');
-      const legal = stlNum('stl-legal');
       const eviction = stlNum('stl-eviction');
       const repair = stlNum('stl-repair');
+      const other = stlNum('stl-other');
       const rate = stlNum('stl-rate');
       const termYears = Math.max(1, stlNum('stl-term') || 30);
 
@@ -3642,19 +3859,36 @@
         loanBasis = `낙찰가의 ${pct}%`;
       }
 
-      const extraCost = senior + unpaid + acqTax + legal + eviction + repair;
+      // 취득비용 — 과세표준 = 낙찰가 + 선순위 인수금액
+      const acqBase = bid + senior;
+      const autoTax = calcAcqRateAuto(settleState.type, acqBase, settleState.over85, settleState.acqTier);
+      let acqTax = 0;
+      if (settleState.acqMode === 'auto') {
+        acqTax = Math.round(acqBase * (autoTax.total / 100));
+        stlAcqDesc = autoTax.desc;
+        const acqInp = document.getElementById('stl-acq-tax');
+        if (acqInp) acqInp.value = acqTax;
+      } else {
+        acqTax = stlNum('stl-acq-tax');
+      }
+      let legal = 0;
+      if (settleState.legalMode === 'half') legal = Math.round(acqTax * 0.5);
+      else if (settleState.legalMode === 'pct') legal = Math.round(bid * 0.005);
+      else legal = stlNum('stl-legal');
+      if (settleState.legalMode !== 'manual') {
+        const legalInp = document.getElementById('stl-legal');
+        if (legalInp) legalInp.value = legal;
+      }
+
+      const acqSubtotal = acqTax + legal;
+      const opSubtotal = unpaid + eviction + repair + other;
+      const extraCost = senior + acqSubtotal + opSubtotal;
       const totalNeed = bid + extraCost;
       const equity = Math.max(0, totalNeed - loan);
       const cashAtBalance = Math.max(0, equity - deposit);
 
-      const monthlyInt = Math.round(loan * (rate / 100) / 12);
-      const annualInt = Math.round(loan * (rate / 100));
-      const n = Math.round(termYears * 12);
-      const r = rate / 100 / 12;
-      let monthlyPay = 0;
-      if (loan > 0 && n > 0) {
-        monthlyPay = r > 0 ? Math.round((loan * r) / (1 - Math.pow(1 + r, -n))) : Math.round(loan / n);
-      }
+      const months = Math.round(termYears * 12);
+      const plan = stlRepayPlan(loan, rate, months);
 
       const set = (id, txt) => {
         const el = document.getElementById(id);
@@ -3668,17 +3902,56 @@
       set('stl-out-deposit-bid', fmtWon(depositOnBid));
       set('stl-out-loan', fmtWon(loan));
       set('stl-out-bid', fmtWon(bid));
+      set('stl-out-senior', fmtWon(senior));
+      set('stl-out-acq', fmtWon(acqSubtotal));
+      set('stl-out-op', fmtWon(opSubtotal));
       set('stl-out-extra', fmtWon(extraCost));
       set('stl-out-total', fmtWon(totalNeed));
       set('stl-out-equity', fmtWon(equity));
       set('stl-out-equity-kor', fmtKorUnit(equity));
       set('stl-out-cash', `보증금 ${fmtWon(deposit)} 낸 뒤 잔금일에 추가로 필요한 현금 ${fmtWon(cashAtBalance)}`);
-      set('stl-out-monthly-int', fmtWon(monthlyInt));
-      set('stl-out-annual-int', fmtWon(annualInt));
-      set('stl-out-monthly-pay', termYears > 0 && loan > 0 ? `${fmtWon(monthlyPay)} × ${Math.round(termYears)}년` : fmtWon(0));
+
+      // 좌측 취득비용 · 명도운용비용 소계
+      set('stl-out-acq-subtotal', fmtWon(acqSubtotal));
+      set('stl-out-op-subtotal', fmtWon(opSubtotal));
+
+      // 상환방식 3종 — 대출 카드 하단 비교
+      set('stl-cmp-annuity-main', `${fmtWon(plan.annuity)}`);
+      set('stl-cmp-annuity-sub', `매월 동일 · 총 이자 ${fmtWon(plan.annuityTotalInt)}`);
+      set('stl-cmp-equal-main', `첫 달 ${fmtWon(plan.equalFirst)}`);
+      set('stl-cmp-equal-sub', `마지막 달 ${fmtWon(plan.equalLast)} · 총 이자 ${fmtWon(plan.equalTotalInt)}`);
+      set('stl-cmp-interest-main', `월 ${fmtWon(plan.interestMonthly)}`);
+      set('stl-cmp-interest-sub', `연 ${fmtWon(plan.interestAnnual)} · 만기 원금 일시상환`);
+
+      // 상환방식 3종 — 우측 결과 카드 (선택 방식 강조)
+      const repay = settleState.repay;
+      let repayMain = 0;
+      let repaySub = '';
+      if (repay === 'equal') {
+        repayMain = plan.equalFirst;
+        repaySub = `마지막 달 ${fmtWon(plan.equalLast)} · 매월 ${fmtWon(plan.equalStep)}씩 감소 · 총 이자 ${fmtWon(plan.equalTotalInt)}`;
+      } else if (repay === 'interest') {
+        repayMain = plan.interestMonthly;
+        repaySub = `연 이자 ${fmtWon(plan.interestAnnual)} · 만기에 원금 ${fmtWon(loan)} 일시상환`;
+      } else {
+        repayMain = plan.annuity;
+        repaySub = `총 이자 ${fmtWon(plan.annuityTotalInt)} · 첫 달 이자 ${fmtWon(plan.annuityFirstInt)} / 원금 ${fmtWon(plan.annuityFirstPrin)}`;
+      }
+      if (loan <= 0) {
+        repayMain = 0;
+        repaySub = '대출금을 입력하면 세 방식의 월 납입액이 계산됩니다.';
+      }
+      set('stl-out-repay-label', STL_REPAY_LABEL[repay] || '원리금균등');
+      set('stl-out-repay-main', fmtWon(repayMain));
+      set('stl-out-repay-sub', repaySub);
+      set('stl-out-cmp-annuity', fmtWon(plan.annuity));
+      set('stl-out-cmp-equal', plan.equalFirst > 0 ? `${fmtWon(plan.equalFirst)} ~ ${fmtWon(plan.equalLast)}` : fmtWon(0));
+      set('stl-out-cmp-interest', fmtWon(plan.interestMonthly));
 
       const hintLoan = document.getElementById('stl-hint-loan');
       if (hintLoan) hintLoan.textContent = `대출금 ${fmtWon(loan)}${loanBasis ? ` · ${loanBasis}` : ''}`;
+
+      stlSyncHints();
     }
 
     function stlSave() {
@@ -3690,7 +3963,11 @@
         });
         localStorage.setItem(STL_KEY, JSON.stringify({
           values,
-          state: { depRatio: settleState.depRatio, loanMode: settleState.loanMode, type: settleState.type, over85: settleState.over85, acqDesc: stlAcqDesc }
+          state: {
+            depRatio: settleState.depRatio, loanMode: settleState.loanMode, type: settleState.type,
+            over85: settleState.over85, acqTier: settleState.acqTier, acqMode: settleState.acqMode,
+            legalMode: settleState.legalMode, repay: settleState.repay, acqDesc: stlAcqDesc
+          }
         }));
       } catch (_) {}
     }
@@ -3712,6 +3989,10 @@
           if (['bid', 'appraisal', 'manual'].indexOf(p.state.loanMode) >= 0) settleState.loanMode = p.state.loanMode;
           if (p.state.type) settleState.type = normalizePropType(p.state.type);
           settleState.over85 = !!p.state.over85;
+          if (['h1', 'h2', 'h3'].indexOf(p.state.acqTier) >= 0) settleState.acqTier = p.state.acqTier;
+          if (['auto', 'manual'].indexOf(p.state.acqMode) >= 0) settleState.acqMode = p.state.acqMode;
+          if (['half', 'pct', 'manual'].indexOf(p.state.legalMode) >= 0) settleState.legalMode = p.state.legalMode;
+          if (['annuity', 'equal', 'interest'].indexOf(p.state.repay) >= 0) settleState.repay = p.state.repay;
           if (p.state.acqDesc) stlAcqDesc = p.state.acqDesc;
         }
         const typeEl = document.getElementById('stl-type');
@@ -3721,17 +4002,19 @@
       } catch (_) {}
     }
 
+    function stlOnChange(id) {
+      if (id === 'stl-acq-tax') { stlAcqDesc = ''; }
+      calcSettle();
+      stlSyncHints();
+      stlSave();
+    }
+
     function initSettleCalc() {
       stlLoad();
       STL_NUM_FIELDS.forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const onChange = () => {
-          if (id === 'stl-acq-tax') stlAcqDesc = '';
-          stlSyncHints();
-          calcSettle();
-          stlSave();
-        };
+        const onChange = () => stlOnChange(id);
         el.addEventListener('input', onChange);
         el.addEventListener('change', onChange);
       });
@@ -3741,13 +4024,13 @@
         settleState.type = normalizePropType(typeEl.value);
         typeEl.value = settleState.type;
         stlAcqDesc = '';
-        stlSyncHints(); calcSettle(); stlSave();
+        stlSyncModeUI(); calcSettle(); stlSave();
       });
       const o85 = document.getElementById('stl-over85');
       if (o85) o85.addEventListener('change', () => {
         settleState.over85 = o85.checked;
         stlAcqDesc = '';
-        stlSyncHints(); calcSettle(); stlSave();
+        stlSyncModeUI(); calcSettle(); stlSave();
       });
 
       const b10 = document.getElementById('btn-stl-dep10');
@@ -3760,17 +4043,39 @@
         if (b) b.addEventListener('click', () => { settleState.loanMode = m; stlSyncModeUI(); calcSettle(); stlSave(); });
       });
 
-      const acqBtn = document.getElementById('btn-stl-acq-auto');
-      if (acqBtn) acqBtn.addEventListener('click', () => {
-        const base = stlNum('stl-bid') + stlNum('stl-senior');
-        if (base <= 0) { showToast('예상 낙찰가를 먼저 입력하세요.'); return; }
-        const auto = calcAcqRateAuto(settleState.type, base, settleState.over85, 'h1');
-        const tax = Math.round(base * (auto.total / 100));
-        stlAcqDesc = auto.desc;
-        const inp = document.getElementById('stl-acq-tax');
-        if (inp) inp.value = tax;
-        stlSyncHints(); calcSettle(); stlSave();
-        showToast(`취득세 ${fmtWon(tax)} (${auto.total}%) 적용`);
+      ['h1', 'h2', 'h3'].forEach((t) => {
+        const b = document.getElementById(`btn-stl-tier-${t}`);
+        if (b) b.addEventListener('click', () => {
+          if (settleState.type !== 'house') return;
+          settleState.acqTier = t;
+          stlAcqDesc = '';
+          stlSyncModeUI(); calcSettle(); stlSave();
+        });
+      });
+
+      ['auto', 'manual'].forEach((m) => {
+        const b = document.getElementById(`btn-stl-acq-${m}`);
+        if (b) b.addEventListener('click', () => {
+          settleState.acqMode = m;
+          stlAcqDesc = '';
+          stlSyncModeUI(); calcSettle(); stlSave();
+        });
+      });
+
+      ['half', 'pct', 'manual'].forEach((m) => {
+        const b = document.getElementById(`btn-stl-legal-${m}`);
+        if (b) b.addEventListener('click', () => {
+          settleState.legalMode = m;
+          stlSyncModeUI(); calcSettle(); stlSave();
+        });
+      });
+
+      ['annuity', 'equal', 'interest'].forEach((m) => {
+        const b = document.getElementById(`btn-stl-repay-${m}`);
+        if (b) b.addEventListener('click', () => {
+          settleState.repay = m;
+          stlSyncModeUI(); calcSettle(); stlSave();
+        });
       });
 
       stlSyncModeUI();
