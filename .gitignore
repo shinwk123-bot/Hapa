@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 data/missing_dongs.txt
+
+# 로컬 검증 스크립트
+test/

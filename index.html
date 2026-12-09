@@ -410,8 +410,13 @@
                   <span>년</span>
                 </label>
               </div>
-              <div id="out-repay-ref" class="mt-2 grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-3"></div>
-              <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">위 예상 대출이자는 보유 기간 기준 단리이고, 아래 월 납입액은 대출 기간 동안 매월 갚는 경우입니다.</p>
+              <div class="mt-2 flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                <button type="button" id="btn-repay-sell-annuity" class="flex-1 rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900">원리금균등</button>
+                <button type="button" id="btn-repay-sell-equal" class="flex-1 rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900">원금균등</button>
+                <button type="button" id="btn-repay-sell-interest" class="flex-1 rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900">이자만 내기</button>
+              </div>
+              <div id="out-repay-ref" class="mt-2 text-[11px]"></div>
+              <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">위 예상 대출이자는 보유 기간 기준 단리입니다. 상환방식을 고르면 대출 기간 동안 매월 갚는 기준의 월 납입액과 총 이자를 보여 줍니다.</p>
             </div>
           </div>
 
@@ -726,7 +731,7 @@
                 <div>
                   <label for="stl-term" class="mb-1.5 block text-xs font-semibold text-slate-600">대출 기간 (년)</label>
                   <input id="stl-term" type="number" inputmode="numeric" step="1" min="1" max="50" value="30" class="w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
-                  <p class="mt-1 text-[11px] text-slate-500">금리·기간을 바꾸면 세 상환방식이 바로 다시 계산됩니다</p>
+                  <p class="mt-1 text-[11px] text-slate-500">상환방식을 고르면 금리·기간에 맞춰 월 납입액이 계산됩니다</p>
                 </div>
               </div>
 
@@ -740,24 +745,8 @@
                   </div>
                 </div>
 
-                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  <div id="stl-cmp-annuity" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
-                    <p class="text-[11px] font-bold text-slate-500">원리금균등</p>
-                    <p id="stl-cmp-annuity-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">0원</p>
-                    <p id="stl-cmp-annuity-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">매월 동일 상환</p>
-                  </div>
-                  <div id="stl-cmp-equal" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
-                    <p class="text-[11px] font-bold text-slate-500">원금균등</p>
-                    <p id="stl-cmp-equal-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">첫 달 0원</p>
-                    <p id="stl-cmp-equal-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">마지막 달 0원</p>
-                  </div>
-                  <div id="stl-cmp-interest" class="rounded-xl border border-slate-200 bg-slate-50 p-3 transition">
-                    <p class="text-[11px] font-bold text-slate-500">이자만 내기</p>
-                    <p id="stl-cmp-interest-main" class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">월 0원</p>
-                    <p id="stl-cmp-interest-sub" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">연 0원</p>
-                  </div>
-                </div>
-                <p class="mt-2 text-[10px] leading-relaxed text-slate-500">거치기간 없이 매월 갚는 경우입니다. 원금균등은 매월 원금이 같아 납입액이 조금씩 줄고, 이자만 내기는 만기에 원금을 한 번에 갚습니다.</p>
+                <div class="mt-3" id="stl-repay-detail"></div>
+                <p class="mt-2 text-[10px] leading-relaxed text-slate-500">거치기간 없이 매월 갚는 경우입니다. 상환방식 버튼을 한 번 더 누르면 선택이 해제됩니다.</p>
               </div>
             </div>
 
@@ -811,12 +800,12 @@
                 <div>
                   <label for="stl-legal" class="mb-1.5 block text-xs font-semibold text-slate-600">법무·부대비용 (원)</label>
                   <div class="mb-2 flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
-                    <button type="button" id="btn-stl-legal-half" class="flex-1 rounded-md bg-slate-900 py-1 text-white">취득세 50%</button>
-                    <button type="button" id="btn-stl-legal-pct" class="flex-1 rounded-md py-1 text-slate-600">낙찰가 0.5%</button>
-                    <button type="button" id="btn-stl-legal-manual" class="flex-1 rounded-md py-1 text-slate-600">직접</button>
+                    <button type="button" id="btn-stl-legal-avg" class="flex-1 rounded-md bg-slate-900 py-1 text-white">평균 자동</button>
+                    <button type="button" id="btn-stl-legal-manual" class="flex-1 rounded-md py-1 text-slate-600">직접 입력</button>
                   </div>
                   <input id="stl-legal" type="number" inputmode="numeric" step="10000" min="0" value="0" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-right text-sm font-extrabold tabular-nums text-slate-900 focus:border-slate-500 focus:bg-white focus:outline-none" />
                   <p id="stl-hint-legal" class="mt-1 text-xs font-semibold text-slate-500">0원</p>
+                  <p id="stl-legal-note" class="mt-0.5 text-[10px] leading-relaxed text-slate-500">보수 + 인지·증지·채권할인 등 대략적인 평균치 (직접 수정 가능)</p>
                 </div>
               </div>
 
@@ -889,16 +878,11 @@
 
               <div class="mt-4 rounded-2xl bg-slate-800/70 p-3.5 ring-1 ring-inset ring-slate-700/60">
                 <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-bold text-slate-300"><span id="stl-out-repay-label">원리금균등</span> 월 납입액</p>
-                  <span class="rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">선택</span>
+                  <p class="text-[11px] font-bold text-slate-300"><span id="stl-out-repay-label">상환방식 미선택</span></p>
+                  <span id="stl-out-repay-badge" class="rounded-md bg-slate-600/40 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">미선택</span>
                 </div>
-                <p id="stl-out-repay-main" class="mt-0.5 text-2xl font-extrabold tabular-nums text-white">0원</p>
-                <p id="stl-out-repay-sub" class="mt-0.5 text-[11px] leading-relaxed text-slate-400">총 이자 0원</p>
-                <div class="mt-3 space-y-1.5 border-t border-slate-700/60 pt-2.5 text-[11px]">
-                  <div class="flex items-center justify-between"><span class="text-slate-400">원리금균등</span><span id="stl-out-cmp-annuity" class="font-bold tabular-nums text-slate-200">0원</span></div>
-                  <div class="flex items-center justify-between"><span class="text-slate-400">원금균등 (첫 달~마지막 달)</span><span id="stl-out-cmp-equal" class="font-bold tabular-nums text-slate-200">0원</span></div>
-                  <div class="flex items-center justify-between"><span class="text-slate-400">이자만 내기</span><span id="stl-out-cmp-interest" class="font-bold tabular-nums text-slate-200">0원</span></div>
-                </div>
+                <p id="stl-out-repay-main" class="mt-0.5 text-2xl font-extrabold tabular-nums text-white">—</p>
+                <p id="stl-out-repay-sub" class="mt-0.5 text-[11px] leading-relaxed text-slate-400">상환방식을 선택하면 월 납입액과 이자가 계산됩니다.</p>
               </div>
 
               <div class="mt-4 flex items-center justify-between border-t border-slate-700/80 pt-4 text-xs">
@@ -2179,6 +2163,7 @@
         loanAmount: 96000000,
         loanRate: 5.1,
         loanTermYears: 30,
+        repayType: null,   // 매도 수익률 모드 참고용 상환방식 — 기본은 미선택
         holdMonths: 6,
         acqTier: 'h1', // 'h1' | 'h2' | 'h3'
         acqMode: 'auto',
@@ -2547,24 +2532,41 @@
 
       const refWrap = document.getElementById('out-repay-ref');
       if (refWrap) {
-        const plan = stlRepayPlan(r.loanAmt, sc.loanRate, Math.round(Math.max(1, sc.loanTermYears || 30) * 12));
-        refWrap.innerHTML = `
-          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
-            <p class="font-bold text-slate-500">원리금균등</p>
-            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.annuity)}</p>
-            <p class="mt-0.5 text-[10px] text-slate-500">총 이자 ${fmtWon(plan.annuityTotalInt)}</p>
-          </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
-            <p class="font-bold text-slate-500">원금균등</p>
-            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.equalFirst)}</p>
-            <p class="mt-0.5 text-[10px] text-slate-500">마지막 달 ${fmtWon(plan.equalLast)}</p>
-          </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
-            <p class="font-bold text-slate-500">이자만 내기</p>
-            <p class="mt-0.5 font-extrabold text-slate-900 tabular-nums">${fmtWon(plan.interestMonthly)}</p>
-            <p class="mt-0.5 text-[10px] text-slate-500">연 ${fmtWon(plan.interestAnnual)}</p>
-          </div>
-        `;
+        ['annuity', 'equal', 'interest'].forEach((k) => {
+          const b = document.getElementById(`btn-repay-sell-${k}`);
+          if (!b) return;
+          b.className = sc.repayType === k
+            ? 'flex-1 rounded-md bg-slate-900 px-2 py-1 text-white transition'
+            : 'flex-1 rounded-md px-2 py-1 text-slate-600 transition hover:text-slate-900';
+        });
+        if (!sc.repayType) {
+          refWrap.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 font-semibold leading-relaxed text-slate-500">
+              상환방식을 선택하면 월 납입액과 이자가 계산됩니다.
+            </div>`;
+        } else {
+          const plan = stlRepayPlan(r.loanAmt, sc.loanRate, Math.round(Math.max(1, sc.loanTermYears || 30) * 12));
+          let main = fmtWon(0);
+          let sub = '';
+          if (r.loanAmt <= 0) {
+            sub = '대출금이 0원이라 월 납입액이 없습니다.';
+          } else if (sc.repayType === 'equal') {
+            main = `첫 달 ${fmtWon(plan.equalFirst)}`;
+            sub = `마지막 달 ${fmtWon(plan.equalLast)} · 매월 ${fmtWon(plan.equalStep)}씩 감소 · 총 이자 ${fmtWon(plan.equalTotalInt)}`;
+          } else if (sc.repayType === 'interest') {
+            main = fmtWon(plan.interestMonthly);
+            sub = `연 이자 ${fmtWon(plan.interestAnnual)} · 만기에 원금 ${fmtWon(r.loanAmt)} 일시상환`;
+          } else {
+            main = fmtWon(plan.annuity);
+            sub = `매월 동일 · 총 이자 ${fmtWon(plan.annuityTotalInt)} · 첫 달 이자 ${fmtWon(plan.annuityFirstInt)}`;
+          }
+          refWrap.innerHTML = `
+            <div class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5">
+              <p class="font-bold text-amber-800">${STL_REPAY_LABEL[sc.repayType] || ''} 월 납입액</p>
+              <p class="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900">${main}</p>
+              <p class="mt-0.5 leading-relaxed text-slate-600">${sub}</p>
+            </div>`;
+        }
       }
       saveStateToStorage();
     }
@@ -2617,6 +2619,13 @@
       sc.loanMode = 'amount';
       syncInputsFromScenario();
       calculateAndRender();
+    });
+    ['annuity', 'equal', 'interest'].forEach((k) => {
+      document.getElementById(`btn-repay-sell-${k}`).addEventListener('click', () => {
+        const sc = getCurrentScenario();
+        sc.repayType = sc.repayType === k ? null : k;
+        calculateAndRender();
+      });
     });
     document.getElementById('btn-acq-auto').addEventListener('click', () => {
       getCurrentScenario().acqMode = 'auto';
@@ -3679,7 +3688,7 @@
     const STL_KEY = 'hapa_auction_settle_v1';
     const settleState = {
       depRatio: 10, loanMode: 'bid', type: 'house', over85: false,
-      acqTier: 'h1', acqMode: 'auto', legalMode: 'half', repay: 'annuity'
+      acqTier: 'h1', acqMode: 'auto', legalMode: 'avg', repay: null
     };
     const STL_REPAY_LABEL = { annuity: '원리금균등', equal: '원금균등', interest: '이자만 내기' };
     let stlAcqDesc = '';
@@ -3702,6 +3711,20 @@
       return el ? Number(el.value) || 0 : 0;
     }
 
+    // 법무·부대비용 평균 자동 — 등기 법무사 보수(과세표준 구간 누진) + 인지·증지·등기신청수수료·국민주택채권 할인 등
+    // 실무 평균 근사치. 취득세는 따로 계산하므로 여기에는 포함하지 않는다. 만원 단위로 반올림.
+    function stlLegalAvg(taxBase) {
+      const b = Math.max(0, Number(taxBase) || 0);
+      if (b <= 0) return 0;
+      let v;
+      if (b <= 100000000) v = 300000 + b * 0.0015;
+      else if (b <= 300000000) v = 450000 + (b - 100000000) * 0.0012;
+      else if (b <= 500000000) v = 690000 + (b - 300000000) * 0.0010;
+      else if (b <= 1000000000) v = 890000 + (b - 500000000) * 0.0008;
+      else v = 1290000 + (b - 1000000000) * 0.0005;
+      return Math.round(v / 10000) * 10000;
+    }
+
     function stlSyncHints() {
       STL_HINTS.forEach(([inp, hintId]) => {
         const el = document.getElementById(inp);
@@ -3714,8 +3737,7 @@
             : '직접 입력';
           h.textContent = `${fmtKorUnit(v)} · ${modeDesc}`;
         } else if (inp === 'stl-legal') {
-          const modeDesc = settleState.legalMode === 'half' ? '취득세의 50%'
-            : settleState.legalMode === 'pct' ? '낙찰가의 0.5%' : '직접 입력';
+          const modeDesc = settleState.legalMode === 'avg' ? '평균 자동' : '직접 입력';
           h.textContent = `${fmtKorUnit(v)} · ${modeDesc}`;
         } else {
           h.textContent = fmtKorUnit(v);
@@ -3775,7 +3797,7 @@
         acqInp.classList.toggle('bg-white', !acqAuto);
       }
 
-      ['half', 'pct', 'manual'].forEach((m) => {
+      ['avg', 'manual'].forEach((m) => {
         const b = document.getElementById(`btn-stl-legal-${m}`);
         if (!b) return;
         b.className = settleState.legalMode === m ? 'flex-1 rounded-md bg-slate-900 py-1 text-white' : 'flex-1 rounded-md py-1 text-slate-600 hover:text-slate-900';
@@ -3785,8 +3807,10 @@
         legalInp.readOnly = settleState.legalMode !== 'manual';
         legalInp.classList.toggle('bg-white', settleState.legalMode === 'manual');
       }
+      const legalNote = document.getElementById('stl-legal-note');
+      if (legalNote) legalNote.classList.toggle('hidden', settleState.legalMode !== 'avg');
 
-      // 상환방식 선택
+      // 상환방식 선택 — 선택된 버튼만 진하게
       const repayBtns = { annuity: 'btn-stl-repay-annuity', equal: 'btn-stl-repay-equal', interest: 'btn-stl-repay-interest' };
       Object.keys(repayBtns).forEach((k) => {
         const b = document.getElementById(repayBtns[k]);
@@ -3794,14 +3818,6 @@
         b.className = settleState.repay === k
           ? 'rounded-md bg-slate-900 px-2.5 py-1 text-white transition'
           : 'rounded-md px-2.5 py-1 text-slate-600 transition hover:text-slate-900';
-      });
-      const cmpCards = { annuity: 'stl-cmp-annuity', equal: 'stl-cmp-equal', interest: 'stl-cmp-interest' };
-      Object.keys(cmpCards).forEach((k) => {
-        const c = document.getElementById(cmpCards[k]);
-        if (!c) return;
-        c.className = settleState.repay === k
-          ? 'rounded-xl border border-amber-300 bg-amber-50 p-3 transition ring-1 ring-inset ring-amber-200'
-          : 'rounded-xl border border-slate-200 bg-slate-50 p-3 transition';
       });
     }
 
@@ -3872,8 +3888,7 @@
         acqTax = stlNum('stl-acq-tax');
       }
       let legal = 0;
-      if (settleState.legalMode === 'half') legal = Math.round(acqTax * 0.5);
-      else if (settleState.legalMode === 'pct') legal = Math.round(bid * 0.005);
+      if (settleState.legalMode === 'avg') legal = stlLegalAvg(acqBase);
       else legal = stlNum('stl-legal');
       if (settleState.legalMode !== 'manual') {
         const legalInp = document.getElementById('stl-legal');
@@ -3915,19 +3930,15 @@
       set('stl-out-acq-subtotal', fmtWon(acqSubtotal));
       set('stl-out-op-subtotal', fmtWon(opSubtotal));
 
-      // 상환방식 3종 — 대출 카드 하단 비교
-      set('stl-cmp-annuity-main', `${fmtWon(plan.annuity)}`);
-      set('stl-cmp-annuity-sub', `매월 동일 · 총 이자 ${fmtWon(plan.annuityTotalInt)}`);
-      set('stl-cmp-equal-main', `첫 달 ${fmtWon(plan.equalFirst)}`);
-      set('stl-cmp-equal-sub', `마지막 달 ${fmtWon(plan.equalLast)} · 총 이자 ${fmtWon(plan.equalTotalInt)}`);
-      set('stl-cmp-interest-main', `월 ${fmtWon(plan.interestMonthly)}`);
-      set('stl-cmp-interest-sub', `연 ${fmtWon(plan.interestAnnual)} · 만기 원금 일시상환`);
-
-      // 상환방식 3종 — 우측 결과 카드 (선택 방식 강조)
+      // 상환방식 — 사용자가 고른 방식만 계산한다 (미선택이면 계산·노출하지 않음)
       const repay = settleState.repay;
       let repayMain = 0;
       let repaySub = '';
-      if (repay === 'equal') {
+      if (!repay) {
+        repaySub = '상환방식을 선택하면 월 납입액과 이자가 계산됩니다.';
+      } else if (loan <= 0) {
+        repaySub = '대출금이 0원이라 월 납입액이 없습니다.';
+      } else if (repay === 'equal') {
         repayMain = plan.equalFirst;
         repaySub = `마지막 달 ${fmtWon(plan.equalLast)} · 매월 ${fmtWon(plan.equalStep)}씩 감소 · 총 이자 ${fmtWon(plan.equalTotalInt)}`;
       } else if (repay === 'interest') {
@@ -3935,18 +3946,67 @@
         repaySub = `연 이자 ${fmtWon(plan.interestAnnual)} · 만기에 원금 ${fmtWon(loan)} 일시상환`;
       } else {
         repayMain = plan.annuity;
-        repaySub = `총 이자 ${fmtWon(plan.annuityTotalInt)} · 첫 달 이자 ${fmtWon(plan.annuityFirstInt)} / 원금 ${fmtWon(plan.annuityFirstPrin)}`;
+        repaySub = `매월 동일 · 총 이자 ${fmtWon(plan.annuityTotalInt)} · 첫 달 이자 ${fmtWon(plan.annuityFirstInt)}`;
       }
-      if (loan <= 0) {
-        repayMain = 0;
-        repaySub = '대출금을 입력하면 세 방식의 월 납입액이 계산됩니다.';
-      }
-      set('stl-out-repay-label', STL_REPAY_LABEL[repay] || '원리금균등');
-      set('stl-out-repay-main', fmtWon(repayMain));
+      set('stl-out-repay-label', repay ? `${STL_REPAY_LABEL[repay]} 월 납입액` : '상환방식 미선택');
+      set('stl-out-repay-main', repay ? fmtWon(repayMain) : '—');
       set('stl-out-repay-sub', repaySub);
-      set('stl-out-cmp-annuity', fmtWon(plan.annuity));
-      set('stl-out-cmp-equal', plan.equalFirst > 0 ? `${fmtWon(plan.equalFirst)} ~ ${fmtWon(plan.equalLast)}` : fmtWon(0));
-      set('stl-out-cmp-interest', fmtWon(plan.interestMonthly));
+      const repayMainEl = document.getElementById('stl-out-repay-main');
+      if (repayMainEl) {
+        repayMainEl.className = repay
+          ? 'mt-0.5 text-2xl font-extrabold tabular-nums text-white'
+          : 'mt-1 text-lg font-extrabold tabular-nums text-slate-500';
+      }
+      const repayBadge = document.getElementById('stl-out-repay-badge');
+      if (repayBadge) {
+        repayBadge.textContent = repay ? '선택' : '미선택';
+        repayBadge.className = repay
+          ? 'rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300'
+          : 'rounded-md bg-slate-600/40 px-1.5 py-0.5 text-[10px] font-bold text-slate-300';
+      }
+
+      // 대출 카드 — 선택된 방식 한 가지 상세만 표시
+      const repDetail = document.getElementById('stl-repay-detail');
+      if (repDetail) {
+        if (!repay) {
+          repDetail.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-3 text-[12px] font-semibold leading-relaxed text-slate-500">
+              상환방식을 선택하면 월 납입액과 이자가 계산됩니다.
+            </div>`;
+        } else {
+          let main = fmtWon(0);
+          let rows = '';
+          if (loan <= 0) {
+            rows = `<p class="mt-1 text-[11px] leading-relaxed text-slate-600">대출금이 0원이라 월 납입액이 없습니다.</p>`;
+          } else if (repay === 'equal') {
+            main = `첫 달 ${fmtWon(plan.equalFirst)}`;
+            rows = `<div class="mt-1.5 space-y-1 border-t border-amber-200 pt-1.5 text-[11px] text-slate-600">
+                <div class="flex justify-between"><span>마지막 달</span><span class="font-bold tabular-nums">${fmtWon(plan.equalLast)}</span></div>
+                <div class="flex justify-between"><span>매월 감소액</span><span class="font-bold tabular-nums">${fmtWon(plan.equalStep)}</span></div>
+                <div class="flex justify-between"><span>총 이자</span><span class="font-bold tabular-nums">${fmtWon(plan.equalTotalInt)}</span></div>
+              </div>`;
+          } else if (repay === 'interest') {
+            main = `월 ${fmtWon(plan.interestMonthly)}`;
+            rows = `<div class="mt-1.5 space-y-1 border-t border-amber-200 pt-1.5 text-[11px] text-slate-600">
+                <div class="flex justify-between"><span>연 이자</span><span class="font-bold tabular-nums">${fmtWon(plan.interestAnnual)}</span></div>
+                <div class="flex justify-between"><span>만기 원금 일시상환</span><span class="font-bold tabular-nums">${fmtWon(loan)}</span></div>
+              </div>`;
+          } else {
+            main = fmtWon(plan.annuity);
+            rows = `<div class="mt-1.5 space-y-1 border-t border-amber-200 pt-1.5 text-[11px] text-slate-600">
+                <div class="flex justify-between"><span>총 이자</span><span class="font-bold tabular-nums">${fmtWon(plan.annuityTotalInt)}</span></div>
+                <div class="flex justify-between"><span>첫 달 이자</span><span class="font-bold tabular-nums">${fmtWon(plan.annuityFirstInt)}</span></div>
+                <div class="flex justify-between"><span>첫 달 원금</span><span class="font-bold tabular-nums">${fmtWon(plan.annuityFirstPrin)}</span></div>
+              </div>`;
+          }
+          repDetail.innerHTML = `
+            <div class="rounded-xl border border-amber-300 bg-amber-50 p-3 ring-1 ring-inset ring-amber-200">
+              <p class="text-[11px] font-bold text-amber-800">${STL_REPAY_LABEL[repay]} 월 납입액</p>
+              <p class="mt-0.5 text-lg font-extrabold tabular-nums text-slate-900">${main}</p>
+              ${rows}
+            </div>`;
+        }
+      }
 
       const hintLoan = document.getElementById('stl-hint-loan');
       if (hintLoan) hintLoan.textContent = `대출금 ${fmtWon(loan)}${loanBasis ? ` · ${loanBasis}` : ''}`;
@@ -3966,7 +4026,7 @@
           state: {
             depRatio: settleState.depRatio, loanMode: settleState.loanMode, type: settleState.type,
             over85: settleState.over85, acqTier: settleState.acqTier, acqMode: settleState.acqMode,
-            legalMode: settleState.legalMode, repay: settleState.repay, acqDesc: stlAcqDesc
+            legalMode: settleState.legalMode, repay: settleState.repay, repayV: 2, acqDesc: stlAcqDesc
           }
         }));
       } catch (_) {}
@@ -3995,10 +4055,16 @@
           } else if (p.values) {
             // 예전 화면(취득세·법무비 직접 입력만 있던 때)에 저장된 값은 그대로 살린다
             if ((Number(p.values['stl-acq-tax']) || 0) > 0) settleState.acqMode = 'manual';
-            if ((Number(p.values['stl-legal']) || 0) > 0) settleState.legalMode = 'manual';
           }
-          if (['half', 'pct', 'manual'].indexOf(p.state.legalMode) >= 0) settleState.legalMode = p.state.legalMode;
-          if (['annuity', 'equal', 'interest'].indexOf(p.state.repay) >= 0) settleState.repay = p.state.repay;
+          // 법무·부대비용: 직접 입력('manual')만 그대로 살리고, 예전 'half'(취득세 50%)·'pct' 저장값은 평균 자동으로 바꾼다
+          if (p.state.legalMode === 'manual') settleState.legalMode = 'manual';
+          else if (p.state.legalMode === 'avg') settleState.legalMode = 'avg';
+          else if (!p.state.legalMode && p.values && (Number(p.values['stl-legal']) || 0) > 0) settleState.legalMode = 'manual';
+          else settleState.legalMode = 'avg';
+          // 상환방식: 예전 저장값은 늘 'annuity'였으므로 사용자가 고른 것으로 보지 않는다 (repayV 2부터만 복원)
+          if (p.state.repayV === 2 && ['annuity', 'equal', 'interest'].indexOf(p.state.repay) >= 0) {
+            settleState.repay = p.state.repay;
+          }
           if (p.state.acqDesc) stlAcqDesc = p.state.acqDesc;
         }
         const typeEl = document.getElementById('stl-type');
@@ -4068,7 +4134,7 @@
         });
       });
 
-      ['half', 'pct', 'manual'].forEach((m) => {
+      ['avg', 'manual'].forEach((m) => {
         const b = document.getElementById(`btn-stl-legal-${m}`);
         if (b) b.addEventListener('click', () => {
           settleState.legalMode = m;
@@ -4079,7 +4145,8 @@
       ['annuity', 'equal', 'interest'].forEach((m) => {
         const b = document.getElementById(`btn-stl-repay-${m}`);
         if (b) b.addEventListener('click', () => {
-          settleState.repay = m;
+          // 같은 버튼을 한 번 더 누르면 선택 해제(미선택)
+          settleState.repay = settleState.repay === m ? null : m;
           stlSyncModeUI(); calcSettle(); stlSave();
         });
       });
