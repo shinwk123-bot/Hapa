@@ -3,7 +3,7 @@ name: Daily Naver Real Estate & Economy News Update
 on:
   schedule:
     # 매일 오전 07:00 KST (전날 22:00 UTC)
-    - cron: '0 */3 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
