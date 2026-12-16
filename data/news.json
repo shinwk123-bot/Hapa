@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026.12.16 09:46 KST",
+  "updated_at": "2026.12.16 09:47 KST",
   "count": 50,
   "digest": {
-    "generated_at": "2026.12.16 09:46 KST",
+    "generated_at": "2026.12.16 09:47 KST",
     "total": 50,
     "keywords": [
       {
-        "word": "매매",
+        "word": "분양",
         "count": 10
       },
       {
         "word": "금리",
-        "count": 10
+        "count": 9
+      },
+      {
+        "word": "매매",
+        "count": 8
       },
       {
         "word": "전월세",
-        "count": 7
+        "count": 6
       },
       {
         "word": "아파트",
-        "count": 6
-      },
-      {
-        "word": "분양",
-        "count": 6
+        "count": 5
       }
     ],
     "sections": [
@@ -34,16 +34,16 @@
         "summary": "서울 강남구의 한 부동산중개업소에 아파트 매물 안내문이 붙어 있다.",
         "url": "http://www.queen.co.kr/news/articleView.html?idxno=468016",
         "source": "네이버 뉴스",
-        "count": 10
+        "count": 8
       },
       {
         "key": "supply",
         "label": "정비·청약",
-        "title": "' 분양가 상한제' 서초 롯데캐슬 아트팰리스 1순위 청약 24.5대 1",
-        "summary": "분양가 상한제가 적용된 서울 서초구 '서초 롯데캐슬 아트팰리스' 1순위 92가구 청약에 2257명이 몰렸다.",
+        "title": "' 분양가상한제 ' 서초 롯데캐슬 아트팰리스 1순위 청약 24.5대 1",
+        "summary": "분양가상한제 가 적용된 서울 서초구 '서초 롯데캐슬 아트팰리스' 1순위 92가구 청약에 2257명이 몰렸다.",
         "url": "https://n.news.naver.com/mnews/article/421/0009347425?sid=101",
         "source": "네이버 뉴스",
-        "count": 14
+        "count": 18
       },
       {
         "key": "rent",
@@ -52,7 +52,7 @@
         "summary": "한국 부동산 원, 연합인포맥스] (서울=연합인포맥스) 한이임 기자 = 지난달 서울의 집값과 전셋값 오름폭이 나란히 축소된 반면, 월세 가격은 0.7%대…",
         "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449801",
         "source": "네이버 뉴스",
-        "count": 7
+        "count": 6
       },
       {
         "key": "auction",
@@ -79,33 +79,21 @@
         "summary": "기준금리 를 내년에 추가 인상할 수 있다는 우려가 커졌기 때문이다.",
         "url": "https://n.news.naver.com/mnews/article/008/0005455954?sid=101",
         "source": "네이버 뉴스",
-        "count": 14
+        "count": 12
       }
     ]
   },
   "articles": [
     {
-      "title": "' 분양가 상한제' 서초 롯데캐슬 아트팰리스 1순위 청약 24.5대 1",
+      "title": "' 분양가상한제 ' 서초 롯데캐슬 아트팰리스 1순위 청약 24.5대 1",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Wed, 16 Dec 2026",
-      "summary": "분양가 상한제가 적용된 서울 서초구 '서초 롯데캐슬 아트팰리스' 1순위 92가구 청약에 2257명이 몰렸다. 평균 경쟁률 24.5대 1로 해당지역에서 모든 주택형이 마감됐다. 16일 한국부동산원 청약홈에 따르면...",
+      "summary": "분양가상한제 가 적용된 서울 서초구 '서초 롯데캐슬 아트팰리스' 1순위 92가구 청약에 2257명이 몰렸다. 평균 경쟁률 24.5대 1로 해당지역에서 모든 주택형이 마감됐다. 16일 한국부동산원 청약홈에 따르면...",
       "url": "https://n.news.naver.com/mnews/article/421/0009347425?sid=101",
-      "coverage_count": 6,
+      "coverage_count": 10,
       "pub_ts": 1797377700000,
-      "importance_score": 63.1,
-      "is_major": true
-    },
-    {
-      "title": "[부동산프리즘] 서울 아파트값 11개월 만에 작년 상승률 추월…외곽·경...",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "올해 서울 아파트 매매가격 상승률이 11개월 만에 지난해 연간 상승률을 넘어섰다. 지난해 강남권이 집값... 15일 한국부동산원의 11월 주택가격 동향조사에 따르면 올해 1~11월 서울 아파트 매매가격 누적 상승률은 9....",
-      "url": "https://www.moneystorm.kr/news/articleView.html?idxno=9626",
-      "coverage_count": 13,
-      "pub_ts": 1797368760000,
-      "importance_score": 58.5,
+      "importance_score": 75.1,
       "is_major": true
     },
     {
@@ -121,13 +109,25 @@
       "is_major": true
     },
     {
+      "title": "강남 신규 분양 중도금 이자만 1억…준공 후 분양 단지 관심",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 15 Dec 2026",
+      "summary": "이 단지는 분양가상한제 가 적용돼 분양가가 3.3㎡(평)당 평균 4971만원이다. 부동산R114에 따르면 서초구 아파트 평균 매매가는 평당 2019년 5247만원에서 지난달 약 9600만원으로 7년 새 80% 이상 올랐다. 주택형별...",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2031300",
+      "coverage_count": 7,
+      "pub_ts": 1797313320000,
+      "importance_score": 55.1,
+      "is_major": true
+    },
+    {
       "title": "코스피, 美 금리 인상 우려에 장 초반 2.8% 급락… 4800선 후퇴",
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Wed, 16 Dec 2026",
       "summary": "미국의 추가 금리 인상 가능성이 제기된 가운데 인공지능(AI) 산업의 수익성에 대한 우려가 확산하면서 투자심리가 위축된 영향으로 풀이된다. 한국거래소에 따르면 이날 오전 9시 28분 기준 코스피는 전...",
       "url": "https://n.news.naver.com/mnews/article/656/0000195662?sid=101",
-      "coverage_count": 5,
+      "coverage_count": 51,
       "pub_ts": 1797381780000,
       "importance_score": 54.0,
       "is_major": true
@@ -145,27 +145,51 @@
       "is_major": true
     },
     {
-      "title": "정비사업 ‘속도전’… 머리 맞댄 서울시",
+      "title": "서울 집값 부담에 '탈서울' 가속…GTX-C 덕정역 일대 분양 단지 주목",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "서울시가 올해 도시·주택 분야 4개 위원회를 152차례 열고 512건의 안건을 심의했다. 석수역세권 모아타운은 대상지 선정부터 통합심의 통과까지 걸리는 기간을 기존 사업보다 2년 6개월 줄이는 등 주택공급에 속도를 냈다....",
-      "url": "https://n.news.naver.com/mnews/article/081/0003709210?sid=102",
-      "coverage_count": 33,
-      "pub_ts": 1797364980000,
-      "importance_score": 51.1,
+      "date": "Tue, 15 Dec 2026",
+      "summary": "분양가상한제 가 적용돼 합리적인 가격에 내 집 마련을 할 수 있다는 점도 수요자들의 관심을 끄는 요인이다. 'GTX회천 대광로제비앙 모아엘가'는 지하 2층~지상 최고 29층, 4개 동, 전용면적 84㎡, 총 361가구 규모로...",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514321",
+      "coverage_count": 1,
+      "pub_ts": 1797314640000,
+      "importance_score": 53.0,
       "is_major": true
     },
     {
-      "title": "2023년말 수준으로 올라간 코픽스…대출자 부담은 더 커져",
+      "title": "고 분양가 에 깐깐해진 청약…입지·브랜드 단지엔 1000 대 1 넘게 몰려",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Mon, 14 Dec 2026",
+      "summary": "분양가상한제 가 적용되는 공공택지 아파트로, 구리갈매역세권지구 민간분양 단지 가운데 규모가 가장 크다. 지하 2층~지상 29층, 7개 동, 전용 84·101·111㎡, 총 734가구로 지어진다. 경춘선 갈매역과 지하철 8호선·경춘선...",
+      "url": "https://n.news.naver.com/mnews/article/015/0005365367?sid=101",
+      "coverage_count": 4,
+      "pub_ts": 1797217500000,
+      "importance_score": 52.0,
+      "is_major": true
+    },
+    {
+      "title": "분양가는 뛰고 대출은 줄고…서울 청약시장서 힘 빠진 ‘국민평형’",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Wed, 16 Dec 2026",
-      "summary": "한국부동산원 주간 통계에서 서울 아파트값 은 11월 말 보합을 거쳐 29주 만에 하락으로 돌아섰고 12월 중순에는 25개 자치구 중 23곳이 내렸다. 2023년 12월 서울 아파트 매매는 1천811건에 그쳤고, 전세를 끼고 사는...",
-      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449774",
-      "coverage_count": 11,
-      "pub_ts": 1797376920000,
-      "importance_score": 49.7,
+      "summary": "지난해 10·15 부동산 대책 에 따라 수도권·규제지역의 주택구입 목적 주택담보대출 한도는 시가 15억원 이하 주택의 경우 6억원, 15억원 초과~25억원 이하 주택은 4억원, 25억원 초과 주택은 2억원으로 제한된다....",
+      "url": "https://www.etoday.co.kr/news/view/2661171",
+      "coverage_count": 1,
+      "pub_ts": 1797368520000,
+      "importance_score": 51.3,
+      "is_major": true
+    },
+    {
+      "title": "분당 2차 재건축 1만 3429가구 정비구역 지정 눈앞",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Wed, 16 Dec 2026",
+      "summary": "경기 성남 분당신도시에서 두 번째로 재건축 을 추진하는 5개 구역 1만 3429가구가 특별정비구역 지정을... 시는 도시계획위원회가 제시한 보행자 전용도로 유지와 공공 기여 대상 여부 재검토 등 조건을...",
+      "url": "https://n.news.naver.com/mnews/article/081/0003709206?sid=102",
+      "coverage_count": 8,
+      "pub_ts": 1797364980000,
+      "importance_score": 48.0,
       "is_major": true
     },
     {
@@ -229,18 +253,6 @@
       "is_major": true
     },
     {
-      "title": "분양가 는 뛰고 대출은 줄고…서울 청약시장서 힘 빠진 ‘국민평형’",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "7배 중소형 분양가 23.9% 상승…자금 부담 가중 서울 아파트 청약 열기가 지난해보다 한풀 꺾인 가운데... 분양가 상승에 주택가격별 대출 한도 차등 적용까지 맞물리면서 실수요자들의 청약 면적 선택에...",
-      "url": "https://www.etoday.co.kr/news/view/2661171",
-      "coverage_count": 1,
-      "pub_ts": 1797368520000,
-      "importance_score": 45.0,
-      "is_major": true
-    },
-    {
       "title": "발코니 넓히고 수납공간 늘리고…연말 분양시장 설계 차별화",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -277,13 +289,25 @@
       "is_major": false
     },
     {
+      "title": "4년 전 분양가 그대로…'천왕역 모아엘가 트레뷰' 줍줍, 분양가 는?",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 15 Dec 2026",
+      "summary": "당첨자 선정은 주택형별 무작위 추첨 방식으로 이뤄지며 공급 세대수의 900%까지 예비입주자를 뽑아 23일 동·호수 배정 및 계약을 이어간다.투기과열지구 및 청약과열지역에 속한 민간택지 분양가상한제 미적용...",
+      "url": "https://www.wikitree.co.kr/articles/1183302",
+      "coverage_count": 2,
+      "pub_ts": 1797298800000,
+      "importance_score": 43.7,
+      "is_major": true
+    },
+    {
       "title": "저축은행 대출·투자 여력 커진다…법인대출 한도 150억원으로",
       "source": "네이버 뉴스",
       "category": "realestate",
       "date": "Wed, 16 Dec 2026",
       "summary": "부동산 프로젝트파이낸싱(PF)과 부동산 업·건설업종 차주에 대해서는 현행 한도를 유지한다. 대형 저축은행의 생산적 금융 공급 여력을 확대하기 위해 유가증권 보유한도를 상향한다. 자기자본 대비 주식 보유한도는...",
       "url": "https://www.tfmedia.co.kr/news/article.html?no=209800",
-      "coverage_count": 18,
+      "coverage_count": 19,
       "pub_ts": 1797381480000,
       "importance_score": 43.4,
       "is_major": true
@@ -346,6 +370,18 @@
       "coverage_count": 6,
       "pub_ts": 1797380820000,
       "importance_score": 42.9,
+      "is_major": true
+    },
+    {
+      "title": "\"실제로 사는 거 맞나요?\"…서울시, 토허제 실거주 조사 강화",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Wed, 16 Dec 2026",
+      "summary": "지난해 10월 15일 부동산 대책으로 서울 전역의 아파트 등이 토허구역에 포함되면서 허가 처리 물량은 약 8만건으로 늘었다. 서울시 자료에 따르면 토지거래허가 건수는 2024년 4398건에서 지난해 2만308건으로 증가했다....",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514643",
+      "coverage_count": 72,
+      "pub_ts": 1797381840000,
+      "importance_score": 42.4,
       "is_major": true
     },
     {
@@ -421,18 +457,6 @@
       "is_major": true
     },
     {
-      "title": "서울 집값 꺾였지만 대기 수요 여전… 토허제 연장에 무게",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Tue, 15 Dec 2026",
-      "summary": "중저가 아파트 가 밀집한 외곽 및 도심 지역은 값이 오르는 '디커플링' 현상도 이어지고 있다. 최근엔 잇단... 저가 아파트 가 많은 외곽 지역은 여전히 집값이 오름세라는 점도 주요 고려 대상이다. 한국부동산원이 발표한...",
-      "url": "https://n.news.naver.com/mnews/article/469/0000971542?sid=101",
-      "coverage_count": 1,
-      "pub_ts": 1797317040000,
-      "importance_score": 41.1,
-      "is_major": false
-    },
-    {
       "title": "10억에 팔린 빌라도 입주권 못 받는다…상도15구역 현금청산 내몰려",
       "source": "네이버 뉴스",
       "category": "realestate",
@@ -451,7 +475,7 @@
       "date": "Wed, 16 Dec 2026",
       "summary": "내년 표준지 공시지가와 표준주택 공시가격은 16일부터 ‘ 부동산 공시가격알리미’와 시·군·구청 민원실에서 열람할 수 있으며, 의견이 있는 경우 내년 1월4일까지 의견서를 부동산 공시가격알리미나, 해당...",
       "url": "https://www.taxtimes.co.kr/news/article.html?no=278275",
-      "coverage_count": 7,
+      "coverage_count": 8,
       "pub_ts": 1797381000000,
       "importance_score": 41.0,
       "is_major": true
@@ -502,6 +526,18 @@
       "coverage_count": 1,
       "pub_ts": 1797368640000,
       "importance_score": 40.1,
+      "is_major": false
+    },
+    {
+      "title": "\"강남에 이런 가격이?\" 수천명 '우르르'…청약 불붙었다",
+      "source": "네이버 뉴스",
+      "category": "realestate",
+      "date": "Tue, 15 Dec 2026",
+      "summary": "서울 강남권에 들어서는 분양가상한제 적용 아파트 '서초 롯데캐슬 아트팰리스'(이하 아트팰리스)가 1순위 청약에서 평균 24.5대 1의 경쟁률을 기록하며 흥행에 성공했다. 15일 한국부동산원 청약홈에 따르면...",
+      "url": "https://n.news.naver.com/mnews/article/215/0001276340?sid=101",
+      "coverage_count": 1,
+      "pub_ts": 1797336840000,
+      "importance_score": 39.2,
       "is_major": false
     },
     {
@@ -589,52 +625,16 @@
       "is_major": false
     },
     {
-      "title": "대우건설, 목동 첫 입성…정비사업 확대와 비주택 육성 나선다",
+      "title": "재건축초과이익환수제의 타당성에 대한 의문과 재검토 필요성",
       "source": "네이버 뉴스",
       "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "특히 지난 12일 시공사로 선정된 목동8단지와 신월시영 아파트 재건축사업의 공사비는 각각 1조1799억원과... 목동8단지에는 하이엔드 주거 브랜드를 적용한 '써밋 디아보 목동'을 제안했고, 신월시영 아파트 에는...",
-      "url": "http://www.lkp.news/news/articleView.html?idxno=87146",
+      "date": "Tue, 15 Dec 2026",
+      "summary": "한남뉴타운 재개발 사업과 같이 막대한 시세 차익이 예상되는 재개발 사업, 또는 리모델링 사업은 적용되지 아니하고, 분양가상한제 , 낮은 비례율로 막대한 추가분담금이 적용되는 (소규모)재건축 사업의 경우에도 막대한...",
+      "url": "https://www.arunews.com/news/articleView.html?idxno=70715",
       "coverage_count": 1,
-      "pub_ts": 1797379440000,
-      "importance_score": 38.1,
+      "pub_ts": 1797297240000,
+      "importance_score": 38.4,
       "is_major": false
-    },
-    {
-      "title": "재건축 조합장들 오늘 청와대 앞 모인다…\"재초환법 폐지하라\"",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "전국의 재건축 조합장들이 16일 오전 10시 서울 종로구 청와대 앞 분수대광장에서 재건축 초과이익환수제(재초환) 폐지를 요구하는 기자회견을 연다. 전국 재건축 정비사업조합연대(전재연) 소속 조합장 3명은 이날...",
-      "url": "https://n.news.naver.com/mnews/article/003/0014385724?sid=101",
-      "coverage_count": 2,
-      "pub_ts": 1797366600000,
-      "importance_score": 38.1,
-      "is_major": true
-    },
-    {
-      "title": "전세 금 3.3억 올려도 시세보다 싼데...\"돈 없다\" 울었다는 세입자",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "전세 계약 만료를 앞두고 보증금을 3억 3000만원 올리겠다고 통보한 후, 계약 연장을 호소하는 세입자 부탁을... 글을 쓴 A씨는 현재 세입자에게 4억 2000만원에 전세 를 내 준 집주인으로, 계약갱신청구권을 사용한 세입자의...",
-      "url": "https://n.news.naver.com/mnews/article/008/0005455946?sid=102",
-      "coverage_count": 2,
-      "pub_ts": 1797380100000,
-      "importance_score": 38.0,
-      "is_major": true
-    },
-    {
-      "title": "\" 트램 차량기지 옥동 건설 계획 철회하라\"",
-      "source": "네이버 뉴스",
-      "category": "realestate",
-      "date": "Wed, 16 Dec 2026",
-      "summary": "교통문화시민연대는 15일 울산시교육청에서 기자회견을 열고 \"울산시는 트램 차량기지 옥동 건설 계획을... 그러면서 \"공사 중에 소음과 진동이 발생하고 대형 공사 차량이 오가며, 완공 뒤에는 트램 이 계속 드나들게 된다...",
-      "url": "https://www.ksilbo.co.kr/news/articleView.html?idxno=1075340",
-      "coverage_count": 6,
-      "pub_ts": 1797347040000,
-      "importance_score": 38.0,
-      "is_major": true
     },
     {
       "title": "[시세] 솔라나(SOL) 금리 부담에 밀렸다…53.80달러 지킬까",
@@ -673,14 +673,14 @@
       "is_major": false
     },
     {
-      "title": "연 4%대 예금 금리 경쟁 불붙었다… 지방은행·저축은행 맞불",
+      "title": "수원 이목지구, 교육·주거 연계 도시개발 추진…공동 주택 2,512세대 공급",
       "source": "네이버 뉴스",
       "category": "economy",
       "date": "Wed, 16 Dec 2026",
-      "summary": "예금 금리 인상은 한국은행의 잇따른 기준금리 인상에 더해 연말 금융회사들의 유동성 확보 경쟁이 겹친 결과다. 올 상반기 증시 고점에 물린 투자금이 은행권으로 본격적으로 돌아오지 않고 있는 가운데...",
-      "url": "https://n.news.naver.com/mnews/article/023/0004015660?sid=101",
+      "summary": "또한 입주자모집공고 시점에 따른 경과규정으로 주택담보대출 비율(LTV)과 스트레스 총부채원리금상환비율(DSR) 등 일부 금융규제 적용에 차이가 있다고 설명했다. 다만 실제 대출 가능 여부와 한도, 전매 제한 및 실거주...",
+      "url": "https://www.eroun.net/news/articleView.html?idxno=99108",
       "coverage_count": 1,
-      "pub_ts": 1797380460000,
+      "pub_ts": 1797381960000,
       "importance_score": 35.2,
       "is_major": false
     }
