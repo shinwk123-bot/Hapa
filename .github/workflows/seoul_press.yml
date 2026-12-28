@@ -1,0 +1,32 @@
+name: Seoul Official Press Releases Update
+
+on:
+  schedule:
+    # 매일 오전 11:00, 오후 4:00 KST (UTC 02:00, 07:00)
+    - cron: '0 2,7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-seoul-press:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch Seoul official press releases
+        run: python3 scripts/fetch_seoul_press.py
+
+      - name: Commit and push seoul_press.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seoul_press.json
+          git diff --cached --quiet || (git commit -m "chore: seoul official press release update" && git pull --rebase origin main && git push)
