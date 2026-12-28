@@ -1687,11 +1687,11 @@
                 <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-indigo-600"></i>
               </a>
 
-              <a href="https://www.seoul.go.kr/news/news_report.do?srchCtgry=465" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/50 p-4 transition">
+              <a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/50 p-4 transition">
                 <div>
                   <span class="inline-block rounded-md bg-violet-200/80 px-2 py-0.5 text-[10px] font-extrabold text-violet-950">보도자료</span>
-                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">서울시 주택 보도자료</h4>
-                  <p class="mt-0.5 text-xs text-slate-600">도시건축공동위원회·신통기획 개최결과와 주택 보도자료 원문</p>
+                  <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">서울시 공식 보도자료</h4>
+                  <p class="mt-0.5 text-xs text-slate-600">서울시 전 분야 공식 보도자료 원문 (도시건축·주택·교통·경제 등)</p>
                 </div>
                 <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-violet-600"></i>
               </a>
@@ -1814,12 +1814,13 @@
         </div>
 
         <div class="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-newscat="all" class="news-cat-btn rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">전체</button>
             <button type="button" data-newscat="realestate" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">부동산</button>
             <button type="button" data-newscat="economy" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">경제·금리</button>
+            <button type="button" data-newscat="press" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">보도자료<span id="news-press-count" class="ml-1 text-[10px] font-extrabold opacity-70"></span></button>
           </div>
-          <div class="flex items-center gap-2">
+          <div id="news-extra-controls" class="flex items-center gap-2">
             <div class="inline-flex shrink-0 rounded-xl bg-slate-100 p-0.5" role="group" aria-label="뉴스 정렬 방식">
               <button type="button" data-newsort="importance" aria-pressed="true" class="news-sort-btn rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-sm">중요도순</button>
               <button type="button" data-newsort="date" aria-pressed="false" class="news-sort-btn rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-500 transition hover:text-slate-700">최신순</button>
@@ -1833,6 +1834,27 @@
       </div>
 
       <div id="news-list-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+
+      <!-- 서울시 공식 보도자료 (전 분야 · 매일 11시·16시 자동 업데이트) -->
+      <div id="seoul-press-panel" class="hidden space-y-3">
+        <div class="card-soft rounded-2xl border-l-4 border-l-indigo-500 px-4 py-3 sm:px-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="text-sm font-extrabold text-slate-900">서울시 공식 보도자료</h3>
+                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">전 분야 · 매일 11시·16시 자동 업데이트</span>
+              </div>
+              <p id="seoul-press-updated" class="mt-1 text-[10.5px] font-semibold text-slate-500">서울시 공식 보도자료를 거르지 않고 모두 모았습니다.</p>
+            </div>
+            <a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[10.5px] font-extrabold text-indigo-700 transition hover:bg-indigo-100">전체 게시판 보기 →</a>
+          </div>
+          <div id="seoul-press-chips" class="no-scrollbar -mx-1 mt-2.5 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5"></div>
+        </div>
+        <div id="seoul-press-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+        <div id="seoul-press-fallback" class="hidden card-soft rounded-2xl p-6 text-center text-xs leading-relaxed text-slate-500">
+          서울시 공식 보도자료를 불러오지 못했습니다. 잠시 후 다시 확인하거나 <a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 underline">서울시 보도자료 게시판</a>에서 봐 주세요.
+        </div>
+      </div>
     </section>
   </main>
 
@@ -2910,6 +2932,13 @@
     let newsKw = '';
     let newsSort = 'importance';
 
+    /* ── 서울시 공식 보도자료 (data/seoul_press.json) ───────────────── */
+    let seoulPressItems = [];
+    let seoulPressLoaded = false;
+    let seoulPressFailed = false;
+    let seoulPressCat = 'all';
+    const SEOUL_PRESS_CAT_ORDER = ['주택', '교통', '경제', '문화', '안전', '환경', '행정', '복지'];
+
     /* 발행 시각(ms). 새 데이터는 pub_ts를 쓰고, 없으면 date 문자열에서 읽는다. */
     function newsPubTs(a) {
       if (a && typeof a.pub_ts === 'number' && isFinite(a.pub_ts) && a.pub_ts > 0) return a.pub_ts;
@@ -2946,8 +2975,156 @@
       return String((a && a.date) || '');
     }
 
+    function seoulPressCatClass(name) {
+      return ({
+        '주택': 'bg-indigo-100 text-indigo-900',
+        '교통': 'bg-blue-100 text-blue-900',
+        '경제': 'bg-emerald-100 text-emerald-900',
+        '문화': 'bg-violet-100 text-violet-900',
+        '안전': 'bg-rose-100 text-rose-900',
+        '환경': 'bg-teal-100 text-teal-900',
+        '행정': 'bg-slate-100 text-slate-700',
+        '복지': 'bg-amber-100 text-amber-900',
+        '기타': 'bg-slate-100 text-slate-600',
+      })[name] || 'bg-slate-100 text-slate-600';
+    }
+
+    function seoulPressCatsOf(item) {
+      if (item && Array.isArray(item.categories) && item.categories.length) return item.categories;
+      return [item && item.category ? item.category : '기타'];
+    }
+
+    function seoulPressDateLabel(value) {
+      const s = String(value || '').trim();
+      const m = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+      return m ? `${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}` : s;
+    }
+
+    function seoulPressUpdatedLabel(value) {
+      const s = String(value || '').trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+      return m ? `${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]} KST` : s;
+    }
+
+    function renderSeoulPressChips() {
+      const box = document.getElementById('seoul-press-chips');
+      if (!box) return;
+      const counts = {};
+      seoulPressItems.forEach((it) => {
+        seoulPressCatsOf(it).forEach((c) => { counts[c] = (counts[c] || 0) + 1; });
+      });
+      const chips = [{ key: 'all', name: '전체', count: seoulPressItems.length }];
+      SEOUL_PRESS_CAT_ORDER.forEach((name) => {
+        if (counts[name]) chips.push({ key: name, name: name, count: counts[name] });
+      });
+      if (counts['기타']) chips.push({ key: '기타', name: '기타', count: counts['기타'] });
+      if (!chips.some((c) => c.key === seoulPressCat)) seoulPressCat = 'all';
+      box.innerHTML = chips.map((c) => {
+        const active = c.key === seoulPressCat;
+        return `<button type="button" data-presscat="${digestEsc(c.key)}" aria-pressed="${active ? 'true' : 'false'}" class="seoul-press-chip shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-extrabold transition ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${digestEsc(c.name)} <span class="tabular-nums opacity-75">${c.count}</span></button>`;
+      }).join('');
+    }
+
+    function renderSeoulPress() {
+      const grid = document.getElementById('seoul-press-grid');
+      const fallback = document.getElementById('seoul-press-fallback');
+      const chipsBox = document.getElementById('seoul-press-chips');
+      if (!grid || !fallback) return;
+      if (!seoulPressLoaded || !seoulPressItems.length) {
+        if (chipsBox) chipsBox.innerHTML = '';
+        if (seoulPressFailed) {
+          grid.classList.add('hidden');
+          grid.innerHTML = '';
+          fallback.classList.remove('hidden');
+        } else {
+          fallback.classList.add('hidden');
+          grid.classList.remove('hidden');
+          grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">서울시 공식 보도자료를 불러오는 중입니다...</div>';
+        }
+        return;
+      }
+      fallback.classList.add('hidden');
+      grid.classList.remove('hidden');
+      renderSeoulPressChips();
+      const list = seoulPressCat === 'all'
+        ? seoulPressItems
+        : seoulPressItems.filter((it) => seoulPressCatsOf(it).includes(seoulPressCat));
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">이 분야의 보도자료가 없습니다.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((it) => {
+        const cats = seoulPressCatsOf(it);
+        const catBadges = cats.map((c) => `<span class="inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${seoulPressCatClass(c)}">${digestEsc(c)}</span>`).join('');
+        const fileBadge = it.has_file ? '<span class="inline-flex shrink-0 items-center rounded-md bg-indigo-50 px-1.5 py-0.5 text-[9.5px] font-extrabold text-indigo-700 ring-1 ring-inset ring-indigo-100">📎 첨부</span>' : '';
+        const fullDate = digestEsc(it.date || '');
+        return `<a href="${digestEsc(it.url || '')}" target="_blank" rel="noopener noreferrer" class="site-chip card-soft flex flex-col justify-between rounded-2xl p-4 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2 text-[11px]">
+              <div class="flex min-w-0 flex-wrap items-center gap-1">${catBadges}${fileBadge}</div>
+              <span class="shrink-0 text-[10px] font-semibold text-slate-400 tabular-nums" title="${fullDate}">${digestEsc(seoulPressDateLabel(it.date))}</span>
+            </div>
+            <h3 class="mt-2 text-sm font-extrabold leading-snug text-slate-900">${digestEsc(it.title || '')}</h3>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2 text-[11px]">
+            <span class="truncate font-semibold text-slate-500">${digestEsc(it.department || '')}</span>
+            <span class="shrink-0 font-bold text-indigo-600">보도자료 보기 →</span>
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    async function tryLoadSeoulPress() {
+      try {
+        const res = await fetch('./data/seoul_press.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-seoul-press-json');
+        const data = await res.json();
+        const list = Array.isArray(data && data.items) ? data.items : [];
+        if (!list.length) throw new Error('empty-seoul-press-json');
+        seoulPressItems = list.slice().sort((a, b) => {
+          const da = String(a.date || ''), db = String(b.date || '');
+          if (da !== db) return db.localeCompare(da);
+          const sa = Number(a.seq_no) || 0, sb = Number(b.seq_no) || 0;
+          if (sa !== sb) return sb - sa;
+          return (Number(b.ntt_no) || 0) - (Number(a.ntt_no) || 0);
+        });
+        seoulPressLoaded = true;
+        seoulPressFailed = false;
+        const countBadge = document.getElementById('news-press-count');
+        if (countBadge) countBadge.textContent = String(seoulPressItems.length);
+        const updEl = document.getElementById('seoul-press-updated');
+        if (updEl) {
+          const upd = seoulPressUpdatedLabel(data.updated_at || '');
+          updEl.textContent = `${upd ? '최근 갱신: ' + upd + ' · ' : ''}서울시 공식 보도자료 ${seoulPressItems.length}건을 거르지 않고 모두 보여줍니다.`;
+        }
+        renderSeoulPress();
+      } catch (_) {
+        seoulPressFailed = true;
+        seoulPressLoaded = false;
+        seoulPressItems = [];
+        renderSeoulPress();
+      }
+    }
+
+    const seoulPressChipsBox = document.getElementById('seoul-press-chips');
+    if (seoulPressChipsBox) {
+      seoulPressChipsBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-presscat]');
+        if (!btn) return;
+        seoulPressCat = btn.getAttribute('data-presscat') || 'all';
+        renderSeoulPress();
+      });
+    }
+
     function renderNews() {
       const grid = document.getElementById('news-list-grid');
+      const pressPanel = document.getElementById('seoul-press-panel');
+      const extraControls = document.getElementById('news-extra-controls');
+      const isPress = newsCat === 'press';
+      if (grid) grid.classList.toggle('hidden', isPress);
+      if (pressPanel) pressPanel.classList.toggle('hidden', !isPress);
+      if (extraControls) extraControls.classList.toggle('hidden', isPress);
+      if (isPress) { renderSeoulPress(); return; }
       const filtered = sortedNews().filter((a) => {
         if (newsCat !== 'all' && a.category !== newsCat) return false;
         if (newsKw && !a.title.toLowerCase().includes(newsKw) && !(a.summary || '').toLowerCase().includes(newsKw)) return false;
@@ -5205,6 +5382,7 @@
       renderNews();
       renderNewsDigest(null, newsArticles, '');
       tryLoadDailyNews(false);
+      tryLoadSeoulPress();
       cmpInit();
     });
   </script>
