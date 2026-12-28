@@ -3193,6 +3193,8 @@
     document.querySelectorAll('.news-cat-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         newsCat = btn.dataset.newscat;
+        // 보도자료 탭에 들어오면 항상 전체 50건부터 보여준다.
+        if (newsCat === 'press') seoulPressCat = 'all';
         document.querySelectorAll('.news-cat-btn').forEach((b) => {
           const active = b.dataset.newscat === newsCat;
           b.className = active
