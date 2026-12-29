@@ -1,9 +1,139 @@
 {
-  "updated_at": "2026-12-28T18:03:51+09:00",
+  "updated_at": "2026-12-29T12:54:58+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473024,
+      "seq_no": 64870,
+      "title": "혼인지원금 100만원부터 40·50대 낀세대 연금까지… 2027년 달라지는 서울생활",
+      "has_file": true,
+      "department": "기획담당관",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473024",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473023,
+      "seq_no": 64869,
+      "title": "서울시민 주거면적 넓어지고 주택만족도 5년 내 최고…청년·신혼부부 개선 뚜렷",
+      "has_file": true,
+      "department": "부동산정책개발센터",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473023",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473020,
+      "seq_no": 64868,
+      "title": "서울시, AI·디지털트윈 시대 이끌 공간정보 청년인재 키운다",
+      "has_file": true,
+      "department": "공간정보과",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473020",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473018,
+      "seq_no": 64867,
+      "title": "서울시, 57년 된 가산동 노후공장 '마리오 게임뮤지엄'으로 재탄생",
+      "has_file": true,
+      "department": "도시계획과",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473018",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473017,
+      "seq_no": 64866,
+      "title": "(엠바고10시)(석간) 서울시, '한양의 수도성곽' 세계유산 등재… 주민 권익 보호가 전제돼야",
+      "has_file": true,
+      "department": "문화유산과",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473017",
+      "category": "기타",
+      "categories": [
+        "기타"
+      ]
+    },
+    {
+      "ntt_no": 473015,
+      "seq_no": 64865,
+      "title": "(석간) 서울시 중장년취업사관학교 출범 첫해 3만 3천 명 참여…일자리 연계 두 배로",
+      "has_file": true,
+      "department": "서울시50플러스재단",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473015",
+      "category": "기타",
+      "categories": [
+        "기타"
+      ]
+    },
+    {
+      "ntt_no": 473014,
+      "seq_no": 64864,
+      "title": "(석간) 서울시, 폐 치안센터 자리에‘별장길 골목정원’주민 쉼터 조성",
+      "has_file": true,
+      "department": "미래공간담당관",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473014",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473013,
+      "seq_no": 64863,
+      "title": "(석간) 행정서비스 장애 발생하면 영향 범위 한눈에… 서울시, 신속 대응체계 가동",
+      "has_file": true,
+      "department": "정보시스템과",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473013",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473027,
+      "seq_no": 64862,
+      "title": "(자료제공)서울시장 사후동정 - 오세훈 시장, 28일(월) 2026년 서울시 체육인의 밤 참석",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2026-12-28",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473027",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473021,
+      "seq_no": 64861,
+      "title": "(자료제공) 서울시, 서부선 재공고에도 민간 참여없어…재정으로 전환해 추진",
+      "has_file": true,
+      "department": "교통정책과",
+      "date": "2026-12-28",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473021",
+      "category": "교통",
+      "categories": [
+        "교통"
+      ]
+    },
     {
       "ntt_no": 472990,
       "seq_no": 64860,
@@ -519,136 +649,6 @@
       "department": "농수산유통과",
       "date": "2026-12-24",
       "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472844",
-      "category": "경제",
-      "categories": [
-        "경제"
-      ]
-    },
-    {
-      "ntt_no": 472843,
-      "seq_no": 64820,
-      "title": "(엠바고10시)(석간) 제22차 도시건축공동위원회 개최결과",
-      "has_file": true,
-      "department": "도시관리과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472843",
-      "category": "주택",
-      "categories": [
-        "주택"
-      ]
-    },
-    {
-      "ntt_no": 472818,
-      "seq_no": 64819,
-      "title": "(자료제공) 서울시, ’27년 상반기 4급 이상 간부 전보 시행",
-      "has_file": true,
-      "department": "인사과",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472818",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472816,
-      "seq_no": 64818,
-      "title": "서울시, 건설공사장 동영상 기록관리 우수사례 발표 및 시장표창 수여식 개최",
-      "has_file": true,
-      "department": "지역건축안전센터",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472816",
-      "category": "주택",
-      "categories": [
-        "주택"
-      ]
-    },
-    {
-      "ntt_no": 472796,
-      "seq_no": 64817,
-      "title": "(엠바고10시)(석간) 서울시, 내년 통합돌봄 예산 162% 늘린다… 25개 자치구 돌봄 격차 해소",
-      "has_file": true,
-      "department": "통합돌봄과",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472796",
-      "category": "복지",
-      "categories": [
-        "복지"
-      ]
-    },
-    {
-      "ntt_no": 472778,
-      "seq_no": 64816,
-      "title": "더 활기 띤 서울의 밤… 한강·DDP 등 야간 명소 지하철 이용 증가율 전체의 2.6배",
-      "has_file": true,
-      "department": "서울교통공사",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472778",
-      "category": "교통",
-      "categories": [
-        "교통"
-      ]
-    },
-    {
-      "ntt_no": 472777,
-      "seq_no": 64815,
-      "title": "한강 드론라이트쇼, 시민이 뽑은 '2026년 가장 큰 행복을 준 정책'",
-      "has_file": true,
-      "department": "홍보담당관",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472777",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472776,
-      "seq_no": 64814,
-      "title": "서울윈터페스티벌 개막 후 광화문·청계천 야간 매출 19.1%, 생활인구 39.1% 늘었다",
-      "has_file": true,
-      "department": "문화정책과",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472776",
-      "category": "문화",
-      "categories": [
-        "문화"
-      ]
-    },
-    {
-      "ntt_no": 472775,
-      "seq_no": 64813,
-      "title": "(엠바고12시) AI가 위기 감지, 드론이 구명튜브 투하… 서울시, 반포대교서 한강 구조체계 시연",
-      "has_file": true,
-      "department": "미래한강본부",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472775",
-      "category": "환경",
-      "categories": [
-        "환경"
-      ]
-    },
-    {
-      "ntt_no": 472774,
-      "seq_no": 64812,
-      "title": "서울시 홍보대사와 어린이 가족이 함께한 ‘산타요정들의 나눔대작전’ 결실 성탄절 앞두고 모은 1,800만 원 중증장애 어린이 치료·재활 지원",
-      "has_file": true,
-      "department": "홍보담당관",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472774",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472768,
-      "seq_no": 64811,
-      "title": "실무경험 쌓고 AI 배우고…서울시, 내년 '매력일자리' 3800명 선발",
-      "has_file": true,
-      "department": "일자리정책과",
-      "date": "2026-12-23",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472768",
       "category": "경제",
       "categories": [
         "경제"
