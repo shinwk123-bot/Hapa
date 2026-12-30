@@ -1,9 +1,139 @@
 {
-  "updated_at": "2026-12-29T17:03:20+09:00",
+  "updated_at": "2026-12-30T11:43:12+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473099,
+      "seq_no": 64880,
+      "title": "(자료제공) 서울시 소방재난본부, 소방준감·소방정 인사발령",
+      "has_file": true,
+      "department": "소방재난본부",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473099",
+      "category": "안전",
+      "categories": [
+        "안전"
+      ]
+    },
+    {
+      "ntt_no": 473079,
+      "seq_no": 64879,
+      "title": "공공기관 153곳 옮겨도 수도권 집중 못 막았다… 서울연구원 174곳 추가 이전 실효성 따져야",
+      "has_file": true,
+      "department": "서울연구원",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473079",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473078,
+      "seq_no": 64878,
+      "title": "서울시, ''AI가 흉내 낼 수 없는 비인지역량 평가한다''… 공정채용을 위한 '14대 혁신대책' 마련",
+      "has_file": true,
+      "department": "인사과",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473078",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473077,
+      "seq_no": 64877,
+      "title": "서울형 타임스퀘어에 뜬 '해치×쥬만지 오픈월드', 새해 첫 '서울의 밤' 밝힌다",
+      "has_file": true,
+      "department": "서울브랜드담당관",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473077",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473076,
+      "seq_no": 64876,
+      "title": "일상에 즐거움이 톡톡! 「서울플래너 2027」, 감성 굿즈로 재탄생",
+      "has_file": true,
+      "department": "총무과",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473076",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473075,
+      "seq_no": 64875,
+      "title": "(석간) 서울시, 민간 도심복합개발사업 운영기준 마련… 주거중심형 세부기준 담아",
+      "has_file": true,
+      "department": "공공주택과",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473075",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473074,
+      "seq_no": 64874,
+      "title": "(석간) 서울시 '외로움안녕120' 상담 10만 건 돌파… 응답자 94.4% 외로움 줄었다",
+      "has_file": true,
+      "department": "서울시복지재단",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473074",
+      "category": "기타",
+      "categories": [
+        "기타"
+      ]
+    },
+    {
+      "ntt_no": 473073,
+      "seq_no": 64873,
+      "title": "(석간) 서울시·천주교 서울대교구, '2027 서울 세계청년대회' 특별전 개최 협력",
+      "has_file": true,
+      "department": "서울공예박물관",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473073",
+      "category": "문화",
+      "categories": [
+        "문화"
+      ]
+    },
+    {
+      "ntt_no": 473072,
+      "seq_no": 64872,
+      "title": "(석간) 서울역사박물관, 대표 유물 웹서비스 ‘서울역사컬렉션’ 오픈",
+      "has_file": true,
+      "department": "서울역사박물관",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473072",
+      "category": "문화",
+      "categories": [
+        "문화"
+      ]
+    },
+    {
+      "ntt_no": 473084,
+      "seq_no": 64871,
+      "title": "(자료제공) 서울시장 사후동정 - 오세훈 시장, 29일(화) 명동관광특구 현장 방문 및 관광정책 간담회 참석",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2026-12-29",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473084",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
     {
       "ntt_no": 473024,
       "seq_no": 64870,
@@ -522,136 +652,6 @@
       "category": "문화",
       "categories": [
         "문화"
-      ]
-    },
-    {
-      "ntt_no": 472855,
-      "seq_no": 64830,
-      "title": "새해 종 울릴 올해를 빛낸 이웃…서울시, 제야의 종 타종인사 12인 발표",
-      "has_file": true,
-      "department": "문화유산과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472855",
-      "category": "기타",
-      "categories": [
-        "기타"
-      ]
-    },
-    {
-      "ntt_no": 472854,
-      "seq_no": 64829,
-      "title": "서울시, 원산지 거짓표시 등 김장재료 불법 유통 적발…형사입건 등 엄정 조치",
-      "has_file": true,
-      "department": "안전수사과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472854",
-      "category": "안전",
-      "categories": [
-        "안전"
-      ]
-    },
-    {
-      "ntt_no": 472853,
-      "seq_no": 64828,
-      "title": "예술로 마음을 잇다… 서울시복지재단·서울문화재단, ‘외로움 없는 서울’만들기 맞손",
-      "has_file": true,
-      "department": "서울시복지재단",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472853",
-      "category": "기타",
-      "categories": [
-        "기타"
-      ]
-    },
-    {
-      "ntt_no": 472851,
-      "seq_no": 64827,
-      "title": "서울시설공단, 근로자 휴게시설 표준모델 마련해 시공사 지원",
-      "has_file": true,
-      "department": "서울시설공단",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472851",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472850,
-      "seq_no": 64826,
-      "title": "(자료제공) 서울시, 청년 AI 성장권 일정 2주 앞당긴다…14(월)부터 모든 청년 신청 가능",
-      "has_file": true,
-      "department": "청년정책담당관",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472850",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472849,
-      "seq_no": 64825,
-      "title": "(석간) 성탄절 한파, 거리부터 집 안까지…서울시, 취약계층 보호 강화",
-      "has_file": true,
-      "department": "복지정책과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472849",
-      "category": "복지",
-      "categories": [
-        "복지"
-      ]
-    },
-    {
-      "ntt_no": 472848,
-      "seq_no": 64824,
-      "title": "(석간) 서울시, 서소문로 우선 정비… 1년 교통분석 후 고가 재설치 여부 결정",
-      "has_file": true,
-      "department": "도로계획과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472848",
-      "category": "안전",
-      "categories": [
-        "안전"
-      ]
-    },
-    {
-      "ntt_no": 472847,
-      "seq_no": 64823,
-      "title": "(석간) 서울 도심이 무대로…‘2026 서울거리공연 구석구석 라이브’에 13만여 명 발길",
-      "has_file": true,
-      "department": "문화정책과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472847",
-      "category": "문화",
-      "categories": [
-        "문화"
-      ]
-    },
-    {
-      "ntt_no": 472846,
-      "seq_no": 64822,
-      "title": "(엠바고10시30분)(석간) 서울시, 자치구 곳곳의 약자동행 성과 한자리에…우수사례 공유·확산",
-      "has_file": true,
-      "department": "약자동행담당관",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472846",
-      "category": "행정",
-      "categories": [
-        "행정"
-      ]
-    },
-    {
-      "ntt_no": 472844,
-      "seq_no": 64821,
-      "title": "(석간) 서울 도시농업 배우러 도쿄도 왔다…서울 우수사례 벤치마킹",
-      "has_file": true,
-      "department": "농수산유통과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472844",
-      "category": "경제",
-      "categories": [
-        "경제"
       ]
     }
   ]
