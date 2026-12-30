@@ -1,9 +1,61 @@
 {
-  "updated_at": "2026-12-30T11:43:12+09:00",
+  "updated_at": "2026-12-30T16:58:40+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473130,
+      "seq_no": 64884,
+      "title": "(자료제공) 서울시장 사후동정 - 오세훈 시장 30일(수) 서울아레나 개관 대비 창동차량기지 방문",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473130",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473123,
+      "seq_no": 64883,
+      "title": "(엠바고14시30분) 서울시, 국내 첫 영구임대 하계5단지 전국 최초 재정비 착공… '살고 싶은 임대주택' 시대 연다",
+      "has_file": true,
+      "department": "공공주택과",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473123",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473121,
+      "seq_no": 64882,
+      "title": "(엠바고11시30분) 평생 갈고닦은 기술, 이제는 다음 세대로…서울시, '서울 명장' 5인 선정",
+      "has_file": true,
+      "department": "뷰티패션산업과",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473121",
+      "category": "경제",
+      "categories": [
+        "경제"
+      ]
+    },
+    {
+      "ntt_no": 473113,
+      "seq_no": 64881,
+      "title": "(자료제공) 서울시, 2026년 시정 결산… '서울의 7개 결정적 순간' 발표",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2026-12-30",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473113",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
     {
       "ntt_no": 473099,
       "seq_no": 64880,
@@ -600,58 +652,6 @@
       "category": "행정",
       "categories": [
         "행정"
-      ]
-    },
-    {
-      "ntt_no": 472886,
-      "seq_no": 64834,
-      "title": "(자료제공) 성탄절 연휴 영하 13도 강추위 예보… 오 시장, 취약계층 보호·시민 안전관리 철저 지시",
-      "has_file": true,
-      "department": "재난안전예방과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472886",
-      "category": "안전",
-      "categories": [
-        "안전"
-      ]
-    },
-    {
-      "ntt_no": 472879,
-      "seq_no": 64833,
-      "title": "(엠바고10시)(석간) '크리스마스까지 3만 호' 시민 약속 지켰다…서울시, 올해 정비사업 3만 1,188호 착공",
-      "has_file": true,
-      "department": "주거정비과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472879",
-      "category": "주택",
-      "categories": [
-        "주택"
-      ]
-    },
-    {
-      "ntt_no": 472863,
-      "seq_no": 64832,
-      "title": "(자료제공) 오세훈 시장, 한강변 옥외전광판 빛공해… 시민 피해 방지 대책 마련 지시",
-      "has_file": true,
-      "department": "도시경관담당관",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472863",
-      "category": "문화",
-      "categories": [
-        "문화"
-      ]
-    },
-    {
-      "ntt_no": 472856,
-      "seq_no": 64831,
-      "title": "크리스마스 연휴, 서울에서 즐기세요… 빛 축제부터 산타마을·한강 크리스마스 마켓까지",
-      "has_file": true,
-      "department": "관광정책과",
-      "date": "2026-12-24",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472856",
-      "category": "문화",
-      "categories": [
-        "문화"
       ]
     }
   ]
