@@ -1,9 +1,22 @@
 {
-  "updated_at": "2026-12-31T11:42:23+09:00",
+  "updated_at": "2026-12-31T17:01:06+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473202,
+      "seq_no": 64897,
+      "title": "(자료제공) 새해 첫날 영하 14도 …서울시, 신년 한파에 안전관리·취약계층 보호 총력",
+      "has_file": true,
+      "department": "재난안전예방과",
+      "date": "2026-12-31",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473202",
+      "category": "안전",
+      "categories": [
+        "안전"
+      ]
+    },
     {
       "ntt_no": 473183,
       "seq_no": 64896,
@@ -636,19 +649,6 @@
       "department": "스마트건강과",
       "date": "2026-12-27",
       "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472924",
-      "category": "복지",
-      "categories": [
-        "복지"
-      ]
-    },
-    {
-      "ntt_no": 472923,
-      "seq_no": 64847,
-      "title": "서울시 노인복지관 우수사례 19건 중 8건이 ‘관계회복’…외로움 덜고 이웃 잇는다",
-      "has_file": true,
-      "department": "고령사회대응과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472923",
       "category": "복지",
       "categories": [
         "복지"
