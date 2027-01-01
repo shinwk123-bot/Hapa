@@ -1,9 +1,87 @@
 {
-  "updated_at": "2026-12-31T17:01:06+09:00",
+  "updated_at": "2027-01-01T11:45:00+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473265,
+      "seq_no": 64903,
+      "title": "(보도참고자료) 서울시 한파 일일상황보고(12.31.~01.01. 야간)",
+      "has_file": true,
+      "department": "재난안전예방과",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473265",
+      "category": "안전",
+      "categories": [
+        "안전"
+      ]
+    },
+    {
+      "ntt_no": 473263,
+      "seq_no": 64902,
+      "title": "(자료제공)서울시장 사후동정 - 오세훈 시장, 1일(금) 정미년(丁未年) 새해 맞아 국립서울현충원 참배",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473263",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
+    {
+      "ntt_no": 473250,
+      "seq_no": 64901,
+      "title": "서울시 모아센터, 우리 동네 화재 안전 살핀다…소화기 비치·근무자 교육",
+      "has_file": true,
+      "department": "모아주택과",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473250",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
+    {
+      "ntt_no": 473249,
+      "seq_no": 64900,
+      "title": "에스컬레이터 넘어지는 어르신 온몸으로 받으며 연쇄사고 막아…2026 지하철 의인 15명 선정",
+      "has_file": true,
+      "department": "서울교통공사",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473249",
+      "category": "교통",
+      "categories": [
+        "교통"
+      ]
+    },
+    {
+      "ntt_no": 473258,
+      "seq_no": 64899,
+      "title": "(자료제공) 서울시장 사후동정 - 오세훈 시장 31일(목) 2026 서울콘-크리에이티브포스 어워즈 참석",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2026-12-31",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473258",
+      "category": "기타",
+      "categories": [
+        "기타"
+      ]
+    },
+    {
+      "ntt_no": 473253,
+      "seq_no": 64898,
+      "title": "(자료제공) 서울시 전월세 안정, 끊임없는 공급이 답… 4대 대책 가동, 정부정책 전환 촉구",
+      "has_file": true,
+      "department": "주택정책과",
+      "date": "2026-12-31",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473253",
+      "category": "주택",
+      "categories": [
+        "주택"
+      ]
+    },
     {
       "ntt_no": 473202,
       "seq_no": 64897,
@@ -574,84 +652,6 @@
       "category": "주택",
       "categories": [
         "주택"
-      ]
-    },
-    {
-      "ntt_no": 472927,
-      "seq_no": 64853,
-      "title": "(석간) ''지진이 발생한 화성 기지를 복구하라''…서울시립과학관서 즐기는 과학 방탈출",
-      "has_file": true,
-      "department": "서울시립과학관",
-      "date": "2026-12-28",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472927",
-      "category": "경제",
-      "categories": [
-        "경제"
-      ]
-    },
-    {
-      "ntt_no": 472951,
-      "seq_no": 64852,
-      "title": "(자료제공) 서울시, 27일(일)~28일(월) 2~7㎝ 눈 예보에 제설 비상근무 1단계… 상황실 가동",
-      "has_file": true,
-      "department": "도로관리과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472951",
-      "category": "안전",
-      "categories": [
-        "안전"
-      ]
-    },
-    {
-      "ntt_no": 472950,
-      "seq_no": 64851,
-      "title": "(보도참고자료) 서울시 한파 일일상황보고(12.26~27. 야간)",
-      "has_file": true,
-      "department": "재난안전예방과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472950",
-      "category": "안전",
-      "categories": [
-        "안전"
-      ]
-    },
-    {
-      "ntt_no": 472926,
-      "seq_no": 64850,
-      "title": "2027년 붉은 양의 해 뜬다…서울시, 보신각 '제야의 종' 타종행사 개최",
-      "has_file": true,
-      "department": "문화유산과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472926",
-      "category": "기타",
-      "categories": [
-        "기타"
-      ]
-    },
-    {
-      "ntt_no": 472925,
-      "seq_no": 64849,
-      "title": "서울시, 자율주행택시 호출 플랫폼 확대…\"셔클·카카오T·티머니GO로 골라 부르세요\"",
-      "has_file": true,
-      "department": "미래첨단교통과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472925",
-      "category": "교통",
-      "categories": [
-        "교통"
-      ]
-    },
-    {
-      "ntt_no": 472924,
-      "seq_no": 64848,
-      "title": "참여자 60% 공복혈당 감소…손목닥터9988 혈당캐치 효과 확인",
-      "has_file": true,
-      "department": "스마트건강과",
-      "date": "2026-12-27",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472924",
-      "category": "복지",
-      "categories": [
-        "복지"
       ]
     }
   ]
