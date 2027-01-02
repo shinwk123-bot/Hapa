@@ -1866,7 +1866,11 @@
                 <h3 class="text-sm font-extrabold text-slate-900">정부·기관 보도자료</h3>
                 <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">국토부·금융위·재정경제부·LH·SH·HUG · 매일 11:10·16:10 자동 업데이트</span>
               </div>
-              <p id="gov-press-updated" class="mt-1 text-[10.5px] font-semibold text-slate-500">부동산·주택·전세·임대·재건축·재개발·규제·대출·보증·취득세·양도세·종부세·공시가격·경매·공매·청약·공급·GTX·지하철 등 교통 키워드가 제목에 있는 자료만 모았습니다.</p>
+              <p id="gov-press-updated" class="mt-1 text-[10.5px] font-semibold text-slate-500">6개 기관 보도자료를 모두 수집해, 키워드만 보거나 전체 보기로 전환할 수 있습니다.</p>
+            </div>
+            <div class="inline-flex shrink-0 rounded-xl bg-slate-100 p-0.5" role="group" aria-label="정부·기관 보도자료 표시 범위">
+              <button type="button" data-govmode="matched" aria-pressed="true" class="gov-mode-btn rounded-lg bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow-sm transition">키워드만 <span id="gov-mode-matched-cnt" class="tabular-nums opacity-70"></span></button>
+              <button type="button" data-govmode="all" aria-pressed="false" class="gov-mode-btn rounded-lg px-2.5 py-1 text-[11px] font-extrabold text-slate-500 transition hover:text-slate-800">전체 보기 <span id="gov-mode-all-cnt" class="tabular-nums opacity-70"></span></button>
             </div>
           </div>
           <div id="gov-press-chips" class="no-scrollbar -mx-1 mt-2.5 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5"></div>
@@ -3142,6 +3146,39 @@
     let govPressLoaded = false;
     let govPressFailed = false;
     let govPressSource = 'all';
+    let govPressMode = 'matched'; // 'matched' (키워드만) | 'all' (전체 보기)
+    let govPressUpdatedAt = '';
+    function isGovPressMatched(it) {
+      return Boolean((it && it.matched === true) || (it && Array.isArray(it.keywords) && it.keywords.length > 0));
+    }
+    function govPressModeItems() {
+      return govPressMode === 'matched' ? govPressItems.filter(isGovPressMatched) : govPressItems;
+    }
+    function updateGovPressMeta() {
+      const matchedTotal = govPressItems.filter(isGovPressMatched).length;
+      const allTotal = govPressItems.length;
+      const mEl = document.getElementById('gov-mode-matched-cnt');
+      const aEl = document.getElementById('gov-mode-all-cnt');
+      if (mEl) mEl.textContent = allTotal ? String(matchedTotal) : '';
+      if (aEl) aEl.textContent = allTotal ? String(allTotal) : '';
+      const countBadge = document.getElementById('news-govpress-count');
+      if (countBadge) countBadge.textContent = allTotal ? String(govPressMode === 'matched' ? matchedTotal : allTotal) : '';
+      document.querySelectorAll('.gov-mode-btn').forEach((b) => {
+        const active = b.getAttribute('data-govmode') === govPressMode;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.className = active
+          ? 'gov-mode-btn rounded-lg bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow-sm transition'
+          : 'gov-mode-btn rounded-lg px-2.5 py-1 text-[11px] font-extrabold text-slate-500 transition hover:text-slate-800';
+      });
+      const updEl = document.getElementById('gov-press-updated');
+      if (updEl && allTotal) {
+        const upd = seoulPressUpdatedLabel(govPressUpdatedAt || '');
+        const scopeTxt = govPressMode === 'matched'
+          ? `키워드 일치 ${matchedTotal}건 표시 중 (전체 ${allTotal}건)`
+          : `전체 ${allTotal}건 표시 중 (키워드 일치 ${matchedTotal}건 · 필터 없음)`;
+        updEl.textContent = `${upd ? '최근 갱신: ' + upd + ' · ' : ''}${scopeTxt}`;
+      }
+    }
     const GOV_PRESS_SOURCE_ORDER = [
       ['molit', '국토교통부'], ['fsc', '금융위원회'], ['mofe', '재정경제부'],
       ['lh', 'LH'], ['sh', 'SH'], ['hug', 'HUG'],
@@ -3158,9 +3195,10 @@
     function renderGovPressChips() {
       const box = document.getElementById('gov-press-chips');
       if (!box) return;
+      const base = govPressModeItems();
       const counts = {};
-      govPressItems.forEach((it) => { counts[it.source] = (counts[it.source] || 0) + 1; });
-      const chips = [{ key: 'all', name: '전체', count: govPressItems.length }];
+      base.forEach((it) => { counts[it.source] = (counts[it.source] || 0) + 1; });
+      const chips = [{ key: 'all', name: '전체', count: base.length }];
       GOV_PRESS_SOURCE_ORDER.forEach(([key, name]) => {
         if (counts[key]) chips.push({ key: key, name: name, count: counts[key] });
       });
@@ -3191,10 +3229,12 @@
       }
       fallback.classList.add('hidden');
       grid.classList.remove('hidden');
+      updateGovPressMeta();
       renderGovPressChips();
+      const base = govPressModeItems();
       const list = govPressSource === 'all'
-        ? govPressItems
-        : govPressItems.filter((it) => it.source === govPressSource);
+        ? base
+        : base.filter((it) => it.source === govPressSource);
       if (!list.length) {
         grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">이 기관의 보도자료가 없습니다.</div>';
         return;
@@ -3232,13 +3272,8 @@
           String(b.date || '').localeCompare(String(a.date || '')));
         govPressLoaded = true;
         govPressFailed = false;
-        const countBadge = document.getElementById('news-govpress-count');
-        if (countBadge) countBadge.textContent = String(govPressItems.length);
-        const updEl = document.getElementById('gov-press-updated');
-        if (updEl) {
-          const upd = seoulPressUpdatedLabel(data.updated_at || '');
-          updEl.textContent = `${upd ? '최근 갱신: ' + upd + ' · ' : ''}키워드(부동산·주택·전세·임대·재건축·재개발·규제·대출·보증·취득세·양도세·종부세·공시가격·경매·공매·청약·공급·GTX·지하철 등 교통)에 맞는 정부·기관 보도자료 ${govPressItems.length}건입니다.`;
-        }
+        govPressUpdatedAt = data.updated_at || '';
+        updateGovPressMeta();
         renderGovPress();
       } catch (_) {
         govPressFailed = true;
@@ -3257,6 +3292,12 @@
         renderGovPress();
       });
     }
+    document.querySelectorAll('.gov-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        govPressMode = btn.getAttribute('data-govmode') || 'matched';
+        renderGovPress();
+      });
+    });
 
     function renderNews() {
       const grid = document.getElementById('news-list-grid');

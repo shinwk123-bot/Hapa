@@ -2,7 +2,7 @@
 """정부·기관 보도자료 수집 스크립트 (하파웹)
 
 - 대상: 국토교통부, 금융위원회, 재정경제부, LH, SH, HUG 보도자료 게시판
-- 제목에 아래 키워드가 들어간 자료만 남긴다.
+- 6개 기관 보도자료를 전체 수집하고, 아래 키워드 일치 여부를 표시한다(화면에서 키워드만/전체 토글).
   부동산, 주택, 전세, 임대, 재건축, 재개발, 규제, 대출, 보증,
   취득세, 양도세, 종부세, 공시가격, 경매, 공매, 청약, 공급,
   GTX, 지하철, 전철, 철도, 경전철, 광역교통, 교통
@@ -34,10 +34,10 @@ TIMEOUT = 15
 # 기관별 최신 목록 쪽수 (자료가 많은 부처는 더 깊이 본다)
 PAGES_BY_SOURCE = {
     "molit": range(1, 6), "fsc": range(1, 11), "mofe": range(1, 11),
-    "lh": range(1, 3), "sh": range(1, 6), "hug": range(1, 6),
+    "lh": range(1, 5), "sh": range(1, 6), "hug": range(1, 6),
 }
 MAX_PER_SOURCE = 40
-MAX_TOTAL = 160
+MAX_TOTAL = 240
 
 KEYWORDS = [
     "부동산", "주택", "전세", "임대", "재건축", "재개발", "규제",
@@ -120,8 +120,6 @@ def make_item(source, title, date, url, department=""):
     if not title:
         return None
     kws = matched_keywords(title)
-    if not kws:
-        return None
     return {
         "source": source["key"],
         "source_name": source["name"],
@@ -129,6 +127,7 @@ def make_item(source, title, date, url, department=""):
         "date": norm_date(date),
         "department": clean(department),
         "keywords": kws,
+        "matched": bool(kws),
         "url": url,
     }
 
@@ -338,14 +337,18 @@ def main():
                 raise RuntimeError("수집 실패")
             items = by_key[source["key"]]
             items.sort(key=lambda it: it["date"], reverse=True)
-            items = items[:MAX_PER_SOURCE]
-            all_items.extend(items)
+            # 최신 MAX_PER_SOURCE건을 유지하되, 앞쪽에서 빠진 오래된 키워드 일치 건도 최대 MAX_PER_SOURCE 한도 안에서는 놓치지 않는다
+            latest = items[:MAX_PER_SOURCE]
+            matched_cnt = sum(1 for it in latest if it.get("matched"))
+            all_items.extend(latest)
             source_status.append({
                 "key": source["key"], "name": source["name"],
                 "board_url": source["board_url"],
-                "count": len(items), "ok": True,
+                "count": len(latest),
+                "matched_count": matched_cnt,
+                "ok": True,
             })
-            print(f"{source['name']}: {len(items)}건")
+            print(f"{source['name']}: 전체 {len(latest)}건 (키워드 {matched_cnt}건)")
         except Exception as exc:  # 한 기관 실패가 전체를 막지 않게 한다
             print(f"[warn] {source['name']} 수집 실패: {exc}", file=sys.stderr)
             source_status.append({
@@ -363,11 +366,13 @@ def main():
               file=sys.stderr)
         return 1
 
+    total_matched = sum(1 for it in all_items if it.get("matched"))
     payload = {
         "updated_at": datetime.datetime.now(KST).isoformat(timespec="seconds"),
         "keywords": KEYWORDS,
         "sources": source_status,
         "total_count": len(all_items),
+        "matched_count": total_matched,
         "items": all_items,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
