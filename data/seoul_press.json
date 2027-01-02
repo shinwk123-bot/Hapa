@@ -1,9 +1,48 @@
 {
-  "updated_at": "2027-01-01T17:05:46+09:00",
+  "updated_at": "2027-01-02T11:38:52+09:00",
   "source_url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158",
   "category": "전체",
   "total_count": 50,
   "items": [
+    {
+      "ntt_no": 473278,
+      "seq_no": 64906,
+      "title": "(보도참고자료) 서울시 한파 일일상황보고(01.01.~01.02. 야간)",
+      "has_file": true,
+      "department": "재난안전예방과",
+      "date": "2027-01-02",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473278",
+      "category": "안전",
+      "categories": [
+        "안전"
+      ]
+    },
+    {
+      "ntt_no": 473275,
+      "seq_no": 64905,
+      "title": "(보도참고자료) 서울시 한파 일일상황보고(01.01. 주간)",
+      "has_file": true,
+      "department": "재난안전예방과",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473275",
+      "category": "안전",
+      "categories": [
+        "안전"
+      ]
+    },
+    {
+      "ntt_no": 473273,
+      "seq_no": 64904,
+      "title": "(자료제공)서울시장 사후동정 - 오세훈 시장. 1일(금) - 동행식당 사장님 및 쪽방주민 새해 동행밥상 참석",
+      "has_file": true,
+      "department": "언론담당관",
+      "date": "2027-01-01",
+      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=473273",
+      "category": "행정",
+      "categories": [
+        "행정"
+      ]
+    },
     {
       "ntt_no": 473265,
       "seq_no": 64903,
@@ -613,45 +652,6 @@
       "category": "문화",
       "categories": [
         "문화"
-      ]
-    },
-    {
-      "ntt_no": 472930,
-      "seq_no": 64856,
-      "title": "움직임 없자 방문해 119 신고…서울시, 스마트돌봄 9개 구 실증",
-      "has_file": true,
-      "department": "통합돌봄과",
-      "date": "2026-12-28",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472930",
-      "category": "복지",
-      "categories": [
-        "복지"
-      ]
-    },
-    {
-      "ntt_no": 472929,
-      "seq_no": 64855,
-      "title": "우리동네 아파트부터 오피스텔까지 공급·가격 한눈에… 서울시, 주택정보 7종 확대",
-      "has_file": true,
-      "department": "부동산정책개발센터",
-      "date": "2026-12-28",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472929",
-      "category": "주택",
-      "categories": [
-        "주택"
-      ]
-    },
-    {
-      "ntt_no": 472928,
-      "seq_no": 64854,
-      "title": "(석간) 서울시, '김포공항 고도제한' 항공안전·지역발전 조화 방안 찾는다",
-      "has_file": true,
-      "department": "도시계획과",
-      "date": "2026-12-28",
-      "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472928",
-      "category": "주택",
-      "categories": [
-        "주택"
       ]
     }
   ]
