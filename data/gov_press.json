@@ -1,0 +1,871 @@
+{
+  "updated_at": "2027-01-02T15:57:23+09:00",
+  "keywords": [
+    "부동산",
+    "주택",
+    "전세",
+    "임대",
+    "재건축",
+    "재개발",
+    "규제",
+    "대출",
+    "보증",
+    "취득세",
+    "양도세",
+    "종부세",
+    "공시가격",
+    "경매",
+    "공매",
+    "청약",
+    "공급",
+    "GTX",
+    "지하철",
+    "전철",
+    "철도",
+    "경전철",
+    "광역교통",
+    "교통"
+  ],
+  "sources": [
+    {
+      "key": "molit",
+      "name": "국토교통부",
+      "board_url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp",
+      "count": 30,
+      "ok": true
+    },
+    {
+      "key": "fsc",
+      "name": "금융위원회",
+      "board_url": "https://www.fsc.go.kr/no010101",
+      "count": 7,
+      "ok": true
+    },
+    {
+      "key": "mofe",
+      "name": "재정경제부",
+      "board_url": "https://mofe.go.kr/nw/nes/nesdta.do?bbsId=MOSFBBS_000000000028&menuNo=4010100",
+      "count": 2,
+      "ok": true
+    },
+    {
+      "key": "lh",
+      "name": "LH",
+      "board_url": "https://www.lh.or.kr/gallery.es?mid=a10502000000&bid=0003",
+      "count": 3,
+      "ok": true
+    },
+    {
+      "key": "sh",
+      "name": "SH",
+      "board_url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/list.do",
+      "count": 14,
+      "ok": true
+    },
+    {
+      "key": "hug",
+      "name": "HUG",
+      "board_url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=L",
+      "count": 13,
+      "ok": true
+    }
+  ],
+  "total_count": 69,
+  "items": [
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "새벽 4시부터 모두의카드 추가 환급, 내년부터 교통비 혜택 더 넓어진다",
+      "date": "2026-12-31",
+      "department": "",
+      "keywords": [
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796150&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "'26년 11월 주택통계",
+      "date": "2026-12-31",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796149&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "lh",
+      "source_name": "LH",
+      "title": "한국토지주택공사(LH), AI로 난방수요 예측해 열 공급 최적화...난방비 부담 던다",
+      "date": "2026-12-31",
+      "department": "",
+      "keywords": [
+        "공급"
+      ],
+      "url": "https://www.lh.or.kr/gallery.es?mid=a10502000000&bid=0003&b_list=8&act=view&list_no=12260&nPage=1&vlist_no_npage=0&keyField=&orderby="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "양성화 주택에 거주하던 임차인은 전세보증 신청기한 완화",
+      "date": "2026-12-31",
+      "department": "",
+      "keywords": [
+        "주택",
+        "전세",
+        "보증"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=1&articleId=38887"
+    },
+    {
+      "source": "mofe",
+      "source_name": "재정경제부",
+      "title": "소상공인 등에 대한 국유재산·공유재산 임대료 부담 완화 기간 1년 연장",
+      "date": "2026-12-30",
+      "department": "국유재산정책과",
+      "keywords": [
+        "임대"
+      ],
+      "url": "https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080423&menuNo=4010100"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "[차관동정] 정의경 제2차관, 태화강~북울산 광역철도 개통식 행사 참석",
+      "date": "2026-12-30",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796091&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "국민 주거안정을 위한 공적임대주택 공급에 속도를 낸다",
+      "date": "2026-12-30",
+      "department": "",
+      "keywords": [
+        "주택",
+        "임대",
+        "공급"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795990&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "'26년 하반기 특화주택 공모사업 선정결과",
+      "date": "2026-12-30",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795991&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "lh",
+      "source_name": "LH",
+      "title": "한국토지주택공사(LH), 고양창릉에서 3기 신도시 최초 지분적립형 분양주택 공급",
+      "date": "2026-12-30",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공급"
+      ],
+      "url": "https://www.lh.or.kr/gallery.es?mid=a10502000000&bid=0003&b_list=8&act=view&list_no=12259&nPage=1&vlist_no_npage=0&keyField=&orderby="
+    },
+    {
+      "source": "lh",
+      "source_name": "LH",
+      "title": "한국토지주택공사(LH), 직접시행방식 주택공급 목표 134% 초과 달성...주택 공급 ‘청신호’",
+      "date": "2026-12-30",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공급"
+      ],
+      "url": "https://www.lh.or.kr/gallery.es?mid=a10502000000&bid=0003&b_list=8&act=view&list_no=12257&nPage=1&vlist_no_npage=0&keyField=&orderby="
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "부동산 프로젝트 금융(PF) 상황 점검회의 개최",
+      "date": "2026-12-29",
+      "department": "금융정책과,중소금융과",
+      "keywords": [
+        "부동산"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88482?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "2026년, 국민성장펀드는 총 34.7조원의 자금을 첨단전략산업에 공급하였습니다.",
+      "date": "2026-12-29",
+      "department": "국민성장펀드총괄과",
+      "keywords": [
+        "공급"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88479?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "양산도시철도 12월 31일 개통, '양산 북정↔노포' 55분→25분으로 30분 단축",
+      "date": "2026-12-29",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795736&pageIndex=1&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "철도로 지방주도 성장을 이끌고, 함께 발전하는 대한민국을 만든다",
+      "date": "2026-12-29",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795737&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "아파트와 빌라 사이, 새로운 도심주택 대안 찾는다 저층주거지 대안개발을 위한 토론회 개최",
+      "date": "2026-12-29",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795684&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG 든든전세주택 12월 30일부터 총 900호 입주자 모집(제13차) ...",
+      "date": "2026-12-29",
+      "department": "",
+      "keywords": [
+        "주택",
+        "전세"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=1&articleId=38871"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "3기 신도시 인천계양·부천대장 광역교통 개선대책 추진방안 발표",
+      "date": "2026-12-28",
+      "department": "",
+      "keywords": [
+        "광역교통",
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795600&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "주택 공급 · 고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상",
+      "date": "2026-12-28",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공급",
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795547&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "자율주행 실증 무대 전국으로… 교통취약지역 이동도 더 편리하게",
+      "date": "2026-12-28",
+      "department": "",
+      "keywords": [
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795461&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "서울~홍성 40분대… 서해안 고속철도 시대 열린다",
+      "date": "2026-12-27",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795418&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "철도안전 강화 종합대책 발표 \"사후 대응에서 선제적 예방으로 전환\"",
+      "date": "2026-12-24",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795290&pageIndex=2&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 연말 맞아 공공주택 입주민에 김장김치 나눔",
+      "date": "2026-12-24",
+      "department": "홍보부",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=315647"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "공실 공적임대주택, 입주기준 완화해 무주택자에게 신속히 공급 추진",
+      "date": "2026-12-23",
+      "department": "",
+      "keywords": [
+        "주택",
+        "임대",
+        "공급"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795164&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 행복주택 486세대 청약 접수",
+      "date": "2026-12-23",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "청약"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=315646"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "임대리츠 금리부담 낮춰 수도권 임대주택 공급 확대 지원",
+      "date": "2026-12-23",
+      "department": "",
+      "keywords": [
+        "주택",
+        "임대",
+        "공급"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=1&articleId=38846"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "'26년 외국인 부동산 이상거래 기획조사 결과, 위법 의심 행위 543건 적발… 관계기관 통보",
+      "date": "2026-12-22",
+      "department": "",
+      "keywords": [
+        "부동산"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794992&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "국토 균형발전을 이끄는 광역교통, 지방권 투자 대폭 늘린다",
+      "date": "2026-12-22",
+      "department": "",
+      "keywords": [
+        "광역교통",
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794991&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "철도 지하화로 도시를 다시 잇는다",
+      "date": "2026-12-22",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794889&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "GTX 삼성역 시공오류 정부합동점검 결과 및 보강 등 조치방안 발표",
+      "date": "2026-12-21",
+      "department": "",
+      "keywords": [
+        "GTX"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794754&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 제52차 장기전세주택 1582세대 모집",
+      "date": "2026-12-21",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "전세"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=315645"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "인천 제물포역에 주택 3,497호 첫 삽, 도심 공공주택 복합사업 본격화",
+      "date": "2026-12-20",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794578&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "2026년 공동주택 우수관리단지 선정",
+      "date": "2026-12-20",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794581&pageIndex=3&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "‘27년 정책금융 계획 260.5조원 중 160조원을 5대 중점분야에 집중 공급 - 제15차 정책금융지원협의회 개최",
+      "date": "2026-12-18",
+      "department": "산업금융과",
+      "keywords": [
+        "공급"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88411?srchCtgry=&curPage=4&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "[참고] 위례과천선·CTX 민자철도사업 추진 본격화",
+      "date": "2026-12-18",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794535&pageIndex=4&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "[참고] 수도권 내 규제지역 유지 및 토지거래허가구역 6개월 연장",
+      "date": "2026-12-18",
+      "department": "",
+      "keywords": [
+        "규제"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794486&pageIndex=4&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "2025년 부동산서비스산업 실태조사 결과",
+      "date": "2026-12-18",
+      "department": "",
+      "keywords": [
+        "부동산"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794373&pageIndex=4&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG, 전월세 안심신탁 사업 첫 결실… 제1호 임대차계약 체결",
+      "date": "2026-12-18",
+      "department": "",
+      "keywords": [
+        "임대"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=2&articleId=38830"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "안심신탁 월세도 받고 주택연금도 받으세요. 전월세 안심신탁-주택연금 연계, '27.1.1일부터 시행",
+      "date": "2026-12-17",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794222&pageIndex=4&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "[차관동정] 정의경 제2차관, \"교통약자도 광역버스를 불편없이 이용하도록 도입 준비에 만전\"",
+      "date": "2026-12-16",
+      "department": "",
+      "keywords": [
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794116&pageIndex=4&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "고속철도 통합 100일, 좌석은 더 넉넉하게 예매는 더 간편하게, 혜택은 더 크게",
+      "date": "2026-12-15",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793788&pageIndex=5&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "'27년 표준지·표준주택 공시가격(안), 16일부터 열람",
+      "date": "2026-12-15",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공시가격"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793785&pageIndex=5&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "한국형 통합교통시스템(K-MaaS),민간 여행 플랫폼 연계 \"원스톱 여행 시대 연다\"",
+      "date": "2026-12-14",
+      "department": "",
+      "keywords": [
+        "교통"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793612&pageIndex=5&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG, 주택공급 활성화를 위해 신탁방식 정비사업 제도 개선",
+      "date": "2026-12-11",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공급"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=2&articleId=38809"
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "주택공급 통합지원센터 개소‧민간정비현장 밀착지원으로 사업 전 주기 맞춤 지원",
+      "date": "2026-12-10",
+      "department": "금융정책과",
+      "keywords": [
+        "주택",
+        "공급"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88344?srchCtgry=&curPage=5&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "2026년 11월 가계대출 동향(잠정) 및 ｢가계부채 점검회의｣ 개최",
+      "date": "2026-12-10",
+      "department": "금융정책과",
+      "keywords": [
+        "대출"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88341?srchCtgry=&curPage=5&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "주택공급 통합지원센터 개소·민간정비현장 밀착지원으로 사업 전 주기 맞춤 지원",
+      "date": "2026-12-10",
+      "department": "",
+      "keywords": [
+        "주택",
+        "공급"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793170&pageIndex=5&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "한파 앞두고 안전 챙긴다 SH 건설현장 노후 임대주택 총점검",
+      "date": "2026-12-10",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "임대"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=314907"
+    },
+    {
+      "source": "molit",
+      "source_name": "국토교통부",
+      "title": "[참고] 철도파업 대비 국민 이동에 불편 없도록 비상수송대책 점검",
+      "date": "2026-12-09",
+      "department": "",
+      "keywords": [
+        "철도"
+      ],
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792978&pageIndex=5&repCodeType=&repCode=A00006&startDate=2026-01-02&endDate=2027-01-02&srchWord=&period="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG,인허가와 PF보증심사를 동시 진행하는 ‘원스톱 통합심의’ 첫 사례",
+      "date": "2026-12-03",
+      "department": "",
+      "keywords": [
+        "보증"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=3&articleId=38778"
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "12.2일부터 여전업권 최초로 사잇돌대출이 출시됩니다.",
+      "date": "2026-12-02",
+      "department": "중소금융과",
+      "keywords": [
+        "대출"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88295?srchCtgry=&curPage=7&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "제11회 국제주택도시금융포럼 성황리 개최",
+      "date": "2026-11-27",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=3&articleId=38733"
+    },
+    {
+      "source": "mofe",
+      "source_name": "재정경제부",
+      "title": "[보도참고] 2026년 종합부동산세 고지",
+      "date": "2026-11-26",
+      "department": "총괄기획팀",
+      "keywords": [
+        "부동산"
+      ],
+      "url": "https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080076&menuNo=4010100"
+    },
+    {
+      "source": "fsc",
+      "source_name": "금융위원회",
+      "title": "건전성 규제, 금융 공급, 연체채권 관리체계를 종합적으로 정비해 일회성이 아닌, 지속가능한 포용금융을 실현하겠습니다.",
+      "date": "2026-11-26",
+      "department": "은행과,보험과,중소금융과,서민금융과",
+      "keywords": [
+        "규제",
+        "공급"
+      ],
+      "url": "https://www.fsc.go.kr/no010101/88232?srchCtgry=&curPage=9&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "주택시장 안정과 주거복지 향상, 금융·인공지능(AI) 활용 방안 찾는다",
+      "date": "2026-11-26",
+      "department": "",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=3&articleId=38728"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG 최종원 사장 직무대행, 든든전세주택 현장 점검…전세시장 불안 해소 ...",
+      "date": "2026-11-20",
+      "department": "",
+      "keywords": [
+        "주택",
+        "전세"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=3&articleId=38713"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG, 인허가와 PF보증 심사 동시에,심사 진행상황도 실시간 확인",
+      "date": "2026-11-11",
+      "department": "",
+      "keywords": [
+        "보증"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=3&articleId=38679"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "SH 동절기 앞두고 공공주택 보일러 배기통 안전장치 무료 보급 협약체결",
+      "date": "2026-10-30",
+      "department": "홍보부",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=312587"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "주택도시보증공사(HUG), 동아대학교와 부동산ㆍPF 분야 전문 인재 양성 ...",
+      "date": "2026-10-21",
+      "department": "",
+      "keywords": [
+        "부동산"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=4&articleId=38582"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 고덕강일3단지 토지임대부 분양주택 본청약 시작",
+      "date": "2026-10-16",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "임대",
+        "청약"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=311682"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "주거든든 마음든든 「HUG 든든전세주택」9월 30일부터 총 900호 입주 ...",
+      "date": "2026-09-28",
+      "department": "",
+      "keywords": [
+        "주택",
+        "전세"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=5&articleId=38499"
+    },
+    {
+      "source": "hug",
+      "source_name": "HUG",
+      "title": "HUG, PF 보증료 최대 40% 인하 … 신속 착공 사업장에 인센티브",
+      "date": "2026-09-23",
+      "department": "",
+      "keywords": [
+        "보증"
+      ],
+      "url": "https://www.khug.or.kr/hug/web/cs/no/csno000006.jsp?id=45&mode=S&currentPage=5&articleId=38494"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 재개발임대주택 3821세대 모집 재공고",
+      "date": "2026-09-09",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "임대",
+        "재개발"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=310068"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 마곡일반산업단지 내 복합용지 33필지 공급",
+      "date": "2026-09-08",
+      "department": "홍보부",
+      "keywords": [
+        "공급"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=309991"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "SH 공인중개사협회 임차형 임대주택 공급 활성화 업무협약 체결",
+      "date": "2026-09-01",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "임대",
+        "공급"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=309586"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 제51차 장기전세주택 1381세대 모집 청약 접수",
+      "date": "2026-08-31",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "전세",
+        "청약"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=309582"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 행복주택 1484세대 청약 접수",
+      "date": "2026-08-28",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "청약"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=309362"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 국민임대주택 1973세대 청약 접수",
+      "date": "2026-08-20",
+      "department": "홍보부",
+      "keywords": [
+        "주택",
+        "임대",
+        "청약"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=308871"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "SH 국립생태원 공공주택 입주민 대상 맞춤형 생태 교육 실시",
+      "date": "2026-08-11",
+      "department": "홍보부",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=308418"
+    },
+    {
+      "source": "sh",
+      "source_name": "SH",
+      "title": "서울주택도시개발공사 싱가포르 사례 바탕 공공주택 거래제 개선 방향 모색",
+      "date": "2026-08-03",
+      "department": "홍보부",
+      "keywords": [
+        "주택"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T532C1422/brd/m_139/view.do?seq=307935"
+    }
+  ]
+}

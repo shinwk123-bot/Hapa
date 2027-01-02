@@ -1689,7 +1689,7 @@
 
               <a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158" target="_blank" rel="noopener noreferrer" class="site-chip flex items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/50 p-4 transition">
                 <div>
-                  <span class="inline-block rounded-md bg-violet-200/80 px-2 py-0.5 text-[10px] font-extrabold text-violet-950">보도자료</span>
+                  <span class="inline-block rounded-md bg-violet-200/80 px-2 py-0.5 text-[10px] font-extrabold text-violet-950">서울시 보도자료</span>
                   <h4 class="mt-1.5 text-sm font-extrabold text-slate-900">서울시 공식 보도자료</h4>
                   <p class="mt-0.5 text-xs text-slate-600">서울시 전 분야 공식 보도자료 원문 (도시건축·주택·교통·경제 등)</p>
                 </div>
@@ -1818,7 +1818,8 @@
             <button type="button" data-newscat="all" class="news-cat-btn rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">전체</button>
             <button type="button" data-newscat="realestate" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">부동산</button>
             <button type="button" data-newscat="economy" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">경제·금리</button>
-            <button type="button" data-newscat="press" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">보도자료<span id="news-press-count" class="ml-1 text-[10px] font-extrabold opacity-70"></span></button>
+            <button type="button" data-newscat="press" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">서울시 보도자료<span id="news-press-count" class="ml-1 text-[10px] font-extrabold opacity-70"></span></button>
+            <button type="button" data-newscat="govpress" class="news-cat-btn rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">정부·기관 보도자료<span id="news-govpress-count" class="ml-1 text-[10px] font-extrabold opacity-70"></span></button>
           </div>
           <div id="news-extra-controls" class="flex items-center gap-2">
             <div class="inline-flex shrink-0 rounded-xl bg-slate-100 p-0.5" role="group" aria-label="뉴스 정렬 방식">
@@ -1842,7 +1843,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <h3 class="text-sm font-extrabold text-slate-900">서울시 공식 보도자료</h3>
-                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">전 분야 · 매일 11시·16시 자동 업데이트</span>
+                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">전 분야 · 매일 11:10·16:10 자동 업데이트</span>
               </div>
               <p id="seoul-press-updated" class="mt-1 text-[10.5px] font-semibold text-slate-500">서울시 공식 보도자료를 거르지 않고 모두 모았습니다.</p>
             </div>
@@ -1853,6 +1854,26 @@
         <div id="seoul-press-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
         <div id="seoul-press-fallback" class="hidden card-soft rounded-2xl p-6 text-center text-xs leading-relaxed text-slate-500">
           서울시 공식 보도자료를 불러오지 못했습니다. 잠시 후 다시 확인하거나 <a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 underline">서울시 보도자료 게시판</a>에서 봐 주세요.
+        </div>
+      </div>
+
+      <!-- 정부·기관 보도자료 (국토부·금융위·재정경제부·LH·SH·HUG · 키워드 선별 · 매일 11:10·16:10 자동 업데이트) -->
+      <div id="gov-press-panel" class="hidden space-y-3">
+        <div class="card-soft rounded-2xl border-l-4 border-l-emerald-500 px-4 py-3 sm:px-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="text-sm font-extrabold text-slate-900">정부·기관 보도자료</h3>
+                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">국토부·금융위·재정경제부·LH·SH·HUG · 매일 11시·16시 자동 업데이트</span>
+              </div>
+              <p id="gov-press-updated" class="mt-1 text-[10.5px] font-semibold text-slate-500">부동산·주택·전세·임대·재건축·재개발·규제·대출·보증·취득세·양도세·종부세·공시가격·경매·공매·청약·공급·GTX·지하철 등 교통 키워드가 제목에 있는 자료만 모았습니다.</p>
+            </div>
+          </div>
+          <div id="gov-press-chips" class="no-scrollbar -mx-1 mt-2.5 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5"></div>
+        </div>
+        <div id="gov-press-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+        <div id="gov-press-fallback" class="hidden card-soft rounded-2xl p-6 text-center text-xs leading-relaxed text-slate-500">
+          정부·기관 보도자료를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
         </div>
       </div>
     </section>
@@ -3116,15 +3137,140 @@
       });
     }
 
+    /* ── 정부·기관 보도자료 (data/gov_press.json) ───────────────────── */
+    let govPressItems = [];
+    let govPressLoaded = false;
+    let govPressFailed = false;
+    let govPressSource = 'all';
+    const GOV_PRESS_SOURCE_ORDER = [
+      ['molit', '국토교통부'], ['fsc', '금융위원회'], ['mofe', '재정경제부'],
+      ['lh', 'LH'], ['sh', 'SH'], ['hug', 'HUG'],
+    ];
+    const GOV_PRESS_SOURCE_CLASS = {
+      molit: 'bg-indigo-100 text-indigo-900',
+      fsc: 'bg-emerald-100 text-emerald-900',
+      mofe: 'bg-amber-100 text-amber-900',
+      lh: 'bg-blue-100 text-blue-900',
+      sh: 'bg-violet-100 text-violet-900',
+      hug: 'bg-rose-100 text-rose-900',
+    };
+
+    function renderGovPressChips() {
+      const box = document.getElementById('gov-press-chips');
+      if (!box) return;
+      const counts = {};
+      govPressItems.forEach((it) => { counts[it.source] = (counts[it.source] || 0) + 1; });
+      const chips = [{ key: 'all', name: '전체', count: govPressItems.length }];
+      GOV_PRESS_SOURCE_ORDER.forEach(([key, name]) => {
+        if (counts[key]) chips.push({ key: key, name: name, count: counts[key] });
+      });
+      if (!chips.some((c) => c.key === govPressSource)) govPressSource = 'all';
+      box.innerHTML = chips.map((c) => {
+        const active = c.key === govPressSource;
+        return `<button type="button" data-govsource="${digestEsc(c.key)}" aria-pressed="${active ? 'true' : 'false'}" class="gov-press-chip shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-extrabold transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${digestEsc(c.name)} <span class="tabular-nums opacity-75">${c.count}</span></button>`;
+      }).join('');
+    }
+
+    function renderGovPress() {
+      const grid = document.getElementById('gov-press-grid');
+      const fallback = document.getElementById('gov-press-fallback');
+      const chipsBox = document.getElementById('gov-press-chips');
+      if (!grid || !fallback) return;
+      if (!govPressLoaded || !govPressItems.length) {
+        if (chipsBox) chipsBox.innerHTML = '';
+        if (govPressFailed) {
+          grid.classList.add('hidden');
+          grid.innerHTML = '';
+          fallback.classList.remove('hidden');
+        } else {
+          fallback.classList.add('hidden');
+          grid.classList.remove('hidden');
+          grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">정부·기관 보도자료를 불러오는 중입니다...</div>';
+        }
+        return;
+      }
+      fallback.classList.add('hidden');
+      grid.classList.remove('hidden');
+      renderGovPressChips();
+      const list = govPressSource === 'all'
+        ? govPressItems
+        : govPressItems.filter((it) => it.source === govPressSource);
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full card-soft rounded-2xl p-8 text-center text-xs text-slate-400">이 기관의 보도자료가 없습니다.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((it) => {
+        const kwBadges = (Array.isArray(it.keywords) ? it.keywords : []).slice(0, 4)
+          .map((k) => `<span class="inline-flex shrink-0 items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-slate-600">${digestEsc(k)}</span>`).join('');
+        const fullDate = digestEsc(it.date || '');
+        return `<a href="${digestEsc(it.url || '')}" target="_blank" rel="noopener noreferrer" class="site-chip card-soft flex flex-col justify-between rounded-2xl p-4 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2 text-[11px]">
+              <div class="flex min-w-0 flex-wrap items-center gap-1">
+                <span class="inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${GOV_PRESS_SOURCE_CLASS[it.source] || 'bg-slate-100 text-slate-600'}">${digestEsc(it.source_name || '')}</span>${kwBadges}
+              </div>
+              <span class="shrink-0 text-[10px] font-semibold text-slate-400 tabular-nums" title="${fullDate}">${digestEsc(seoulPressDateLabel(it.date))}</span>
+            </div>
+            <h3 class="mt-2 text-sm font-extrabold leading-snug text-slate-900">${digestEsc(it.title || '')}</h3>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2 text-[11px]">
+            <span class="truncate font-semibold text-slate-500">${digestEsc(it.department || '')}</span>
+            <span class="shrink-0 font-bold text-emerald-600">보도자료 보기 →</span>
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    async function tryLoadGovPress() {
+      try {
+        const res = await fetch('./data/gov_press.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-gov-press-json');
+        const data = await res.json();
+        const list = Array.isArray(data && data.items) ? data.items : [];
+        if (!list.length) throw new Error('empty-gov-press-json');
+        govPressItems = list.slice().sort((a, b) =>
+          String(b.date || '').localeCompare(String(a.date || '')));
+        govPressLoaded = true;
+        govPressFailed = false;
+        const countBadge = document.getElementById('news-govpress-count');
+        if (countBadge) countBadge.textContent = String(govPressItems.length);
+        const updEl = document.getElementById('gov-press-updated');
+        if (updEl) {
+          const upd = seoulPressUpdatedLabel(data.updated_at || '');
+          updEl.textContent = `${upd ? '최근 갱신: ' + upd + ' · ' : ''}키워드(부동산·주택·전세·임대·재건축·재개발·규제·대출·보증·취득세·양도세·종부세·공시가격·경매·공매·청약·공급·GTX·지하철 등 교통)에 맞는 정부·기관 보도자료 ${govPressItems.length}건입니다.`;
+        }
+        renderGovPress();
+      } catch (_) {
+        govPressFailed = true;
+        govPressLoaded = false;
+        govPressItems = [];
+        renderGovPress();
+      }
+    }
+
+    const govPressChipsBox = document.getElementById('gov-press-chips');
+    if (govPressChipsBox) {
+      govPressChipsBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-govsource]');
+        if (!btn) return;
+        govPressSource = btn.getAttribute('data-govsource') || 'all';
+        renderGovPress();
+      });
+    }
+
     function renderNews() {
       const grid = document.getElementById('news-list-grid');
       const pressPanel = document.getElementById('seoul-press-panel');
+      const govPressPanel = document.getElementById('gov-press-panel');
       const extraControls = document.getElementById('news-extra-controls');
       const isPress = newsCat === 'press';
-      if (grid) grid.classList.toggle('hidden', isPress);
+      const isGovPress = newsCat === 'govpress';
+      if (grid) grid.classList.toggle('hidden', isPress || isGovPress);
       if (pressPanel) pressPanel.classList.toggle('hidden', !isPress);
-      if (extraControls) extraControls.classList.toggle('hidden', isPress);
+      if (govPressPanel) govPressPanel.classList.toggle('hidden', !isGovPress);
+      if (extraControls) extraControls.classList.toggle('hidden', isPress || isGovPress);
       if (isPress) { renderSeoulPress(); return; }
+      if (isGovPress) { renderGovPress(); return; }
       const filtered = sortedNews().filter((a) => {
         if (newsCat !== 'all' && a.category !== newsCat) return false;
         if (newsKw && !a.title.toLowerCase().includes(newsKw) && !(a.summary || '').toLowerCase().includes(newsKw)) return false;
@@ -3193,8 +3339,9 @@
     document.querySelectorAll('.news-cat-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         newsCat = btn.dataset.newscat;
-        // 보도자료 탭에 들어오면 항상 전체 50건부터 보여준다.
+        // 보도자료 탭에 들어오면 항상 전체부터 보여준다.
         if (newsCat === 'press') seoulPressCat = 'all';
+        if (newsCat === 'govpress') govPressSource = 'all';
         document.querySelectorAll('.news-cat-btn').forEach((b) => {
           const active = b.dataset.newscat === newsCat;
           b.className = active
@@ -5385,6 +5532,7 @@
       renderNewsDigest(null, newsArticles, '');
       tryLoadDailyNews(false);
       tryLoadSeoulPress();
+      tryLoadGovPress();
       cmpInit();
     });
   </script>
