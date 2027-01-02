@@ -1,0 +1,32 @@
+name: Government Press Releases Update
+
+on:
+  schedule:
+    # 매일 오전 11:10, 오후 4:10 KST (UTC 02:10, 07:10) - 서울시 보도자료(11:00/16:00)와 충돌 방지
+    - cron: '10 2,7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gov-press:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch government press releases
+        run: python3 scripts/fetch_gov_press.py
+
+      - name: Commit and push gov_press.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gov_press.json
+          git diff --cached --quiet || (git commit -m "chore: government press release update" && git pull --rebase origin main && git push)
